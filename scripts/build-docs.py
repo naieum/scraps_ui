@@ -55,6 +55,12 @@ def guides(book, output):
         if page.name == "index.html" and (title not in html or buttons not in html):
             raise ValueError("Unexpected mdBook template. Use mdBook 0.5.4.")
         html = html.replace(title, home).replace(buttons, buttons + api)
+        # Give the sidebar toggle native Enter and Space activation.
+        html = re.sub(
+            r'<label id="mdbook-sidebar-toggle"(.*?)</label>',
+            lambda match: '<button type="button" id="mdbook-sidebar-toggle"'
+            + match[1].replace(' for="mdbook-sidebar-toggle-anchor"', '') + '</button>'
+            + '<noscript><a href="toc.html">Contents</a></noscript>', html, flags=re.DOTALL)
         html = html.replace('placeholder="Search this book ..."', 'placeholder="Search the guides"')
         page.write_text(html, encoding="utf-8")
     (output / "fonts").mkdir(exist_ok=True)

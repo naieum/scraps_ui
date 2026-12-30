@@ -21,3 +21,23 @@ for (const table of document.querySelectorAll("main table")) {
     }
     table.classList.add("responsive");
 }
+
+// mdBook manages sidebar visibility and aria-expanded from this checkbox.
+const toggle = document.getElementById("mdbook-sidebar-toggle");
+toggle?.addEventListener("click", () => {
+    document.getElementById("mdbook-sidebar-toggle-anchor").click();
+});
+
+// Let keyboard users scroll wide code without adding stops for short examples.
+const codeWidths = new ResizeObserver(entries => {
+    for (const {target} of entries) {
+        if (target.scrollWidth > target.clientWidth) {
+            target.tabIndex = 0;
+        } else {
+            target.removeAttribute("tabindex");
+        }
+    }
+});
+for (const snippet of document.querySelectorAll("pre > code")) {
+    codeWidths.observe(snippet);
+}
