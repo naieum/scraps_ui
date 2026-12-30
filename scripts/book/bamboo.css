@@ -37,6 +37,14 @@
     --icons-hover: #97eacd;
 }
 
+/* Keep text legible against each of mdBook's optional palettes. */
+.rust { --links: #185574; --inline-code-color: #554e40; }
+.coal { --links: #84c4f4; --sidebar-active: #94d0ff; --fg: #d3dde2; }
+.ayu .hljs-comment, .ayu .hljs-quote { color: #a2afbe; }
+:is(.navy, .coal) :is(.hljs-variable, .hljs-attribute, .hljs-attr, .hljs-tag, .hljs-regexp) {
+    color: #f18c8c;
+}
+
 html { font-family: Inter, system-ui, sans-serif; }
 :focus-visible { outline: 3px solid var(--links); outline-offset: 2px; }
 #mdbook-menu-bar { border-block-end: 1px solid var(--table-border-color); }
@@ -67,7 +75,7 @@ html { font-family: Inter, system-ui, sans-serif; }
 .sidebar { border-inline-end: 1px solid var(--table-border-color); }
 .sidebar .sidebar-scrollbox { padding: 8px 15px 36px; }
 .chapter li.part-title {
-    color: var(--fg);
+    color: var(--sidebar-fg);
     font-size: 1.39rem;
     font-weight: 690;
     line-height: 1.4;
