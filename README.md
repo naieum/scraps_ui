@@ -62,6 +62,16 @@ Double-click the **Records** tab to move it into its own window. Change the Janu
 
 [![Workbench with the rainfall chart, monthly readings and field notes](docs/images/workbench.png)](docs/workbench.md)
 
+## Offline docs
+
+[Download the docs](https://github.com/naieum/bamboui-rs/archive/refs/heads/gh-pages.zip) and unzip the file. Open `index.html` for the guides or `api/bamboui/index.html` for the Rust API.
+
+You can also build the API reference from the repo.
+
+```sh
+cargo doc --locked -p bamboui --all-features --no-deps --open
+```
+
 ## What I've tested
 
 - **[macOS](docs/macos.md)** on Apple Silicon with Metal.
