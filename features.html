@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
+            window.path_to_searchindex_js = "searchindex-ad502881.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -180,7 +180,7 @@
                         <h1 id="cargo-features"><a class="header" href="#cargo-features">Cargo features</a></h1>
 <p>Cargo enables <code>desktop</code>, <code>pty</code> and <code>baked-atlas</code> by default. For a window with no terminal support, start with <code>desktop</code> alone.</p>
 <pre><code class="language-toml">[dependencies]
-scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", default-features = false, features = ["desktop"] }
+scraps_ui = { version = "0.4", default-features = false, features = ["desktop"] }
 </code></pre>
 <p>For a renderer without a window, omit <code>features = ["desktop"]</code> from that entry. The runtime, layout engine, text renderer, components and terminal emulator still work. You can <a href="embedding.html">draw into a host texture or export a PNG</a>.</p>
 <h2 id="available-features"><a class="header" href="#available-features">Available features</a></h2>
@@ -203,7 +203,7 @@ scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", defau
 </div>
 <p>To add PDF and desktop services to a project that already uses the default features, use this dependency.</p>
 <pre><code class="language-toml">[dependencies]
-scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", features = ["pdf", "services"] }
+scraps_ui = { version = "0.4", features = ["pdf", "services"] }
 </code></pre>
 <p>Run <code>cargo tree -e features -i scraps_ui</code> in your app to see which dependencies enable each feature.</p>
 <h2 id="use-matching-types"><a class="header" href="#use-matching-types">Use matching types</a></h2>

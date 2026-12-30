@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
+            window.path_to_searchindex_js = "searchindex-ad502881.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -206,7 +206,7 @@
 <h2 id="add-it-to-your-rust-app"><a class="header" href="#add-it-to-your-rust-app">Add it to your Rust app</a></h2>
 <p>Add the library to <code>Cargo.toml</code>. These <a href="features.html">Cargo features</a> enable the file dialogs, notifications, tray and PDF reader.</p>
 <pre><code class="language-toml">[dependencies]
-scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", features = ["services", "pdf"] }
+scraps_ui = { version = "0.4", features = ["services", "pdf"] }
 </code></pre>
 <p>Build controllers once and clone handles into the view. A tab can disappear from one runtime and reappear in another. Keep long-lived values in the controller, outside per-window <code>Ui::signal</code> slots. Use <code>EditorSession</code> for an editor whose undo history and selection need to move too.</p>
 <h3 id="docking-and-persistence"><a class="header" href="#docking-and-persistence">Docking and persistence</a></h3>

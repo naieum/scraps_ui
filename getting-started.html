@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
+            window.path_to_searchindex_js = "searchindex-ad502881.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -193,12 +193,12 @@
 </code></pre>
 </li>
 <li>
-<p>Add scrapsUI from GitHub.</p>
-<pre><code class="language-sh">cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0
+<p>Add <a href="https://crates.io/crates/scraps_ui">scrapsUI</a> from crates.io.</p>
+<pre><code class="language-sh">cargo add scraps_ui
 </code></pre>
 </li>
 </ol>
-<p>If you keep a local checkout next to <code>counter</code>, you can use <code>cargo add --path ../scraps_ui</code> for step 3 instead.</p>
+<p>If you already have a local checkout next to <code>counter</code>, you can use <code>cargo add --path ../scraps_ui</code> for step 3. To build from the <a href="https://github.com/naieum/scraps_ui/tree/v0.4.0">0.4.0 Git tag</a>, use <code>cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0</code>.</p>
 <h2 id="write-the-view"><a class="header" href="#write-the-view">Write the view</a></h2>
 <p>Replace <code>src/main.rs</code> with this file.</p>
 <pre><code class="language-rust no_run">use scraps_ui::prelude::*;

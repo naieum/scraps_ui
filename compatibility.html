@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
+            window.path_to_searchindex_js = "searchindex-ad502881.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -186,7 +186,7 @@
 <tr><th>Area</th><th>Rust implementation</th><th>Migration notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Distribution</td><td><code>scraps_ui</code> Cargo dependency, optional <code>scraps_ui_cli</code> and <code>scraps_ui_ffi</code> workspace packages</td><td>Use <a href="getting-started.html#create-the-project">the Git tag or a local checkout</a>.</td></tr>
+<tr><td>Distribution</td><td><code>scraps_ui</code> Cargo dependency, optional <code>scraps_ui_cli</code> and <code>scraps_ui_ffi</code> workspace packages</td><td>Use <a href="getting-started.html#create-the-project">crates.io or a local checkout</a>.</td></tr>
 <tr><td>Views and state</td><td>Owned <code>Element</code> trees, <code>Component</code>, closures, <code>Signal&lt;T&gt;</code> and retained per-window state</td><td>Port existing C++ views to Rust. The types have separate ownership rules and no shared binary layout.</td></tr>
 <tr><td>Desktop windows</td><td><a href="windows.html">One native event loop for multiple windows</a>, window-local runtime and input, shared GPU on compatible displays, <a href="workbench.html#docking-and-persistence">docking and layout restore</a></td><td><code>WindowOptions</code> adds <code>maximized</code> in 0.2. Dock layouts use application panel keys. Window placement on Wayland depends on the compositor.</td></tr>
 <tr><td>Layout</td><td>Taffy flex, grid and block layout, scrollbars, clipping, transforms, virtualized rows</td><td>Float rounding, intrinsic text sizes and line breaks can differ. Stable keys preserve interaction state.</td></tr>
@@ -206,7 +206,7 @@
 <ol>
 <li>
 <p>Replace the old <code>bamboui</code> entry under <code>[dependencies]</code>. Keep any <code>features</code> and <code>default-features</code> settings your app needs.</p>
-<pre><code class="language-toml">scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0" }
+<pre><code class="language-toml">scraps_ui = "0.4"
 </code></pre>
 </li>
 <li>
