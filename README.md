@@ -4,7 +4,7 @@
 
 You can add it with Cargo. The renderer uses `wgpu`, so if your app already has a render loop, you can [draw the UI over your own scene](docs/embedding.md).
 
-[Docs](https://naieum.github.io/scraps_ui/) · [Rust API](https://naieum.github.io/scraps_ui/api/scraps_ui/) · [Examples](docs/examples.md) · [C and C++](docs/hosts.md) · [Credits](docs/credits.md)
+[crates.io](https://crates.io/crates/scraps_ui) · [Docs](https://naieum.github.io/scraps_ui/) · [Rust API](https://naieum.github.io/scraps_ui/api/scraps_ui/) · [Examples](docs/examples.md) · [C and C++](docs/hosts.md) · [Credits](docs/credits.md)
 
 ## Try it
 
@@ -18,14 +18,14 @@ cargo run --locked --example windows
 
 This opens two windows. Change the title or move the sun in one and watch the poster update in the other. Close either window and you can bring it back from the one you left open.
 
-[![Poster settings and a live preview of Mount Whitney, tiled side by side in Hyprland](docs/images/omarchy-windows.png)](docs/windows.md)
+[![Poster settings and a live preview of Mount Whitney, tiled side by side in Hyprland](https://naieum.github.io/scraps_ui/images/omarchy-windows.png)](docs/windows.md)
 
 ## Add it to a Rust application
 
-I haven't published it to crates.io yet. Run this from your app's directory.
+Run this from your app's directory.
 
 ```sh
-cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0
+cargo add scraps_ui
 ```
 
 If you used `bamboui` 0.3, see the [migration guide](docs/compatibility.md#updating-from-bamboui-03) for the new names.
@@ -62,7 +62,7 @@ cargo run --locked --example workbench --features pdf,services -- --layout targe
 
 Double-click the **Records** tab to move it into its own window. Change the January reading from 52 to 81 and the chart in the other window updates. Close the main window and run it again. It remembers where you put the panels. The sample data resets.
 
-[![Workbench with the rainfall chart, monthly readings and field notes](docs/images/workbench.png)](docs/workbench.md)
+[![Workbench with the rainfall chart, monthly readings and field notes](https://naieum.github.io/scraps_ui/images/workbench.png)](docs/workbench.md)
 
 ## Offline docs
 

@@ -34,7 +34,7 @@ Add the library to `Cargo.toml`. These [Cargo features](features.md) enable the 
 
 ```toml
 [dependencies]
-scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", features = ["services", "pdf"] }
+scraps_ui = { version = "0.4", features = ["services", "pdf"] }
 ```
 
 Build controllers once and clone handles into the view. A tab can disappear from one runtime and reappear in another. Keep long-lived values in the controller, outside per-window `Ui::signal` slots. Use `EditorSession` for an editor whose undo history and selection need to move too.

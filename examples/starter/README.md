@@ -14,7 +14,7 @@ If you copy the starter outside the repository, replace its `scraps_ui` path dep
 
 ```toml
 [dependencies]
-scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0", default-features = false }
+scraps_ui = { version = "0.4", default-features = false }
 ```
 
 Use the library's [embedding guide](../../docs/embedding.md) to connect a window, scheduler and clipboard.

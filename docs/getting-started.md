@@ -18,13 +18,13 @@ Use Rust 1.96 or newer and a native linker. To open a window, you also need a de
    cd counter
    ```
 
-3. Add scrapsUI from GitHub.
+3. Add [scrapsUI](https://crates.io/crates/scraps_ui) from crates.io.
 
    ```sh
-   cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0
+   cargo add scraps_ui
    ```
 
-If you keep a local checkout next to `counter`, you can use `cargo add --path ../scraps_ui` for step 3 instead.
+If you already have a local checkout next to `counter`, you can use `cargo add --path ../scraps_ui` for step 3. To build from the [0.4.0 Git tag](https://github.com/naieum/scraps_ui/tree/v0.4.0), use `cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0`.
 
 ## Write the view
 

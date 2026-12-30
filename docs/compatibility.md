@@ -6,7 +6,7 @@ The comparison point is [Scrakk-Team/BamboUI 0.0.1](https://github.com/Scrakk-Te
 
 | Area | Rust implementation | Migration notes |
 | --- | --- | --- |
-| Distribution | `scraps_ui` Cargo dependency, optional `scraps_ui_cli` and `scraps_ui_ffi` workspace packages | Use [the Git tag or a local checkout](getting-started.md#create-the-project). |
+| Distribution | `scraps_ui` Cargo dependency, optional `scraps_ui_cli` and `scraps_ui_ffi` workspace packages | Use [crates.io or a local checkout](getting-started.md#create-the-project). |
 | Views and state | Owned `Element` trees, `Component`, closures, `Signal<T>` and retained per-window state | Port existing C++ views to Rust. The types have separate ownership rules and no shared binary layout. |
 | Desktop windows | [One native event loop for multiple windows](windows.md), window-local runtime and input, shared GPU on compatible displays, [docking and layout restore](workbench.md#docking-and-persistence) | `WindowOptions` adds `maximized` in 0.2. Dock layouts use application panel keys. Window placement on Wayland depends on the compositor. |
 | Layout | Taffy flex, grid and block layout, scrollbars, clipping, transforms, virtualized rows | Float rounding, intrinsic text sizes and line breaks can differ. Stable keys preserve interaction state. |
@@ -28,7 +28,7 @@ The Rust port is now **scrapsUI**. Use `scraps_ui` for the repository, Cargo pac
 1. Replace the old `bamboui` entry under `[dependencies]`. Keep any `features` and `default-features` settings your app needs.
 
    ```toml
-   scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0" }
+   scraps_ui = "0.4"
    ```
 
 2. Change `bamboui::` to `scraps_ui::` in your Rust files and update feature paths such as `scraps_ui/desktop` in Cargo.toml. Run `cargo check` to refresh your lockfile.

@@ -7,8 +7,12 @@ license = "Apache-2.0"
 description = "scrapsUI, an independent Rust port of Scrakk-Team's BamboUI framework with a wgpu renderer"
 repository = "https://github.com/naieum/scraps_ui"
 documentation = "https://naieum.github.io/scraps_ui/api/scraps_ui/"
-publish = false
-exclude = ["/dist", "/examples/starter/target", "/examples/starter/overlay.png"]
+homepage = "https://naieum.github.io/scraps_ui/"
+readme = "README.md"
+keywords = ["gui", "desktop", "wgpu", "widgets", "bamboui"]
+categories = ["gui", "rendering", "graphics"]
+publish = ["crates-io"]
+exclude = ["/dist", "/docs/images", "/examples/starter/target", "/examples/starter/overlay.png"]
 
 [features]
 default = ["desktop", "pty", "baked-atlas"]
