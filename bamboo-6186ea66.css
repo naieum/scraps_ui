@@ -150,7 +150,7 @@ html { font-family: Inter, system-ui, sans-serif; }
 .on-this-page li a { padding: 4px 8px; font-size: 1.35rem; font-weight: 420; }
 .content main { container-type: inline-size; }
 .column-name { display: none; }
-@container (max-width: 540px) {
+@container (max-width: 54rem) {
     .responsive thead {
         position: absolute;
         width: 1px;
@@ -189,7 +189,7 @@ html { font-family: Inter, system-ui, sans-serif; }
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
-@container (max-width: 540px) {
+@container (max-width: 54rem) {
     .content pre > code { padding-inline: 1em; }
     .content pre:has(.buttons) > code { padding-block-start: 3em; }
 }
