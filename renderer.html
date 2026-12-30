@@ -3,16 +3,16 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Renderer and animation - BamboUI for Rust</title>
+        <title>Renderer and animation - scrapsUI</title>
 
 
         <!-- Custom HTML head -->
-        <meta property="og:title" content="Renderer and animation - BamboUI for Rust">
-        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
-        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:title" content="Renderer and animation - scrapsUI">
+        <meta property="og:description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
+        <meta property="og:image" content="https://naieum.github.io/scraps_ui/images/studio.png">
         <meta property="og:type" content="website">
 
-        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -30,7 +30,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="bamboo-f14b18d4.css">
+        <link rel="stylesheet" href="scraps_ui-f14b18d4.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -140,10 +140,10 @@
                         </button>
                     </div>
 
-                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+                    <a class="menu-title" href="index.html" aria-label="scrapsUI home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>scrapsUI</span></a>
 
-                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
-                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                    <div class="right-buttons"><a class="api-link" href="api/scraps_ui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/scraps_ui" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
                         </a>
 
@@ -178,19 +178,19 @@
                 <div id="mdbook-content" class="content">
                     <main>
                         <h1 id="renderer-and-animation"><a class="header" href="#renderer-and-animation">Renderer and animation</a></h1>
-<p>BamboUI records its own display list and builds GPU batches with Rust and WGSL. <code>wgpu</code> supplies the device, validation, command encoders and native backend. There is no HTML layout engine or browser in the rendering path.</p>
+<p>scrapsUI records its own display list and builds GPU batches with Rust and WGSL. <code>wgpu</code> supplies the device, validation, command encoders and native backend. There is no HTML layout engine or browser in the rendering path.</p>
 <h2 id="one-frame"><a class="header" href="#one-frame">One frame</a></h2>
 <ol>
 <li><code>Runtime::frame</code> reconciles a view when structure or tracked reads change. Otherwise it applies changed bindings and motion. Taffy computes layout for dirty branches.</li>
 <li>Positioning resolves nested offsets, scrolling, transforms and clips. Painting writes ordered commands to <code>Runtime::canvas</code>. <code>Runtime::stats</code> reports the work done. Unchanged automatic frames can return immediately.</li>
-<li><code>Renderer::encode</code> resolves images and glyph masks and creates instances, clip data and ordered draw batches. Rectangles, per-corner borders, shadows, gradients, glyphs and images use <a href="https://github.com/naieum/bamboui-rs/blob/main/shaders/ui.wgsl">the UI shader</a>. Analytic edge coverage supplies antialiasing. A texture change, isolated layer or custom GPU operation can split the batch.</li>
+<li><code>Renderer::encode</code> resolves images and glyph masks and creates instances, clip data and ordered draw batches. Rectangles, per-corner borders, shadows, gradients, glyphs and images use <a href="https://github.com/naieum/scraps_ui/blob/main/shaders/ui.wgsl">the UI shader</a>. Analytic edge coverage supplies antialiasing. A texture change, isolated layer or custom GPU operation can split the batch.</li>
 <li>A <code>Target</code> stores premultiplied RGBA8. <code>Renderer::render</code> submits a frame. <code>Renderer::present</code> replaces a destination, and <code>Renderer::composite</code> blends over its existing color. For a host-managed sequence see <a href="embedding.html">embedding</a>.</li>
 </ol>
-<p>The default text stack uses cosmic-text for shaping and layout, with Swash glyph rasterization. BamboUI includes Inter and Lilex. <code>TextSystem::new(false)</code> avoids platform font discovery for repeatable tests. Use system fonts when a language needs extra glyph coverage.</p>
+<p>The default text stack uses cosmic-text for shaping and layout, with Swash glyph rasterization. scrapsUI includes Inter and Lilex. <code>TextSystem::new(false)</code> avoids platform font discovery for repeatable tests. Use system fonts when a language needs extra glyph coverage.</p>
 <p><code>baked-atlas</code> supplies Inter coverage masks at common sizes and weights. Other glyphs and subpixel positions use the dynamic atlas. <code>cargo run --example bake_atlas -- --check</code> checks the committed masks.</p>
 <h2 id="draw-a-custom-control"><a class="header" href="#draw-a-custom-control">Draw a custom control</a></h2>
 <p>The canvas uses logical coordinates. <code>c.bounds</code> starts at the node’s local origin, <code>c.content</code> accounts for padding, and <code>c.interaction.pointer</code> is local to the control. The runtime applies parent transforms. <code>.paint</code> runs under children, <code>.paint_above</code> over them.</p>
-<pre><code class="language-rust">use bamboui::prelude::*;
+<pre><code class="language-rust">use scraps_ui::prelude::*;
 
 fn meter(value: Signal&lt;f32&gt;) -&gt; Element {
     canvas(move |c| {
@@ -205,7 +205,7 @@ fn meter(value: Signal&lt;f32&gt;) -&gt; Element {
 }</code></pre>
 <p>Use <code>Canvas2D::scope</code> to isolate transforms, alpha and clips. Paths include rounded rectangles, ellipses and polygons. The canvas also supports arcs, polylines, cubics, regular polygons, images, rich text and recorded sublists. Use <code>c.animate(hz)</code> for continuous movement or <code>c.repaint_after(seconds)</code> for a single deadline. Reading a <code>Signal</code> inside a paint closure schedules paint when the value changes. Reading nonreactive state like a <code>Cell</code> requires your own invalidation.</p>
 <h2 id="motion"><a class="header" href="#motion">Motion</a></h2>
-<pre><code class="language-rust">use bamboui::{animation::Driver, prelude::*};
+<pre><code class="language-rust">use scraps_ui::{animation::Driver, prelude::*};
 
 let button = button("Next").animate("button/feedback/hover_nudge")?;
 let progress = Signal::new(0.5_f32);
@@ -213,12 +213,12 @@ let clip = Clip::named("button/feedback/hover_nudge")?;
 let preview = text("Scrub").play(Playback::new(clip)
     .driver(Driver::Manual(progress.clone())));
 let row = row![button, preview, slider(progress, 0., 1., 0.01)].gap(12.);
-<span class="boring">Ok::&lt;(), bamboui::Error&gt;(())</span></code></pre>
+<span class="boring">Ok::&lt;(), scraps_ui::Error&gt;(())</span></code></pre>
 <p><code>Clip::named</code> resolves the ID <strong>inside</strong> an animation manifest. <code>Clip::parse</code> accepts custom JSON. Presets include legacy numeric channels and CSS-style keyframes.</p>
 <p><code>Playback</code> supports clock, hover, press, click, toggle, state and manual progress. Keep its <code>control</code> signal to pause, seek, cancel or restart. <code>Transition</code> interpolates a CSS property toward a signal target.</p>
 <p>Clip delays, durations and seeks are in milliseconds. Runtime and shader clocks are in seconds. <code>.motion</code> is available for a custom per-element transform.</p>
 <h2 id="shader-surfaces"><a class="header" href="#shader-surfaces">Shader surfaces</a></h2>
-<pre><code class="language-rust">use bamboui::{shader::{HEADER, Preset}, prelude::*};
+<pre><code class="language-rust">use scraps_ui::{shader::{HEADER, Preset}, prelude::*};
 use std::rc::Rc;
 
 let code = r#"
@@ -231,26 +231,26 @@ let preset = Preset::parse(r#"{
 }"#, format!("{HEADER}\n{code}"))?;
 let surface = Rc::new(ShaderSurface::new(preset)?);
 let control = shader_surface(surface).size(440., 260.).rounded(12.);
-<span class="boring">Ok::&lt;(), bamboui::Error&gt;(())</span></code></pre>
-<p><code>Preset::parse</code> takes the complete WGSL source. <a href="https://github.com/naieum/bamboui-rs/blob/main/shaders/surface_header.wgsl">The supplied header</a> defines the vertex shader, <code>Varyings</code>, <code>u</code>, a sampled image and a sampler. Attach your fragment entry point as above. Use <code>set_params(theme, &amp;json)</code> to pack declared uniforms, <code>set_texture</code> for a source image, and <code>reset_state</code> to clear simulation history. Avoid constructing a new surface on every view rebuild. Keep an <code>Rc&lt;ShaderSurface&gt;</code> in app state.</p>
-<p>The surface manifest supports up to four persistent state textures and eight passes. A pass reads the previous texture and writes into a different target. The <a href="https://github.com/naieum/bamboui-rs/blob/main/src/shader/mod.rs">shader tests</a> include state feedback and pause/resume cases. See the gallery’s <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/assets/tide.json">Tidal Bloom manifest</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/assets/tide.wgsl">fragment code</a> and <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/studio.rs">Rust controller</a> for interaction and dynamic parameters.</p>
+<span class="boring">Ok::&lt;(), scraps_ui::Error&gt;(())</span></code></pre>
+<p><code>Preset::parse</code> takes the complete WGSL source. <a href="https://github.com/naieum/scraps_ui/blob/main/shaders/surface_header.wgsl">The supplied header</a> defines the vertex shader, <code>Varyings</code>, <code>u</code>, a sampled image and a sampler. Attach your fragment entry point as above. Use <code>set_params(theme, &amp;json)</code> to pack declared uniforms, <code>set_texture</code> for a source image, and <code>reset_state</code> to clear simulation history. Avoid constructing a new surface on every view rebuild. Keep an <code>Rc&lt;ShaderSurface&gt;</code> in app state.</p>
+<p>The surface manifest supports up to four persistent state textures and eight passes. A pass reads the previous texture and writes into a different target. The <a href="https://github.com/naieum/scraps_ui/blob/main/src/shader/mod.rs">shader tests</a> include state feedback and pause/resume cases. See the gallery’s <a href="https://github.com/naieum/scraps_ui/blob/main/examples/gallery/assets/tide.json">Tidal Bloom manifest</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/examples/gallery/assets/tide.wgsl">fragment code</a> and <a href="https://github.com/naieum/scraps_ui/blob/main/examples/gallery/studio.rs">Rust controller</a> for interaction and dynamic parameters.</p>
 <h2 id="effects-and-3d"><a class="header" href="#effects-and-3d">Effects and 3D</a></h2>
-<pre><code class="language-rust">use bamboui::prelude::*;
+<pre><code class="language-rust">use scraps_ui::prelude::*;
 
 let scene = scene3d(Scene3D::named("demo_cube")?).size(520., 320.);
 let lit = scene.effect(Effect::named("bloom")?);
 let frosted = div().size(240., 80.).rounded(14.)
     .backdrop(Effect::blur(9.)).child("Background blur");
-<span class="boring">Ok::&lt;(), bamboui::Error&gt;(())</span></code></pre>
-<p>Effects on a widget isolate its content. Backdrop effects sample the scene behind it. Both may require extra render targets and passes. The <code>bloom</code>, <code>crt</code> and <code>dither</code> presets use <a href="https://github.com/naieum/bamboui-rs/tree/main/shaders/effects">effect manifests</a>. <code>Effect::from_manifest</code> takes an explicit shader resolver.</p>
-<p>The 3D renderer has its own camera, depth target, lighting, meshes, OBJ import, transforms, instanced draws and custom materials. The build script embeds the <a href="https://github.com/naieum/bamboui-rs/tree/main/scenes">scene presets</a>.</p>
-<p>For a custom pass, implement <code>bamboui::gpu::GpuSurface::render</code>. The supplied <code>SurfaceFrame</code> borrows the renderer’s GPU, command encoder and a target. End all passes before returning. Pass the same <code>Rc</code> to <code>Canvas::surface</code> each frame.</p>
+<span class="boring">Ok::&lt;(), scraps_ui::Error&gt;(())</span></code></pre>
+<p>Effects on a widget isolate its content. Backdrop effects sample the scene behind it. Both may require extra render targets and passes. The <code>bloom</code>, <code>crt</code> and <code>dither</code> presets use <a href="https://github.com/naieum/scraps_ui/tree/main/shaders/effects">effect manifests</a>. <code>Effect::from_manifest</code> takes an explicit shader resolver.</p>
+<p>The 3D renderer has its own camera, depth target, lighting, meshes, OBJ import, transforms, instanced draws and custom materials. The build script embeds the <a href="https://github.com/naieum/scraps_ui/tree/main/scenes">scene presets</a>.</p>
+<p>For a custom pass, implement <code>scraps_ui::gpu::GpuSurface::render</code>. The supplied <code>SurfaceFrame</code> borrows the renderer’s GPU, command encoder and a target. End all passes before returning. Pass the same <code>Rc</code> to <code>Canvas::surface</code> each frame.</p>
 <p>Returning <code>Some(revision)</code> lets the renderer reuse a surface until its size, identity or revision changes. Return <code>None</code> for continuously changing content. Schedule updates on the host separately.</p>
 <h2 id="diagnostics-and-limits"><a class="header" href="#diagnostics-and-limits">Diagnostics and limits</a></h2>
 <ul>
-<li><code>BAMBOO_BENCH=1</code> logs the first desktop presentation and frame counters. <code>Runtime::stats</code> includes node, layout, binding, measure and display list counts. <code>Renderer::stats</code> reports instances, draws, passes, glyph and image uploads, rendered surfaces and recoveries.</li>
+<li><code>SCRAPS_UI_BENCH=1</code> logs the first desktop presentation and frame counters. <code>Runtime::stats</code> includes node, layout, binding, measure and display list counts. <code>Renderer::stats</code> reports instances, draws, passes, glyph and image uploads, rendered surfaces and recoveries.</li>
 <li><code>WGPU_BACKEND=vulkan</code> selects Vulkan on Linux. <code>WGPU_ADAPTER_NAME</code> filters compatible adapters by a case-insensitive name fragment. The wgpu power preference parser reads <code>WGPU_POWER_PREF</code>. An explicitly requested adapter must be available.</li>
-<li><code>BAMBOO_GPU_LIMITS</code> accepts a path to a JSON file. Example content is <code>{"max_offscreen_dimension":4096,"pipeline_cache_entries":128}</code>. Unknown fields and invalid limits are errors. These budgets apply to BamboUI allocations and still respect hardware limits.</li>
+<li><code>SCRAPS_UI_GPU_LIMITS</code> accepts a path to a JSON file. Example content is <code>{"max_offscreen_dimension":4096,"pipeline_cache_entries":128}</code>. Unknown fields and invalid limits are errors. These budgets apply to scrapsUI allocations and still respect hardware limits.</li>
 <li><code>Renderer::new</code> and <code>Renderer::headless</code> return errors for invalid shaders. The desktop renderer enables recovery for failed custom resources. Check <code>diagnostics()</code> and the inspector if a fallback appears. <code>Gpu::shader_diagnostics</code> exposes shader compiler messages.</li>
 <li>A bounded cache reuses successful pipelines and records failures. Persisting a native driver cache is optional and device-specific. Only restore trusted, private bytes created by the same compatible driver, as required by the unsafe API. WGSL is the default. The optional <code>baked-spirv</code> build uses Naga to compile the built-in UI, presentation and filter WGSL into validated SPIR-V.</li>
 </ul>

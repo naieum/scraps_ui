@@ -3,16 +3,16 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Development tools - BamboUI for Rust</title>
+        <title>Development tools - scrapsUI</title>
 
 
         <!-- Custom HTML head -->
-        <meta property="og:title" content="Development tools - BamboUI for Rust">
-        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
-        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:title" content="Development tools - scrapsUI">
+        <meta property="og:description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
+        <meta property="og:image" content="https://naieum.github.io/scraps_ui/images/studio.png">
         <meta property="og:type" content="website">
 
-        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -30,7 +30,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="bamboo-f14b18d4.css">
+        <link rel="stylesheet" href="scraps_ui-f14b18d4.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -140,10 +140,10 @@
                         </button>
                     </div>
 
-                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+                    <a class="menu-title" href="index.html" aria-label="scrapsUI home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>scrapsUI</span></a>
 
-                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
-                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                    <div class="right-buttons"><a class="api-link" href="api/scraps_ui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/scraps_ui" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
                         </a>
 
@@ -177,26 +177,26 @@
 
                 <div id="mdbook-content" class="content">
                     <main>
-                        <h1 id="bamboui-development-tools"><a class="header" href="#bamboui-development-tools">BamboUI development tools</a></h1>
-<p><code>bui</code> is a standalone Rust binary in <a href="https://github.com/naieum/bamboui-rs/tree/main/tools/bui">tools/bui</a>. Applications using <code>bamboui</code> as a dependency do not pull in the command-line parser or the HTML importer. Run the examples from the source workspace.</p>
-<pre><code class="language-bash">cargo build --locked -p bui
+                        <h1 id="scrapsui-development-tools"><a class="header" href="#scrapsui-development-tools">scrapsUI development tools</a></h1>
+<p><code>scraps_ui</code> is a standalone Rust binary in <a href="https://github.com/naieum/scraps_ui/tree/main/tools/cli">tools/cli</a>. Applications using <code>scraps_ui</code> as a dependency do not pull in the command-line parser or the HTML importer. Run the examples from the source workspace.</p>
+<pre><code class="language-bash">cargo build --locked -p scraps_ui_cli
 export PATH="$PWD/target/debug:$PATH"
-bui --help
-bui catalog
-bui catalog slider
-bui catalog --animations
-bui catalog --animations button/feedback/hover_nudge &gt; target/nudge.json
+scraps_ui --help
+scraps_ui catalog
+scraps_ui catalog slider
+scraps_ui catalog --animations
+scraps_ui catalog --animations button/feedback/hover_nudge &gt; target/nudge.json
 </code></pre>
-<p><code>cargo run -p bui -- catalog</code> works without a PATH change. The Linux gallery package installs <code>bui</code> beside <code>bamboui-gallery</code>. Use <code>--help</code> after a subcommand to list its arguments.</p>
+<p><code>cargo run -p scraps_ui_cli -- catalog</code> works without a PATH change. The Linux gallery package installs <code>scraps_ui</code> beside <code>scraps_ui_gallery</code>. Use <code>--help</code> after a subcommand to list its arguments.</p>
 <h2 id="preview-and-reload"><a class="header" href="#preview-and-reload">Preview and reload</a></h2>
-<pre><code class="language-bash">bui dev examples/live/counter.bui.json
-bui dev examples/live/card.html --width 800 --height 500 --bounds
-bui dev examples/live/builder/Cargo.toml
+<pre><code class="language-bash">scraps_ui dev examples/live/counter.bui.json
+scraps_ui dev examples/live/card.html --width 800 --height 500 --bounds
+scraps_ui dev examples/live/builder/Cargo.toml
 </code></pre>
 <ul>
-<li>Edit the <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/live/counter.bui.json">counter</a> while it is open. Click <strong>Add one</strong>, edit the label and save. The preview process keeps the count when the edit succeeds.</li>
-<li>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/live/card.html">HTML example</a> also watches resolved local CSS and image inputs. See the import limits below.</li>
-<li>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/live/builder/src/main.rs">Cargo example</a> watches the manifest and its <code>src</code> tree. It runs <code>cargo run --quiet --manifest-path …</code> in the manifest directory. <strong>Only use trusted Cargo projects.</strong> This executes build scripts and the project’s binary. The binary should write one JSON <code>Document</code> to stdout. Use stderr for logging.</li>
+<li>Edit the <a href="https://github.com/naieum/scraps_ui/blob/main/examples/live/counter.bui.json">counter</a> while it is open. Click <strong>Add one</strong>, edit the label and save. The preview process keeps the count when the edit succeeds.</li>
+<li>The <a href="https://github.com/naieum/scraps_ui/blob/main/examples/live/card.html">HTML example</a> also watches resolved local CSS and image inputs. See the import limits below.</li>
+<li>The <a href="https://github.com/naieum/scraps_ui/blob/main/examples/live/builder/src/main.rs">Cargo example</a> watches the manifest and its <code>src</code> tree. It runs <code>cargo run --quiet --manifest-path …</code> in the manifest directory. <strong>Only use trusted Cargo projects.</strong> This executes build scripts and the project’s binary. The binary should write one JSON <code>Document</code> to stdout. Use stderr for logging.</li>
 <li>A worker validates each generation. After a failed build or parse the last working revision stays on screen with an error panel. Fix the source and save to resume. A custom integration can use <code>LiveView::watch_inputs</code> and report additional source files.</li>
 <li><code>--screenshot target/preview.png</code> builds once, presents in a real window, saves and exits. The desktop uses its own clock and display scale. For a precise clock time or scale use <code>render</code>.</li>
 </ul>
@@ -235,41 +235,41 @@ bui dev examples/live/builder/Cargo.toml
 </code></pre>
 <p>Bindings read named entries and optional <code>format</code> replaces <code>{}</code> with the current value. Use <code>index</code> to select a member of an array, for example <code>{"bind":"range","index":1}</code> for a range slider’s upper value.</p>
 <p>Rust code can use <code>Document::signal</code> to access the same state and <code>ViewNode::bind</code> with <code>ViewNode::change</code> for two-way editing. <code>change</code> sends an edited control’s value to the named entry.</p>
-<p><code>click</code> supports <code>increment</code>, <code>set</code>, <code>toggle</code>, <code>copy</code>, <code>message</code>, <code>link</code>, <code>theme</code> and <code>reveal</code>. Your app handles requests such as opening a link. See <a href="https://github.com/naieum/bamboui-rs/blob/main/src/document/mod.rs">the schema and interpreter</a> and <a href="https://github.com/naieum/bamboui-rs/blob/main/src/document/style.rs">style parser</a>. Use ordinary Rust views when you need application logic or callbacks.</p>
+<p><code>click</code> supports <code>increment</code>, <code>set</code>, <code>toggle</code>, <code>copy</code>, <code>message</code>, <code>link</code>, <code>theme</code> and <code>reveal</code>. Your app handles requests such as opening a link. See <a href="https://github.com/naieum/scraps_ui/blob/main/src/document/mod.rs">the schema and interpreter</a> and <a href="https://github.com/naieum/scraps_ui/blob/main/src/document/style.rs">style parser</a>. Use ordinary Rust views when you need application logic or callbacks.</p>
 <h2 id="inspect-and-render"><a class="header" href="#inspect-and-render">Inspect and render</a></h2>
-<pre><code class="language-bash">bui inspect examples/live/card.html --width 800 --height 500
-bui inspect examples/live/counter.bui.json --json &gt; target/tree.json
-bui inspector --input target/tree.json
-bui render examples/live/card.html --width 800 --height 500 --scale 2 --time 0.5 -o target/card.png
+<pre><code class="language-bash">scraps_ui inspect examples/live/card.html --width 800 --height 500
+scraps_ui inspect examples/live/counter.bui.json --json &gt; target/tree.json
+scraps_ui inspector --input target/tree.json
+scraps_ui render examples/live/card.html --width 800 --height 500 --scale 2 --time 0.5 -o target/card.png
 </code></pre>
 <p><code>inspect</code> computes a retained tree without a window or GPU. A snapshot records node keys, parent links, rectangles, clips, interaction state, diagnostics and frame statistics.</p>
 <p><code>render</code> uses an offscreen GPU adapter. Width and height are logical units. Scale 2 here gives a 1600 × 1000 image. <code>--time</code> is in seconds. Pass <code>--light</code> for the light theme. Snapshots, logs and screenshots can contain application data.</p>
 <p>In a standard desktop window <strong>F11</strong> toggles the layout overlay. <strong>F12</strong> starts a separate inspector with a picker, tree, frame information and console. It looks beside the executable or one level up from a Cargo <code>examples</code> directory.</p>
-<p>Set <code>BAMBOO_DEVTOOLS_BIN</code> to an absolute path to the trusted <code>bui</code> executable if needed. Set <code>WindowOptions::allow_devtools</code> to false to disable the integration. The inspector communicates over child process pipes. No server is required.</p>
+<p>Set <code>SCRAPS_UI_DEVTOOLS_BIN</code> to an absolute path to the trusted <code>scraps_ui</code> executable if needed. Set <code>WindowOptions::allow_devtools</code> to false to disable the integration. The inspector communicates over child process pipes. No server is required.</p>
 <h2 id="import-local-html-and-css"><a class="header" href="#import-local-html-and-css">Import local HTML and CSS</a></h2>
-<pre><code class="language-bash">bui port examples/live/card.html --strict --gaps target/gaps.json -o target/card.rs
-bui port examples/live/card.html --format json -o target/card.bui.json
-bui port examples/live/card.html --format builder -o target/builder.rs
-bui anim tools/bui/tests/fixtures/card.css --name enter --timing '360ms ease both' -o target/enter.json
+<pre><code class="language-bash">scraps_ui port examples/live/card.html --strict --gaps target/gaps.json -o target/card.rs
+scraps_ui port examples/live/card.html --format json -o target/card.bui.json
+scraps_ui port examples/live/card.html --format builder -o target/builder.rs
+scraps_ui anim tools/cli/tests/fixtures/card.css --name enter --timing '360ms ease both' -o target/enter.json
 </code></pre>
-<p>The default output is a Rust desktop program using <code>bamboui::prelude</code>. Use it as <code>src/main.rs</code> in a project that depends on the library. The builder form prints the document for <code>bui dev Cargo.toml</code>. Use the JSON output directly with <code>dev</code>, <code>inspect</code> or <code>render</code>.</p>
+<p>The default output is a Rust desktop program using <code>scraps_ui::prelude</code>. Use it as <code>src/main.rs</code> in a project that depends on the library. The builder form prints the document for <code>scraps_ui dev Cargo.toml</code>. Use the JSON output directly with <code>dev</code>, <code>inspect</code> or <code>render</code>.</p>
 <p>The importer maps common semantic tags, form controls, local images, inline declarations and linked stylesheets. It handles supported selectors, variables, layout, colors and keyframes. Repeat <code>--css path.css</code> for each additional stylesheet. The importer resolves implicit file references under the HTML directory.</p>
 <p>The importer skips remote stylesheets and JavaScript, including event handlers. It neither opens a browser nor fetches network resources.</p>
 <p>Check the gap report and compare the output with the original. Some browser layouts have no exact native equivalent. In strict mode, any reported gap stops the importer before it writes the output.</p>
 <h2 id="application-identity"><a class="header" href="#application-identity">Application identity</a></h2>
-<p>Use the <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/assets/app.bamboo.json">gallery’s manifest</a> as a reference. Keep the reverse-domain ID, Linux desktop basename, WM class and runtime app ID consistent. The icon paths are relative to the manifest folder. Use a square, high-resolution master image.</p>
-<pre><code class="language-bash">manifest=examples/gallery/assets/app.bamboo.json
-bui iconpack validate --manifest "$manifest"
-bui iconpack generate --manifest "$manifest" -o target/icons
+<p>Use the <a href="https://github.com/naieum/scraps_ui/blob/main/examples/gallery/assets/app.scraps_ui.json">gallery’s manifest</a> as a reference. Keep the reverse-domain ID, Linux desktop basename, WM class and runtime app ID consistent. The icon paths are relative to the manifest folder. Use a square, high-resolution master image.</p>
+<pre><code class="language-bash">manifest=examples/gallery/assets/app.scraps_ui.json
+scraps_ui iconpack validate --manifest "$manifest"
+scraps_ui iconpack generate --manifest "$manifest" -o target/icons
 cargo build --locked --release --example gallery
 # Run the matching staging command for the binary you built
-bui iconpack app-dir --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.AppDir
-bui iconpack mac-bundle --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.app
+scraps_ui iconpack app-dir --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.AppDir
+scraps_ui iconpack mac-bundle --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.app
 </code></pre>
 <p><code>generate</code> creates platform metadata, PNG sizes, hicolor files, ICO, ICNS and a Rust asset module. The staging commands copy the supplied executable. They do not cross-compile, sign or publish an app. See <a href="arch.html">the Arch guide</a> for packaging the gallery together with its inspector and notices.</p>
 <p>For XDG desktop integration you can test install and removal in an isolated data directory. These two commands manage launchers and icons. Supply the executable separately on the application’s search path.</p>
-<pre><code class="language-bash">bui iconpack install-user --manifest "$manifest" --data-home "$PWD/target/mock-xdg"
-bui iconpack remove-user --app-id art.bamboui.RustGallery --data-home "$PWD/target/mock-xdg"
+<pre><code class="language-bash">scraps_ui iconpack install-user --manifest "$manifest" --data-home "$PWD/target/mock-xdg"
+scraps_ui iconpack remove-user --app-id io.github.naieum.scrapsUI.Gallery --data-home "$PWD/target/mock-xdg"
 </code></pre>
 <p>Omitting <code>--data-home</code> targets your actual XDG data home. The installer records managed files and checks for conflicts or local changes before replacing or removing them. Launching a normal window never invokes installation.</p>
 

@@ -3,16 +3,16 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Changes from C++ - BamboUI for Rust</title>
+        <title>Changes from C++ - scrapsUI</title>
 
 
         <!-- Custom HTML head -->
-        <meta property="og:title" content="Changes from C++ - BamboUI for Rust">
-        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
-        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:title" content="Changes from C++ - scrapsUI">
+        <meta property="og:description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
+        <meta property="og:image" content="https://naieum.github.io/scraps_ui/images/studio.png">
         <meta property="og:type" content="website">
 
-        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -30,7 +30,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="bamboo-f14b18d4.css">
+        <link rel="stylesheet" href="scraps_ui-f14b18d4.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -140,10 +140,10 @@
                         </button>
                     </div>
 
-                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+                    <a class="menu-title" href="index.html" aria-label="scrapsUI home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>scrapsUI</span></a>
 
-                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
-                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                    <div class="right-buttons"><a class="api-link" href="api/scraps_ui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/scraps_ui" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
                         </a>
 
@@ -186,24 +186,45 @@
 <tr><th>Area</th><th>Rust implementation</th><th>Migration notes</th></tr>
 </thead>
 <tbody>
-<tr><td>Distribution</td><td><code>bamboui</code> Cargo dependency, optional <code>bui</code> and <code>bamboui-ffi</code> workspace packages</td><td>Use <a href="getting-started.html#create-the-project">the Git tag or a local checkout</a>.</td></tr>
+<tr><td>Distribution</td><td><code>scraps_ui</code> Cargo dependency, optional <code>scraps_ui_cli</code> and <code>scraps_ui_ffi</code> workspace packages</td><td>Use <a href="getting-started.html#create-the-project">the Git tag or a local checkout</a>.</td></tr>
 <tr><td>Views and state</td><td>Owned <code>Element</code> trees, <code>Component</code>, closures, <code>Signal&lt;T&gt;</code> and retained per-window state</td><td>Port existing C++ views to Rust. The types have separate ownership rules and no shared binary layout.</td></tr>
 <tr><td>Desktop windows</td><td><a href="windows.html">One native event loop for multiple windows</a>, window-local runtime and input, shared GPU on compatible displays, <a href="workbench.html#docking-and-persistence">docking and layout restore</a></td><td><code>WindowOptions</code> adds <code>maximized</code> in 0.2. Dock layouts use application panel keys. Window placement on Wayland depends on the compositor.</td></tr>
 <tr><td>Layout</td><td>Taffy flex, grid and block layout, scrollbars, clipping, transforms, virtualized rows</td><td>Float rounding, intrinsic text sizes and line breaks can differ. Stable keys preserve interaction state.</td></tr>
 <tr><td>Component registry</td><td>39 discovered component directories, typed functions and <code>ui.create</code></td><td>The 31 standard manifests preserve upstream schema data. Eight visual components have independent implementations. Some advanced part styles, editor and Markdown options have different defaults or limited behavior. Registry entries can carry extra metadata.</td></tr>
-<tr><td>Animations</td><td>All 116 bundled clips, legacy channels, CSS keyframes, easing, playback controls, scroll and view progress, transitions</td><td>Use the manifest ID. CSS values and interpolation follow the supported subset in <a href="https://github.com/naieum/bamboui-rs/tree/main/src/animation/css">animation/css</a>.</td></tr>
+<tr><td>Animations</td><td>All 116 bundled clips, legacy channels, CSS keyframes, easing, playback controls, scroll and view progress, transitions</td><td>Use the manifest ID. CSS values and interpolation follow the supported subset in <a href="https://github.com/naieum/scraps_ui/tree/main/src/animation/css">animation/css</a>.</td></tr>
 <tr><td>Drawing</td><td>Instanced WGSL UI renderer, dynamic and baked text atlases, images, Canvas2D, custom passes, post effects, shader surfaces and Scene3D</td><td>The device layer uses wgpu 30. Dawn handles and private GPU data structures are incompatible. Shaders must match their declared bindings.</td></tr>
 <tr><td>Live preview</td><td>Rust Cargo builders, HTML and schema 1 documents</td><td>A compiler process returns a serialized view. Arbitrary running Rust code, closures and binary plugins cannot be swapped this way.</td></tr>
-<tr><td>Inspector</td><td>Separate <code>bui</code> process, snapshot export, live tree selection, layout view, logging and overlay</td><td>F11 and F12 are application shortcuts. A desktop compositor may reserve a shortcut before the window sees it.</td></tr>
+<tr><td>Inspector</td><td>Separate <code>scraps_ui</code> process, snapshot export, live tree selection, layout view, logging and overlay</td><td>F11 and F12 are application shortcuts. A desktop compositor may reserve a shortcut before the window sees it.</td></tr>
 <tr><td>C interoperability</td><td>Callback and document hosts, native surface plugins</td><td>See <a href="hosts.html">C and C++ hosts</a>. The CPU readback interface is synchronous. Rust callers can share GPU commands without a CPU copy.</td></tr>
 </tbody>
 </table>
 </div>
 <p>The <a href="views.html">view guide</a> maps common C++ concepts to Rust. The <a href="components.html">component index</a> lists all 39 IDs. The <a href="credits.html">credits</a> list the assets and manifests from the C++ project. Aurora, Dot Grid, Particles, Waves, Tilted Card, Spotlight Card, Count Up and Shiny Text, as well as several shader presets, use original visuals. Expect different pixels and parameter ranges.</p>
 <p>The <a href="workbench.html">Workbench controllers</a> extend the original catalog. Rust users construct them directly. They have no corresponding numeric C ABI entry, and serialized dock layouts and design projects have their own versioned formats.</p>
+<h2 id="updating-from-bamboui-03"><a class="header" href="#updating-from-bamboui-03">Updating from bamboui 0.3</a></h2>
+<p>The Rust port is now <strong>scrapsUI</strong>. Use <code>scraps_ui</code> for the repository, Cargo package, Rust imports and CLI. You can still build the <a href="https://github.com/naieum/scraps_ui/tree/v0.3.0">0.3.0 source</a> with the old names.</p>
+<ol>
+<li>
+<p>Replace the old <code>bamboui</code> entry under <code>[dependencies]</code>. Keep any <code>features</code> and <code>default-features</code> settings your app needs.</p>
+<pre><code class="language-toml">scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0" }
+</code></pre>
+</li>
+<li>
+<p>Change <code>bamboui::</code> to <code>scraps_ui::</code> in your Rust files and update feature paths such as <code>scraps_ui/desktop</code> in Cargo.toml. Run <code>cargo check</code> to refresh your lockfile.</p>
+</li>
+<li>
+<p>If you use the inspector or live preview, build it with <code>cargo build --locked -p scraps_ui_cli</code> in the framework repository. Run <code>scraps_ui</code> in place of <code>bui</code>. Existing <code>.bui.json</code> views still load.</p>
+</li>
+<li>
+<p>Change the prefix on runtime settings from <code>BAMBOO_</code> to <code>SCRAPS_UI_</code>. For example, use <code>SCRAPS_UI_WINDOW_BACKEND=wayland</code>. See <a href="arch.html">Arch and Omarchy</a> for the new gallery and inspector window IDs.</p>
+</li>
+<li>
+<p>For C and C++ hosts, build <code>scraps_ui_ffi</code> and <a href="hosts.html#run-the-hosts">link the new library</a>. The original <code>bamboo_*</code> function names, layouts and native plugin ABI stay the same.</p>
+</li>
+</ol>
 <h2 id="updating-from-rust-02"><a class="header" href="#updating-from-rust-02">Updating from Rust 0.2</a></h2>
 <ol>
-<li>Point your Cargo dependency at the updated workspace. If you specified a <code>0.2</code> version alongside the path, change it to <code>0.3</code>. Regenerate your application’s lockfile with Cargo.</li>
+<li>Follow the <a href="#updating-from-bamboui-03">0.3 migration steps</a> above. If you use a path dependency with a version constraint, update the constraint to <code>0.4</code>.</li>
 <li>Add an <code>Event::Access</code> arm to exhaustive event matches. Custom controls can handle value changes, increments, selection and expansion from assistive technology. See <a href="workbench.html#screen-readers">screen reader integration</a>.</li>
 <li>Views that use builders can keep using them. If you construct literal elements or contexts, account for the new accessibility, direction, theme and scrolling fields. The framework supplies the paint, event and motion contexts to callbacks.</li>
 <li>Enable <code>services</code> for system dialogs, tray and notifications or <code>pdf</code> for PDF rendering. Existing document views still use schema 1. The <a href="workbench.html#docking-and-persistence">layout file</a> is a separate file with its own version.</li>
@@ -235,7 +256,7 @@
 </div>
 <p>The target is native desktop Rust applications. There is no supported browser/Wasm build, mobile shell or C++ source compatibility layer. Use the <a href="arch.html">Linux guide</a> for backend selection, diagnostic settings and the test VM’s Mesa workaround.</p>
 <h2 id="shared-textures"><a class="header" href="#shared-textures">Shared textures</a></h2>
-<p>The host and producer agree on the <a href="https://github.com/naieum/bamboui-rs/blob/main/include/bamboo/native/native_surface_c.h">native surface ABI</a>, a compatible device, texture layout, lifetime and synchronization. A producer must keep handles valid through release. <code>NativeSurface</code> can also use a custom importer or a pixel fallback where available. The host does not make arbitrary driver handles safe. Read the import safety contracts before using these APIs.</p>
+<p>The host and producer agree on the <a href="https://github.com/naieum/scraps_ui/blob/main/include/bamboo/native/native_surface_c.h">native surface ABI</a>, a compatible device, texture layout, lifetime and synchronization. A producer must keep handles valid through release. <code>NativeSurface</code> can also use a custom importer or a pixel fallback where available. The host does not make arbitrary driver handles safe. Read the import safety contracts before using these APIs.</p>
 <div class="table-wrapper">
 <table>
 <thead>
@@ -249,7 +270,7 @@
 </tbody>
 </table>
 </div>
-<p>These are imports into the renderer. They do not promise a zero-copy presentation path on every device. <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/native.rs">Native tests</a> exercise explicit producer lifetimes, validation and fallback paths. <a href="testing.html">Testing</a> documents the device prerequisites.</p>
+<p>These are imports into the renderer. They do not promise a zero-copy presentation path on every device. <a href="https://github.com/naieum/scraps_ui/blob/main/tests/native.rs">Native tests</a> exercise explicit producer lifetimes, validation and fallback paths. <a href="testing.html">Testing</a> documents the device prerequisites.</p>
 
                     </main>
 

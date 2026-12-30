@@ -3,16 +3,16 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Build and test - BamboUI for Rust</title>
+        <title>Build and test - scrapsUI</title>
 
 
         <!-- Custom HTML head -->
-        <meta property="og:title" content="Build and test - BamboUI for Rust">
-        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
-        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:title" content="Build and test - scrapsUI">
+        <meta property="og:description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
+        <meta property="og:image" content="https://naieum.github.io/scraps_ui/images/studio.png">
         <meta property="og:type" content="website">
 
-        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -30,7 +30,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="bamboo-f14b18d4.css">
+        <link rel="stylesheet" href="scraps_ui-f14b18d4.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -140,10 +140,10 @@
                         </button>
                     </div>
 
-                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+                    <a class="menu-title" href="index.html" aria-label="scrapsUI home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>scrapsUI</span></a>
 
-                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
-                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                    <div class="right-buttons"><a class="api-link" href="api/scraps_ui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/scraps_ui" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
                         </a>
 
@@ -184,22 +184,22 @@
 rustfmt --edition 2024 --check components/*/mod.rs
 cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 cargo test --locked --workspace
-cargo test --locked -p bamboui --no-default-features
-cargo test --locked -p bamboui --doc --all-features
+cargo test --locked -p scraps_ui --no-default-features
+cargo test --locked -p scraps_ui --doc --all-features
 cargo test --locked --example gallery
 cargo test --locked --example workbench --features pdf,services
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps --all-features
 cargo run --locked --example bake_atlas -- --check
 </code></pre>
-<p>Cargo tests compile the Rust snippets in the public guides via <a href="https://github.com/naieum/bamboui-rs/blob/main/src/lib.rs">lib.rs</a>. The standalone <a href="https://github.com/naieum/bamboui-rs/tree/main/examples/starter">starter</a> and <a href="https://github.com/naieum/bamboui-rs/tree/main/examples/live/builder">live builder</a> deliberately have independent workspaces. Check both as external consumers.</p>
+<p>Cargo tests compile the Rust snippets in the public guides via <a href="https://github.com/naieum/scraps_ui/blob/main/src/lib.rs">lib.rs</a>. The standalone <a href="https://github.com/naieum/scraps_ui/tree/main/examples/starter">starter</a> and <a href="https://github.com/naieum/scraps_ui/tree/main/examples/live/builder">live builder</a> deliberately have independent workspaces. Check both as external consumers.</p>
 <pre><code class="language-bash">cargo test --locked --manifest-path examples/starter/Cargo.toml
 cargo run --locked --manifest-path examples/live/builder/Cargo.toml &gt; target/preview.json
-cargo run --locked -p bui -- inspect target/preview.json
+cargo run --locked -p scraps_ui_cli -- inspect target/preview.json
 cargo test --locked --test reload -- --ignored
 </code></pre>
 <h2 id="rendering-and-interaction"><a class="header" href="#rendering-and-interaction">Rendering and interaction</a></h2>
 <p>With a WebGPU adapter, including a compatible software Vulkan driver in CI, run</p>
-<pre><code class="language-bash">cargo test --locked -p bamboui --all-features --lib --test gpu --test pipeline --test catalog --test embedding -- --include-ignored --skip private_bus_roundtrip --test-threads=1
+<pre><code class="language-bash">cargo test --locked -p scraps_ui --all-features --lib --test gpu --test pipeline --test catalog --test embedding -- --include-ignored --skip private_bus_roundtrip --test-threads=1
 cargo run --locked --example gallery -- --capture target/gallery
 cargo run --locked --example gallery -- --size 488x360 --scale 2 --capture target/tile
 cargo run --locked --example gallery -- --light --size 320x280 --capture target/compact
@@ -207,7 +207,7 @@ cargo run --locked --example gallery -- --light --size 320x280 --capture target/
 <p>The tests check pixel values, transformed clipping, hit testing, gradient borders, shader state and post-processing. They also cover error recovery, the glyph atlas, host command encoders, component factories and scene depth.</p>
 <p>Gallery captures use fixed animation times. Rasterization, font fallback and display color management can vary across systems.</p>
 <pre><code class="language-bash"># On a desktop
-cargo build --locked -p bui
+cargo build --locked -p scraps_ui_cli
 cargo run --locked --example gallery -- --screenshot target/window.png
 cargo run --locked --manifest-path examples/starter/Cargo.toml --bin counter -- target/counter.png
 # Windowless host-owned render path
@@ -219,12 +219,12 @@ cargo run --locked --manifest-path examples/starter/Cargo.toml --no-default-feat
 <pre><code class="language-sh">cargo run --locked --example windows -- --verify target/window-check
 cargo run --locked --example gallery -- --verify-tabs target/tab-check
 </code></pre>
-<p>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/window_demo/check.rs">settings and preview test</a> checks that both windows share the device and keep separate local state. It sends typed text to the preview without forcing a redraw. It also checks a close veto, a singleton window that reopens and a stale handle.</p>
-<p>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/verify.rs">gallery test</a> needs an initial width of at least 320 logical units. It drags a tab out, edits the document, docks it again and checks the caret and undo history. It opens an independent project while the editor has focus and checks for repeats of the New window shortcut.</p>
+<p>The <a href="https://github.com/naieum/scraps_ui/blob/main/examples/window_demo/check.rs">settings and preview test</a> checks that both windows share the device and keep separate local state. It sends typed text to the preview without forcing a redraw. It also checks a close veto, a singleton window that reopens and a stale handle.</p>
+<p>The <a href="https://github.com/naieum/scraps_ui/blob/main/examples/gallery/verify.rs">gallery test</a> needs an initial width of at least 320 logical units. It drags a tab out, edits the document, docks it again and checks the caret and undo history. It opens an independent project while the editor has focus and checks for repeats of the New window shortcut.</p>
 <p>The test then detaches all three tabs and docks them together. Finally, it closes the original gallery while a detached editor stays open.</p>
 <p>For an interactive check, edit the title in <code>cargo run --example windows</code> and watch the preview update without touching it. See <a href="windows.html">window behavior and shortcuts</a>.</p>
 <h2 id="workbench"><a class="header" href="#workbench">Workbench</a></h2>
-<p>Run the <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/desk/check.rs">save and restore check</a> in two processes. Use a disposable data directory. Both steps write captures and a layout.</p>
+<p>Run the <a href="https://github.com/naieum/scraps_ui/blob/main/examples/desk/check.rs">save and restore check</a> in two processes. Use a disposable data directory. Both steps write captures and a layout.</p>
 <pre><code class="language-sh">cargo build --locked --example workbench --features pdf,services
 target/debug/examples/workbench --verify save target/desk-check
 target/debug/examples/workbench --verify restore target/desk-check
@@ -234,18 +234,18 @@ target/debug/examples/workbench --language ar --capture target/desk-ar
 </code></pre>
 <p>The first process drags the grid tab out of the window and edits January with F2. It checks that the main chart updates and saves both window positions. The second process restores the grid in a separate window. It checks that the windows share a GPU, docks the grid and checks the updated file.</p>
 <p>A packaged binary takes the same flags after <code>--workbench</code>.</p>
-<p>The Rust tests cover <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/workspace.rs">docking</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/accessibility.rs">accessibility</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/grid.rs">grid virtualization</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/localization.rs">localization</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/designer.rs">the visual editor</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/readers.rs">document readers</a> and <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/visuals.rs">chart, graph and timeline input</a>. The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/desk/tests.rs">example tests</a> drive these together across window sizes.</p>
-<p>On Linux, run the <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-linux-services.py">desktop integration check</a> with Xvfb, xauth, a working Vulkan driver, dbus-run-session, AT-SPI, Python dbus and PyGObject.</p>
+<p>The Rust tests cover <a href="https://github.com/naieum/scraps_ui/blob/main/tests/workspace.rs">docking</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/tests/accessibility.rs">accessibility</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/tests/grid.rs">grid virtualization</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/tests/localization.rs">localization</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/tests/designer.rs">the visual editor</a>, <a href="https://github.com/naieum/scraps_ui/blob/main/tests/readers.rs">document readers</a> and <a href="https://github.com/naieum/scraps_ui/blob/main/tests/visuals.rs">chart, graph and timeline input</a>. The <a href="https://github.com/naieum/scraps_ui/blob/main/examples/desk/tests.rs">example tests</a> drive these together across window sizes.</p>
+<p>On Linux, run the <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/test-linux-services.py">desktop integration check</a> with Xvfb, xauth, a working Vulkan driver, dbus-run-session, AT-SPI, Python dbus and PyGObject.</p>
 <pre><code class="language-sh">cargo build --locked --example gallery --features services,pdf
 python3 scripts/test-linux-services.py target/debug/examples/gallery
 </code></pre>
 <p>It uses its own X display, accessibility registry, home directory and D-Bus session. It checks window actions over AT-SPI and supplies test endpoints for the notification, tray and file chooser interfaces. It does not send alerts to your desktop. This checks the service protocols. Use an interactive screen reader and your desktop’s providers to evaluate the spoken experience and system presentation.</p>
-<p>Set <code>BAMBOO_TEST_DIALOG=1</code> with Zenity and xdotool installed to exercise the actual Linux message dialog. The test waits for it to appear on the private display, sends Return and checks the callback in the accessibility tree. For slow virtual machines increase <code>BAMBOO_TEST_TIMEOUT</code> in seconds.</p>
-<p>The Linux test also invokes <strong>Detach Records</strong> and <strong>Dock</strong> over AT-SPI. On Windows, <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-windows-access.ps1">test-windows-access.ps1</a> exercises button names, theme switching and docking through UI Automation. Run it against a gallery executable using the <a href="windows-platform.html#repeat-the-checks">PowerShell commands</a>. These integration checks cover the accessible controls and their actions. Listening to screen-reader output and reviewing the reading order still require a manual check.</p>
-<p>On macOS, run <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-macos-access.sh"><code>scripts/test-macos-access.sh</code></a> with the native Rust toolchain, Apple command-line tools and Python 3. A small <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/macos/access.rs">Rust app</a> asks <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/macos/access.m">AppKit</a> for the buttons in its own views. It presses <strong>Detach Records</strong> and <strong>Dock</strong> through <code>accessibilityPerformPress</code>, then finds <strong>Readings</strong> back in the original window. This check needs a desktop and a Metal device. It does not inspect other apps or change accessibility permissions.</p>
+<p>Set <code>SCRAPS_UI_TEST_DIALOG=1</code> with Zenity and xdotool installed to exercise the actual Linux message dialog. The test waits for it to appear on the private display, sends Return and checks the callback in the accessibility tree. For slow virtual machines increase <code>SCRAPS_UI_TEST_TIMEOUT</code> in seconds.</p>
+<p>The Linux test also invokes <strong>Detach Records</strong> and <strong>Dock</strong> over AT-SPI. On Windows, <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/test-windows-access.ps1">test-windows-access.ps1</a> exercises button names, theme switching and docking through UI Automation. Run it against a gallery executable using the <a href="windows-platform.html#repeat-the-checks">PowerShell commands</a>. These integration checks cover the accessible controls and their actions. Listening to screen-reader output and reviewing the reading order still require a manual check.</p>
+<p>On macOS, run <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/test-macos-access.sh"><code>scripts/test-macos-access.sh</code></a> with the native Rust toolchain, Apple command-line tools and Python 3. A small <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/macos/access.rs">Rust app</a> asks <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/macos/access.m">AppKit</a> for the buttons in its own views. It presses <strong>Detach Records</strong> and <strong>Dock</strong> through <code>accessibilityPerformPress</code>, then finds <strong>Readings</strong> back in the original window. This check needs a desktop and a Metal device. It does not inspect other apps or change accessibility permissions.</p>
 <h2 id="native-and-platform-fixtures"><a class="header" href="#native-and-platform-fixtures">Native and platform fixtures</a></h2>
 <pre><code class="language-bash"># macOS and Linux, requires C11 and C++17 compilers
-cargo build --locked -p bamboui-ffi
+cargo build --locked -p scraps_ui_ffi
 scripts/test-hosts.sh target/debug target/hosts
 # Adds a C++20 plugin and, on macOS, an IOSurface fixture
 scripts/test-native.sh
@@ -253,18 +253,18 @@ scripts/test-native.sh
 cargo test --locked --features ibus --lib private_bus_roundtrip -- --ignored
 </code></pre>
 <p>These checks compile native fixtures and the separate shared library. They are unnecessary for ordinary Rust development. The <a href="hosts.html">C and C++ guide</a> covers the ownership contract.</p>
-<p>For Windows see <a href="windows-platform.html#repeat-the-checks">PowerShell checks and the DXGI texture test</a>. The test imports the same texture twice, waits for a shared fence and compares each frame with an independent byte buffer. The <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-hosts.ps1">MinGW host script</a> exercises the DLL separately.</p>
-<p>On Linux the following opt-in tests require appropriate system interfaces. The first needs access to <code>/dev/udmabuf</code> and an adapter with DMA-BUF support. The second needs an EGL device with EGLImage and fence extensions. The <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/native.rs">test code</a> imports real producer objects.</p>
+<p>For Windows see <a href="windows-platform.html#repeat-the-checks">PowerShell checks and the DXGI texture test</a>. The test imports the same texture twice, waits for a shared fence and compares each frame with an independent byte buffer. The <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/test-hosts.ps1">MinGW host script</a> exercises the DLL separately.</p>
+<p>On Linux the following opt-in tests require appropriate system interfaces. The first needs access to <code>/dev/udmabuf</code> and an adapter with DMA-BUF support. The second needs an EGL device with EGLImage and fence extensions. The <a href="https://github.com/naieum/scraps_ui/blob/main/tests/native.rs">test code</a> imports real producer objects.</p>
 <pre><code class="language-bash">WGPU_BACKEND=vulkan cargo test --locked --test native vulkan_dma_buf -- --ignored
 cargo test --locked --test native egl_image_and_fence -- --ignored
 </code></pre>
 <p>The clipboard test <strong>overwrites clipboard contents</strong>. Only run it in a disposable Wayland session with <code>wl-copy</code> and <code>wl-paste</code> and a compositor that supports the data control protocol.</p>
-<pre><code class="language-bash">env -u DISPLAY BAMBOO_TEST_CLIPBOARD=1 cargo test --locked --test desktop wayland_clipboard_interoperates -- --ignored
+<pre><code class="language-bash">env -u DISPLAY SCRAPS_UI_TEST_CLIPBOARD=1 cargo test --locked --test desktop wayland_clipboard_interoperates -- --ignored
 </code></pre>
 <h2 id="performance"><a class="header" href="#performance">Performance</a></h2>
 <pre><code class="language-bash">cargo run --locked --release --example bench -- --gpu --samples 180
 </code></pre>
-<p><a href="https://github.com/naieum/bamboui-rs/blob/main/examples/bench.rs">The benchmark</a> lays out 25 cards with 32 bars each, 877 nodes at 1280 × 900. Each case has eight warm-ups. Standard output is newline-delimited JSON with nearest-rank percentiles and last-frame counters. Omit <code>--gpu</code> for CPU cases only. Idle samples average 1,024 consecutive calls to avoid timer quantization. Other cases measure one call per sample.</p>
+<p><a href="https://github.com/naieum/scraps_ui/blob/main/examples/bench.rs">The benchmark</a> lays out 25 cards with 32 bars each, 877 nodes at 1280 × 900. Each case has eight warm-ups. Standard output is newline-delimited JSON with nearest-rank percentiles and last-frame counters. Omit <code>--gpu</code> for CPU cases only. Idle samples average 1,024 consecutive calls to avoid timer quantization. Other cases measure one call per sample.</p>
 <p>One local Apple M1 Pro run with 180 samples gave the following times in microseconds, rounded. These measurements describe this synthetic scene, compiler and machine. They are not a cross-platform frame rate prediction.</p>
 <div class="table-wrapper">
 <table>
@@ -282,9 +282,9 @@ cargo test --locked --test native egl_image_and_fence -- --ignored
 </tbody>
 </table>
 </div>
-<p>The last GPU sample recorded 851 display commands and 1,026 instances in one draw and one render pass. It waited for device completion after submission. There is no swapchain, window presentation or image readback in this benchmark. Custom surfaces, textures and isolated filters can increase the draw and pass counts. For a desktop run use <code>BAMBOO_BENCH=1</code> to inspect presentation and renderer counters.</p>
+<p>The last GPU sample recorded 851 display commands and 1,026 instances in one draw and one render pass. It waited for device completion after submission. There is no swapchain, window presentation or image readback in this benchmark. Custom surfaces, textures and isolated filters can increase the draw and pass counts. For a desktop run use <code>SCRAPS_UI_BENCH=1</code> to inspect presentation and renderer counters.</p>
 <h2 id="build-the-guides-and-rust-api"><a class="header" href="#build-the-guides-and-rust-api">Build the guides and Rust API</a></h2>
-<p>Use Python 3 and mdBook 0.5.4. The <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/build-docs.py">documentation script</a> reads the same Markdown files as GitHub. It builds the API with all Cargo features for your current platform.</p>
+<p>Use Python 3 and mdBook 0.5.4. The <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/build-docs.py">documentation script</a> reads the same Markdown files as GitHub. It builds the API with all Cargo features for your current platform.</p>
 <ol>
 <li>
 <p>Install mdBook if you need it.</p>
@@ -308,16 +308,16 @@ cargo test --locked --test native egl_image_and_fence -- --ignored
 <p>Press Ctrl+C in the terminal to stop the server.</p>
 </li>
 </ol>
-<p>To add a guide, include it in <a href="https://github.com/naieum/bamboui-rs/blob/main/docs/SUMMARY.md">SUMMARY.md</a>. For a page with Rust snippets, include it in the test module in <a href="https://github.com/naieum/bamboui-rs/blob/main/src/lib.rs">lib.rs</a>.</p>
+<p>To add a guide, include it in <a href="https://github.com/naieum/scraps_ui/blob/main/docs/SUMMARY.md">SUMMARY.md</a>. For a page with Rust snippets, include it in the test module in <a href="https://github.com/naieum/scraps_ui/blob/main/src/lib.rs">lib.rs</a>.</p>
 <h2 id="packaging-checks"><a class="header" href="#packaging-checks">Packaging checks</a></h2>
-<pre><code class="language-bash">cargo package --locked -p bamboui --allow-dirty
-cargo package --list -p bamboui --allow-dirty
+<pre><code class="language-bash">cargo package --locked -p scraps_ui --allow-dirty
+cargo package --list -p scraps_ui --allow-dirty
 </code></pre>
 <p>Cargo packages the Rust library, build script and embedded assets. The CLI, FFI library and independent Cargo examples need the source workspace. Extract a local <code>.crate</code> with <code>tar -xzf</code> and point your Cargo path dependency at the directory that contains <code>Cargo.toml</code>.</p>
 <p>If the distribution includes <code>SHA256SUMS</code>, run <code>sha256sum -c SHA256SUMS</code> or <code>shasum -a 256 -c SHA256SUMS</code> from that directory.</p>
 <p>The packaging scripts use Python 3, Cargo and the workspace lockfile. They write to <code>dist</code> locally.</p>
 <ul>
-<li>Run <code>python3 scripts/package-source.py</code> to verify the library package, check the independent Cargo manifests and build both <code>bamboui-rs.zip</code> and the <code>.crate</code>. The script includes local edits in the source directories. Review those changes before distributing either file.</li>
+<li>Run <code>python3 scripts/package-source.py</code> to verify the library package, check the independent Cargo manifests and build both <code>scraps_ui.zip</code> and the <code>.crate</code>. The script includes local edits in the source directories. Review those changes before distributing either file.</li>
 <li>Run <code>python3 scripts/package-linux.py</code> on x86-64 Linux for the gallery, PKGBUILD and host library archive.</li>
 <li>On macOS, <code>python3 scripts/package-macos.py</code> builds the gallery and inspector. It applies and verifies an ad-hoc signature without a signing identity or network timestamp. It archives the app and packages the C and C++ library and examples.</li>
 <li>With the 64-bit Windows GNU toolchain, <code>python scripts/package-windows.py</code> creates a portable gallery and host library zip. It checks the DLL exports against both public headers and includes the matching import library.</li>

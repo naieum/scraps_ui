@@ -3,16 +3,16 @@
     <head>
         <!-- Book generated using mdBook -->
         <meta charset="UTF-8">
-        <title>Windows and Direct3D 12 - BamboUI for Rust</title>
+        <title>Windows and Direct3D 12 - scrapsUI</title>
 
 
         <!-- Custom HTML head -->
-        <meta property="og:title" content="Windows and Direct3D 12 - BamboUI for Rust">
-        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
-        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:title" content="Windows and Direct3D 12 - scrapsUI">
+        <meta property="og:description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
+        <meta property="og:image" content="https://naieum.github.io/scraps_ui/images/studio.png">
         <meta property="og:type" content="website">
 
-        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="description" content="Build native Rust apps with scrapsUI, an independent port of Scrakk-Team&#x27;s BamboUI framework.">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="theme-color" content="#ffffff">
 
@@ -30,7 +30,7 @@
         <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
 
         <!-- Custom theme stylesheets -->
-        <link rel="stylesheet" href="bamboo-f14b18d4.css">
+        <link rel="stylesheet" href="scraps_ui-f14b18d4.css">
 
 
         <!-- Provide site root and default themes to javascript -->
@@ -38,7 +38,7 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+            window.path_to_searchindex_js = "searchindex-c98b00e0.js";
         </script>
         <!-- Start loading toc.js asap -->
         <script src="toc-72fece42.js"></script>
@@ -140,10 +140,10 @@
                         </button>
                     </div>
 
-                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+                    <a class="menu-title" href="index.html" aria-label="scrapsUI home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>scrapsUI</span></a>
 
-                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
-                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                    <div class="right-buttons"><a class="api-link" href="api/scraps_ui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/scraps_ui" title="Git repository" aria-label="Git repository">
                             <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
                         </a>
 
@@ -179,12 +179,12 @@
                     <main>
                         <h1 id="windows-desktop"><a class="header" href="#windows-desktop">Windows desktop</a></h1>
 <h2 id="run-from-source"><a class="header" href="#run-from-source">Run from source</a></h2>
-<p>Use 64-bit Windows, Rust 1.96 or newer, a native linker and a Direct3D 12 adapter. To add BamboUI to an existing application, see <a href="getting-started.html">Cargo setup</a>. To run the examples, open PowerShell in the repository and choose a command.</p>
+<p>Use 64-bit Windows, Rust 1.96 or newer, a native linker and a Direct3D 12 adapter. To add scrapsUI to an existing application, see <a href="getting-started.html">Cargo setup</a>. To run the examples, open PowerShell in the repository and choose a command.</p>
 <pre><code class="language-powershell">cargo run --locked --example windows
 cargo run --locked --example gallery --features services,pdf
 cargo run --locked --example workbench --features services,pdf -- --layout target\layout.json
 </code></pre>
-<p>The first command opens the poster editor and a preview. The second opens the gallery. For the F12 inspector, build <code>bui</code> with <code>cargo build --locked -p bui</code> first.</p>
+<p>The first command opens the poster editor and a preview. The second opens the gallery. For the F12 inspector, build <code>scraps_ui</code> with <code>cargo build --locked -p scraps_ui_cli</code> first.</p>
 <h2 id="try-two-windows-in-workbench"><a class="header" href="#try-two-windows-in-workbench">Try two windows in Workbench</a></h2>
 <ol>
 <li>Run the Workbench command above.</li>
@@ -196,24 +196,25 @@ cargo run --locked --example workbench --features services,pdf -- --layout targe
 <li>Click <strong>Dock</strong> to return the grid to its tab group.</li>
 </ol>
 <h2 id="run-a-local-archive"><a class="header" href="#run-a-local-archive">Run a local archive</a></h2>
-<p>The repository contains source code. If you <a href="#package-a-local-build">build the Windows archives</a>, extract <code>bamboui-gallery-windows-x86_64-0.3.0.zip</code> from <code>dist</code>. This build has no code signature. Keep <code>bui.exe</code> next to <code>bamboui-gallery.exe</code> for the inspector.</p>
+<p>The repository contains source code. If you <a href="#package-a-local-build">build the Windows archives</a>, extract <code>scraps_ui_gallery-windows-x86_64-0.4.0.zip</code> from <code>dist</code>. This build has no code signature. Keep <code>scraps_ui.exe</code> next to <code>scraps_ui_gallery.exe</code> for the inspector.</p>
 <p>Run one command at a time from the extracted directory. The Workbench example needs write access to save <code>layout.json</code>.</p>
-<pre><code class="language-powershell">.\bamboui-gallery.exe --workbench --layout .\layout.json
-.\bamboui-gallery.exe --windows
-.\bamboui-gallery.exe --page editor
+<pre><code class="language-powershell">.\scraps_ui_gallery.exe --workbench --layout .\layout.json
+.\scraps_ui_gallery.exe --windows
+.\scraps_ui_gallery.exe --page editor
 </code></pre>
-<p>For <a href="hosts.html#run-the-hosts">C and C++ hosts</a>, use <code>bamboui-hosts-windows-x86_64-0.3.0.zip</code>. Put <code>bamboo.dll</code> beside your executable. Your application owns the windows.</p>
+<p>For <a href="hosts.html#run-the-hosts">C and C++ hosts</a>, use <code>scraps_ui_hosts-windows-x86_64-0.4.0.zip</code>. Put <code>scraps_ui_ffi.dll</code> beside your executable. Your application owns the windows.</p>
 <h2 id="presentation"><a class="header" href="#presentation">Presentation</a></h2>
-<p>BamboUI uses Direct3D 12 by default for its own Windows devices. A host that supplies an existing <code>wgpu</code> device controls its own backend. The <code>WGPU_BACKEND</code> environment variable overrides the default. Set <code>WGPU_ADAPTER_NAME</code> to a case-insensitive device-name substring to select a particular adapter. An unavailable named adapter is an error.</p>
-<pre><code class="language-powershell">$env:BAMBOO_BENCH = '1'
-.\bamboui-gallery.exe --workbench
-Remove-Item Env:BAMBOO_BENCH
+<p>scrapsUI uses Direct3D 12 by default for its own Windows devices. A host that supplies an existing <code>wgpu</code> device controls its own backend. The <code>WGPU_BACKEND</code> environment variable overrides the default. Set <code>WGPU_ADAPTER_NAME</code> to a case-insensitive device-name substring to select a particular adapter. An unavailable named adapter is an error.</p>
+<pre><code class="language-powershell">$env:SCRAPS_UI_BENCH = '1'
+.\scraps_ui_gallery.exe --workbench
+Remove-Item Env:SCRAPS_UI_BENCH
 </code></pre>
 <p>The renderer normally presents through the window’s swap chain. Some sessions cannot create one. For example, <a href="https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain">Microsoft documents a Session 0 restriction for DXGI</a>.</p>
-<p>If Direct3D 12 rejects the surface for an opaque window, BamboUI can read the completed frame from the GPU. It then copies the frame to the Win32 client area with <a href="https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-stretchdibits">GDI</a>. Each frame requires a GPU wait and a CPU copy. This path lacks swap-chain vsync and per-pixel transparency. Transparent windows require a working direct surface.</p>
-<p>Use <code>WindowRenderer::uses_surface()</code> to check this path when driving a window yourself. If it returns <code>false</code>, use <code>WindowRenderer::draw</code> for presentation and leave surface textures to the renderer. With <code>BAMBOO_BENCH=1</code> the fallback also reports its use on stderr. For headless rendering, use <a href="embedding.html">Embedded</a> or the gallery’s <code>--workbench --capture</code> option.</p>
+<p>If Direct3D 12 rejects the surface for an opaque window, scrapsUI can read the completed frame from the GPU. It then copies the frame to the Win32 client area with <a href="https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-stretchdibits">GDI</a>. Each frame requires a GPU wait and a CPU copy. This path lacks swap-chain vsync and per-pixel transparency. Transparent windows require a working direct surface.</p>
+<p>Use <code>WindowRenderer::uses_surface()</code> to check this path when driving a window yourself. If it returns <code>false</code>, use <code>WindowRenderer::draw</code> for presentation and leave surface textures to the renderer. With <code>SCRAPS_UI_BENCH=1</code> the fallback also reports its use on stderr. For headless rendering, use <a href="embedding.html">Embedded</a> or the gallery’s <code>--workbench --capture</code> option.</p>
 <h3 id="tested-configurations"><a class="header" href="#tested-configurations">Tested configurations</a></h3>
-<p>The x64 GNU build ran in a noninteractive Windows SSH session. Direct3D 12 tests passed on an Intel UHD 630 and an NVIDIA GTX 1660 SUPER. Both adapters rendered frames, imported a shared texture and synchronized with the producer’s fence. The window tests used the GDI fallback and exercised opening two windows and restoring them in a new process. UI Automation found and invoked the controls. The Vulkan probe failed on this machine.</p>
+<p>The 0.3 x64 GNU build ran in a noninteractive Windows SSH session. The captures below predate the scrapsUI rename.</p>
+<p>Direct3D 12 tests passed on an Intel UHD 630 and an NVIDIA GTX 1660 SUPER. Both adapters rendered frames, imported a shared texture and synchronized with the producer’s fence. The window tests used the GDI fallback and exercised opening two windows and restoring them in a new process. UI Automation found and invoked the controls. The Vulkan probe failed on this machine.</p>
 <p>Direct3D 12 remains the default. A visible desktop swap chain, transparent windows and screen-reader speech still need an interactive check.</p>
 <p>The two captures below come from the Windows GPU render targets in one process. The test moves <strong>Records</strong> to its own window, edits January from 52 to 81 and checks the chart in the first window. The second process restores the two windows and starts over with the sample data.</p>
 <div class="table-wrapper">
@@ -229,10 +230,10 @@ Remove-Item Env:BAMBOO_BENCH
 <p>The Vulkan probe crashed in that session. Leave <code>WGPU_BACKEND</code> unset to use Direct3D 12. If your desktop uses an explicit Vulkan override and the process exits before the first frame, try <code>$env:WGPU_BACKEND = 'dx12'</code> in that PowerShell session.</p>
 <h2 id="repeat-the-checks"><a class="header" href="#repeat-the-checks">Repeat the checks</a></h2>
 <p>From the extracted gallery directory, these commands create short-lived test windows and write PNGs into new folders.</p>
-<pre><code class="language-powershell">.\bamboui-gallery.exe --workbench --verify save check\desk
-.\bamboui-gallery.exe --workbench --verify restore check\desk
-.\bamboui-gallery.exe --verify-tabs check\tabs
-.\bamboui-gallery.exe --workbench --capture check\panels
+<pre><code class="language-powershell">.\scraps_ui_gallery.exe --workbench --verify save check\desk
+.\scraps_ui_gallery.exe --workbench --verify restore check\desk
+.\scraps_ui_gallery.exe --verify-tabs check\tabs
+.\scraps_ui_gallery.exe --workbench --capture check\panels
 </code></pre>
 <p>Run the save and restore commands in order and use the same directory. The restore check redocks the grid and updates the layout file. Use a separate test folder to keep your own workspace intact.</p>
 <p>Run the DXGI test from the source workspace. It creates a shared NT texture handle, reuses the resource with a shared fence and compares RGBA bytes from both imports.</p>
@@ -244,7 +245,7 @@ cargo test --locked --test native dxgi_texture_and_fence -- --ignored --nocaptur
 .\scripts\test-windows-access.ps1 -Gallery .\target\debug\examples\gallery.exe
 </code></pre>
 <h2 id="package-a-local-build"><a class="header" href="#package-a-local-build">Package a local build</a></h2>
-<p>The <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/package-windows.py">Windows packaging script</a> uses the <code>x86_64-pc-windows-gnu</code> target, MinGW-w64, GNU objdump and Python 3. It checks exported symbols against the headers and writes both archives to <code>dist</code>. For a cross-compiled release, pass the build directory with <code>--artifacts</code>.</p>
+<p>The <a href="https://github.com/naieum/scraps_ui/blob/main/scripts/package-windows.py">Windows packaging script</a> uses the <code>x86_64-pc-windows-gnu</code> target, MinGW-w64, GNU objdump and Python 3. It checks exported symbols against the headers and writes both archives to <code>dist</code>. For a cross-compiled release, pass the build directory with <code>--artifacts</code>.</p>
 <pre><code class="language-powershell">python scripts/package-windows.py
 </code></pre>
 
