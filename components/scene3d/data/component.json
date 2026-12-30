@@ -1,0 +1,18 @@
+{
+  "id": "scene3d",
+  "name": "Scene3D",
+  "version": "0.1.0",
+  "entry": "scene3d",
+  "description": "Offscreen 3D scene rendered with depth buffer, camera, ambient/directional/point lights, unlit/lit/custom-fragment materials and optional instancing, composited as a UI node with Style, clip, local damage and paint_hz pacing. Scenes come from scenes/<id>.json.",
+  "props": {
+    "preset": { "type": "string", "default": "demo_cube" },
+    "width": { "type": "number", "default": 360 },
+    "height": { "type": "number", "default": 220 },
+    "radius": { "type": "number", "default": 0 },
+    "opacity": { "type": "number", "default": 1 },
+    "resolution_scale": { "type": "number", "default": -1 },
+    "paint_hz": { "type": "number", "default": -1 },
+    "paused": { "type": "boolean", "default": false },
+    "time_offset": { "type": "number", "default": 0 }
+  }
+}

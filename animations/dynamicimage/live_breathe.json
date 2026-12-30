@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "dynamicimage/loop/live_breathe",
+  "scope": "dynamicimage",
+  "target": "dynamicimage",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Respiración de una textura viva (escala 100% -> 101.2% -> 100%) que no reflowea ni reconstruye.",
+  "inspiration": "Motion: Skeleton shimmer example — https://motion.dev/examples/react-skeleton-shimmer",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0
+      }
+    },
+    {
+      "at": 1000,
+      "values": {
+        "t": 0.5,
+        "scale": 1.012
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 2000,
+      "values": {
+        "t": 1,
+        "scale": 1.0
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

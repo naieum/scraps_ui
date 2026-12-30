@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "shapes/enter/grow_in",
+  "scope": "shapes",
+  "target": "shapes",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada de formas geométricas: brotan desde 50% de escala con rebote y fundido.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.5
+      }
+    },
+    {
+      "at": 320,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1
+      },
+      "ease": "out_back"
+    }
+  ]
+}

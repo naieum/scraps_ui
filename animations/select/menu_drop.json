@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "select/enter/menu_drop",
+  "scope": "select",
+  "target": "select",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Despliegue del panel del select: cae 8 px desde el trigger y recupera su escala con out_back.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": -8,
+        "scale": 0.96
+      }
+    },
+    {
+      "at": 220,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0,
+        "scale": 1
+      },
+      "ease": "out_back"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "button/click/tap_pop",
+  "scope": "button",
+  "target": "button",
+  "role": "click",
+  "trigger": "click",
+  "description": "Pop de confirmación tras el click: pequeño rebote de escala con elevación de 1 px.",
+  "inspiration": "Spotify Design: bringing the heart to life — https://spotify.design/article/bringing-the-spotify-heart-to-life",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0,
+        "offset_y": 0,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 80,
+      "values": {
+        "t": 0.381,
+        "scale": 1.07,
+        "offset_y": -1,
+        "opacity": 1
+      },
+      "ease": "out_back"
+    },
+    {
+      "at": 210,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "offset_y": 0,
+        "opacity": 1
+      },
+      "ease": "in_out_cubic"
+    }
+  ]
+}

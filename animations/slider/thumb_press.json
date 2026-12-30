@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "slider/feedback/thumb_press",
+  "scope": "slider",
+  "target": "slider",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del thumb: se encoge al 88% mientras se arrastra el valor.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.88
+      }
+    },
+    {
+      "at": 100,
+      "values": {
+        "t": 1,
+        "scale": 0.88
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "dragdrop/feedback/hover_target",
+  "scope": "dragdrop",
+  "target": "dragdrop",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover de zona de drop: crece al 101.5% y se eleva 2 px para invitar a soltar.",
+  "inspiration": "ui-animation-polish component recipes — https://github.com/hasanify/ui-animation-polish/blob/main/references/component-recipes.md",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.015,
+        "offset_y": -2
+      }
+    },
+    {
+      "at": 150,
+      "values": {
+        "t": 1,
+        "scale": 1.015,
+        "offset_y": -2
+      },
+      "ease": "out_back"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R 4 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 640] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 7 0 R >>
+endobj
+4 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 480 640] /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> /Contents 8 0 R >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+7 0 obj
+<< /Length 1204 >>
+stream
+.12 .32 .33 rg 0 0 480 640 re f
+.986 .973 .916 rg 24 24 432 592 re f
+.08 .19 .2 rg BT /F2 10 Tf 50 572 Td (FIELD NOTES    /    SIERRA NEVADA) Tj ET
+.08 .19 .2 rg BT /F2 10 Tf 392 572 Td (01 / 02) Tj ET
+.12 .32 .33 RG 1 w 50 557 m 430 557 l S
+.08 .19 .2 rg BT /F2 39 Tf 48 500 Td (Alpine light) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 51 474 Td (A morning study of the eastern ridgeline) Tj ET
+.99 .65 .36 rg 50 194 380 250 re f
+1 .96 .80 rg 344 388 m 344 414 304 414 304 388 c 304 361 344 361 344 388 c f
+.19 .52 .47 rg 50 304 m 111 372 l 142 338 l 206 416 l 220 395 l 235 402 l 317 305 l 351 343 l 430 280 l 430 194 l 50 194 l h f
+.12 .32 .33 rg 50 276 m 92 314 l 189 263 l 216 283 l 255 257 l 360 317 l 379 299 l 430 351 l 430 194 l 50 194 l h f
+.99 .94 .83 rg 161 361 m 206 416 l 220 395 l 235 402 l 274 356 l 228 380 l 205 363 l 198 388 l h f
+.08 .19 .2 rg BT /F2 11 Tf 50 158 Td (06.18 AM    /    LONE PINE) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 50 130 Td (The first sunlight reached the granite summit while the lower) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 50 112 Td (slopes were still in shade. We waited for the snow to turn gold.) Tj ET
+.12 .32 .33 rg BT /F2 10 Tf 50 57 Td (BamboUI    /    Field journal) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 1192 >>
+stream
+.28 .21 .53 rg 0 0 480 640 re f
+.986 .973 .916 rg 24 24 432 592 re f
+.08 .19 .2 rg BT /F2 10 Tf 50 572 Td (FIELD NOTES    /    SIERRA NEVADA) Tj ET
+.08 .19 .2 rg BT /F2 10 Tf 392 572 Td (02 / 02) Tj ET
+.28 .21 .53 RG 1 w 50 557 m 430 557 l S
+.08 .19 .2 rg BT /F2 39 Tf 48 500 Td (After sunset) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 51 474 Td (Long exposures from the lake shore) Tj ET
+.67 .83 1 rg 50 194 380 250 re f
+1 .96 .80 rg 344 388 m 344 414 304 414 304 388 c 304 361 344 361 344 388 c f
+.46 .36 .7 rg 50 304 m 111 372 l 142 338 l 206 416 l 220 395 l 235 402 l 317 305 l 351 343 l 430 280 l 430 194 l 50 194 l h f
+.28 .21 .53 rg 50 276 m 92 314 l 189 263 l 216 283 l 255 257 l 360 317 l 379 299 l 430 351 l 430 194 l 50 194 l h f
+.99 .94 .83 rg 161 361 m 206 416 l 220 395 l 235 402 l 274 356 l 228 380 l 205 363 l 198 388 l h f
+.08 .19 .2 rg BT /F2 11 Tf 50 158 Td (08.52 PM    /    LAKE SABRINA) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 50 130 Td (The last of the light moved behind the pass. We kept the) Tj ET
+.08 .19 .2 rg BT /F1 12 Tf 50 112 Td (camera still and watched the lake take on the color of the sky.) Tj ET
+.28 .21 .53 rg BT /F2 10 Tf 50 57 Td (BamboUI    /    Field journal) Tj ET
+endstream
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000393 00000 n 
+0000000463 00000 n 
+0000000538 00000 n 
+0000001793 00000 n 
+trailer
+<< /Root 1 0 R /Size 9 >>
+startxref
+3036
+%%EOF

@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "id": "global/css/pulse_soft",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Pulso continuo de escala con ease-in-out, iteraciones infinitas y dirección alternate.",
+  "inspiration": "MDN CSS animations — https://developer.mozilla.org/docs/Web/CSS/CSS_animations",
+  "loop": true,
+  "paint_hz": 60,
+  "keyframes": {
+    "0%, 100%": {
+      "transform": "scale(1)"
+    },
+    "50%": {
+      "transform": "scale(1.05)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1400,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

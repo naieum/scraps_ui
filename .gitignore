@@ -1,0 +1,9 @@
+/target
+*.dSYM/
+.DS_Store
+/examples/starter/target/
+/examples/live/builder/target/
+/examples/starter/overlay.png
+/dist/
+
+/scripts/__pycache__/

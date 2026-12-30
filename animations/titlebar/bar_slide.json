@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "titlebar/enter/bar_slide",
+  "scope": "titlebar",
+  "target": "titlebar",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada de la barra de título: se desliza 8 px desde arriba con fundido al abrir la ventana.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": -8
+      }
+    },
+    {
+      "at": 280,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

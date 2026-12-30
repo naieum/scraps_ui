@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "title": "Live counter",
+  "state": {"count": 0},
+  "root": {
+    "type": "col",
+    "style": {"gap":"18px", "padding":"36px", "align-items":"center", "justify-content":"center", "background":"bg"},
+    "children": [
+      {"type":"text", "key":"value", "props":{"value":{"bind":"count","format":"Count  {}"}, "size":32, "weight":"bold"}},
+      {"type":"button", "key":"plus", "props":{"value":"Add one"}, "click":{"action":"increment","key":"count","by":1}}
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "code_editor/loop/caret_pulse",
+  "scope": "code_editor",
+  "target": "code_editor",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Pulso lumínico del caret del editor (55% -> 100% -> 55%) adjuntado a la barra del cursor.",
+  "inspiration": "Vercel v0 iOS app — https://vercel.com/blog/how-we-built-the-v0-ios-app",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0.55
+      }
+    },
+    {
+      "at": 600,
+      "values": {
+        "t": 0.5,
+        "opacity": 1.0
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 1200,
+      "values": {
+        "t": 1,
+        "opacity": 0.55
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

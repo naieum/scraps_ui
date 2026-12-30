@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "tooltip/enter/rise_fade",
+  "scope": "tooltip",
+  "target": "tooltip",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Aparición del tooltip: asciende 6 px desde el ancla con fundido y escala 97% -> 100%.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 6,
+        "scale": 0.97
+      }
+    },
+    {
+      "at": 170,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0,
+        "scale": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

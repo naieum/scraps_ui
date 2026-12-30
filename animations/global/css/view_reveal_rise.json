@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "global/css/view_reveal_rise",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "manual",
+  "description": "Timeline view(block): el elemento aparece al entrar en el viewport de scroll y se desvanece al salir.",
+  "inspiration": "CSS view timeline — https://developer.mozilla.org/docs/Web/CSS/animation-timeline/view",
+  "keyframes": {
+    "from": {
+      "opacity": 0,
+      "transform": "translateY(18px) scale(0.96)"
+    },
+    "to": {
+      "opacity": 1,
+      "transform": "translateY(0px) scale(1)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1000,
+    "timing_function": "linear",
+    "fill_mode": "both",
+    "timeline": "view(block)",
+    "range": "0% 100%"
+  }
+}

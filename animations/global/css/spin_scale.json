@@ -1,0 +1,35 @@
+{
+  "schema": 2,
+  "id": "global/css/spin_scale",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Giro infinito lineal con rotate() en estado y scale/opacity pintados; la rotación es canal de estado en BamboUI.",
+  "inspiration": "MDN CSS transforms — https://developer.mozilla.org/docs/Web/CSS/transform",
+  "loop": true,
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "opacity": 1,
+      "transform": "rotate(0deg) scale(1)"
+    },
+    "50%": {
+      "opacity": 0.82,
+      "transform": "rotate(180deg) scale(1.08)"
+    },
+    "to": {
+      "opacity": 1,
+      "transform": "rotate(360deg) scale(1)"
+    }
+  },
+  "animation": {
+    "duration_ms": 2400,
+    "timing_function": "linear",
+    "iteration_count": "infinite",
+    "direction": "normal",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

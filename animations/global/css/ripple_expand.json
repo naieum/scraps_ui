@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "global/css/ripple_expand",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "click",
+  "description": "Onda de click que expande radio, sombra y escala desvaneciéndose con cubic-bezier.",
+  "inspiration": "Material 3 motion overview — https://m3.material.io/styles/motion/overview/how-it-works",
+  "keyframes": {
+    "from": {
+      "opacity": 0.85,
+      "border-radius": "10px",
+      "box-shadow": "0px 0px 0px 0px rgba(242, 242, 242, 0.55)",
+      "transform": "scale(0.86)"
+    },
+    "to": {
+      "opacity": 0,
+      "border-radius": "32px",
+      "box-shadow": "0px 0px 0px 16px rgba(242, 242, 242, 0)",
+      "transform": "scale(1.08)"
+    }
+  },
+  "animation": {
+    "duration_ms": 620,
+    "timing_function": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

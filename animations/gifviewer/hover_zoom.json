@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "gifviewer/feedback/hover_zoom",
+  "scope": "gifviewer",
+  "target": "gifviewer",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del GIF: pequeño zoom con rebote al 102.5% para invitar a reproducir/ampliar.",
+  "inspiration": "Discord FluidUI micro-interactions — https://github.com/Nightwielder23/discord-fluidui",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.025
+      }
+    },
+    {
+      "at": 180,
+      "values": {
+        "t": 1,
+        "scale": 1.025
+      },
+      "ease": "out_back"
+    }
+  ]
+}

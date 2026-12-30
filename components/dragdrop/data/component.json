@@ -1,0 +1,32 @@
+{
+  "id": "dragdrop",
+  "name": "Drag & Drop",
+  "version": "0.1.0",
+  "entry": "dragdrop",
+  "description": "Behavior that turns any box into a draggable item, a drop target, or both, with groups that travel together.",
+  "props": {
+    "mode": { "type": "string", "default": "both" },
+    "key": { "type": "string", "default": "" },
+    "group": { "type": "string", "default": "" },
+    "accepts": { "type": "string", "default": "*" },
+    "enabled": { "type": "boolean", "default": true },
+    "width": { "type": "number", "default": 0 },
+    "height": { "type": "number", "default": 0 },
+    "padding": { "type": "number", "default": 0 },
+    "gap": { "type": "number", "default": 0 },
+    "direction": { "type": "string", "default": "column" },
+    "align": { "type": "string", "default": "stretch" },
+    "justify": { "type": "string", "default": "start" },
+    "background": { "type": "string", "default": "" },
+    "border": { "type": "boolean", "default": false },
+    "border_width": { "type": "number", "default": 1 },
+    "border_color": { "type": "string", "default": "" },
+    "radius": { "type": "number", "default": 0 },
+    "clip": { "type": "boolean", "default": false }
+  },
+  "animations": {
+    "hover": "dragdrop/feedback/hover_target",
+    "loop": "dragdrop/loop/drop_breathe",
+    "click": "dragdrop/click/snap_bounce"
+  }
+}

@@ -1,0 +1,24 @@
+BamboUI for Rust 0.3 / Windows x64 C and C++ host library
+
+Use lib\bamboo.dll with the headers in include\bamboo. The DLL exposes
+a C ABI. C++ consumers can include the same headers. The examples use
+a GPU for offscreen rendering. No Rust installation is needed.
+
+With 64-bit MinGW-w64 gcc and g++ on PATH, run in PowerShell
+
+    .\scripts\test-hosts.ps1 -Library lib -Output build
+
+The script compiles and runs both C examples and the C++ counter.
+It copies the DLL beside the executables and saves build\count.ppm.
+The example sources are in ffi\tests and ffi\examples.
+
+The import library lib\libbamboo.dll.a is for MinGW-w64. A module
+definition file is included for other toolchains. In an x64 Visual
+Studio developer prompt an import library can be created with
+
+    lib.exe /def:lib\bamboo.def /machine:X64 /out:lib\bamboo.lib
+
+The prebuilt library targets x86-64 Windows. Keep the matching DLL
+next to your executable. Rust applications should use the source
+workspace as a Cargo dependency. For ABI details see docs\hosts.md
+in the source archive. License texts and notices are in licenses.

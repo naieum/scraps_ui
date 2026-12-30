@@ -1,0 +1,21 @@
+{
+  "id": "dither",
+  "schema": 1,
+  "name": "Dither / Posterize",
+  "description": "Posterizado con dithering ordenado Bayer 4x4, pixelado opcional y tinte duotono.",
+  "attribution": "Inspired by ordered-dithering shaders on Shadertoy and React Bits post-processing effects (MIT)",
+  "license": "MIT",
+  "resolution_scale": 1.0,
+  "passes": [
+    { "shader": "dither.wgsl", "vertex": "vs_main", "fragment": "fs_main" }
+  ],
+  "uniforms": {
+    "levels": { "type": "number", "default": 5.0, "min": 2.0, "max": 32.0, "slot": 0, "component": 0 },
+    "dither_amount": { "type": "number", "default": 0.75, "min": 0.0, "max": 1.0, "slot": 0, "component": 1 },
+    "pixel_size": { "type": "number", "default": 1.5, "min": 1.0, "max": 12.0, "slot": 0, "component": 2 },
+    "contrast": { "type": "number", "default": 1.05, "min": 0.2, "max": 3.0, "slot": 0, "component": 3 },
+    "color_a": { "type": "color", "default": "#0b0d12", "slot": 1, "component": 0 },
+    "color_b": { "type": "color", "default": "#f2f2f2", "slot": 2, "component": 0 },
+    "tint": { "type": "number", "default": 0.85, "min": 0.0, "max": 1.0, "slot": 3, "component": 0 }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "colorpicker/click/swatch_pop",
+  "scope": "colorpicker",
+  "target": "colorpicker",
+  "role": "click",
+  "trigger": "click",
+  "description": "Rebote del selector al elegir un color: pulso de escala 103% como confirmación de selección.",
+  "inspiration": "Spotify Design: bringing the heart to life — https://spotify.design/article/bringing-the-spotify-heart-to-life",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 90,
+      "values": {
+        "t": 0.375,
+        "scale": 1.03,
+        "opacity": 1
+      },
+      "ease": "out_back"
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "opacity": 1
+      },
+      "ease": "in_out_cubic"
+    }
+  ]
+}

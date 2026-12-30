@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "containers/enter/panel_reveal",
+  "scope": "containers",
+  "target": "containers",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Revelado de panel contenedor: asciende 10 px con fundido al montarse.",
+  "inspiration": "Material 3 motion overview — https://m3.material.io/styles/motion/overview/how-it-works",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 10
+      }
+    },
+    {
+      "at": 280,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

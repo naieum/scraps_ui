@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "id": "global/css/backdrop_filter_panel",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Backdrop-filter animable con cadena blur, brightness y saturate sobre un panel translúcido.",
+  "inspiration": "MDN backdrop-filter — https://developer.mozilla.org/docs/Web/CSS/backdrop-filter",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "backdrop-filter": "blur(2px) brightness(1) saturate(1)",
+      "transform": "scale(1)"
+    },
+    "to": {
+      "backdrop-filter": "blur(8px) brightness(1.3) saturate(1.8)",
+      "transform": "scale(1.05)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1800,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

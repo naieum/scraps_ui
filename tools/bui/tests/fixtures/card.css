@@ -1,0 +1,12 @@
+:root { --accent: #49cdb1; }
+body { display: flex; align-items: center; justify-content: center; background: #141415; }
+#card { display: flex; flex-direction: column; gap: 12px; padding: 24px;
+        width: 320px; border-radius: 16px; background-color: #242425; color: #ffffff; }
+.action { background: #ff00ff; }
+#go { background: var(--accent); color: #101112; padding: 12px; animation: enter 360ms ease both; }
+#go:hover { background: #61dcb3; border-radius: 8px; }
+@keyframes enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

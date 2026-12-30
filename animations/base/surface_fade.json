@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "id": "base/enter/surface_fade",
+  "scope": "base",
+  "target": "base",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Aparición suave de la superficie raíz de la app al montar la primera ventana.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0
+      }
+    },
+    {
+      "at": 260,
+      "values": {
+        "t": 1,
+        "opacity": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

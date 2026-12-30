@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "icon/feedback/hover_pop",
+  "scope": "icon",
+  "target": "icon",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del icono: crece al 116% con out_back, microinteracción de herramientas y menús.",
+  "inspiration": "Discord FluidUI micro-interactions — https://github.com/Nightwielder23/discord-fluidui",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.16
+      }
+    },
+    {
+      "at": 180,
+      "values": {
+        "t": 1,
+        "scale": 1.16
+      },
+      "ease": "out_back"
+    }
+  ]
+}

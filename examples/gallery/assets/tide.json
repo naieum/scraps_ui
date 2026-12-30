@@ -1,0 +1,14 @@
+{
+  "schema":1, "id":"tide", "alpha_mode":"opaque", "paint_hz":60,
+  "pointer":{"interactive":true,"mode":"spring","damping":11,"stiffness":52},
+  "uniforms":{
+    "first":{"type":"color","slot":0,"default":"#c3ffac"},
+    "second":{"type":"color","slot":1,"default":"#20ecb9"},
+    "third":{"type":"color","slot":2,"default":"#275cf7"},
+    "twist":{"type":"number","slot":3,"component":0,"default":0.6},
+    "density":{"type":"number","slot":3,"component":1,"default":0.5},
+    "grain":{"type":"number","slot":3,"component":2,"default":1},
+    "interactive":{"type":"number","slot":3,"component":3,"default":1},
+    "variant":{"type":"number","slot":4,"default":0}
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schema": 2,
+  "id": "global/css/filter_content_blur",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Blur de contenido y grayscale animables: blur(0px) a blur(4px) con grayscale(0.8).",
+  "inspiration": "MDN filter blur — https://developer.mozilla.org/docs/Web/CSS/filter-function/blur",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "filter": "blur(0px) grayscale(0)",
+      "opacity": 1
+    },
+    "to": {
+      "filter": "blur(4px) grayscale(0.8)",
+      "opacity": 0.85
+    }
+  },
+  "animation": {
+    "duration_ms": 1800,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

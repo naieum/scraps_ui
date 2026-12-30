@@ -1,0 +1,10 @@
+BamboUI for Rust
+A Rust reimplementation of BamboUI v0.0.1 by the BamboUI Contributors.
+https://github.com/Scrakk-Team/bamboui/tree/e884c61662c8fdb6d9f8746970a2a2143275a2c2
+Copyright 2026 BamboUI Contributors. Apache License, Version 2.0.
+
+The runtime, renderer and component implementations have been rewritten for Rust.
+The original animation clips, scene and canvas presets, post-effect data and
+WGSL, C headers, upstream plugin test fixture, icon assets and selected
+component manifests are preserved.
+See LICENSE, individual file notices and docs/credits.md for details.

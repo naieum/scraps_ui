@@ -1,0 +1,11 @@
+[package]
+name = "bamboui-live-view"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+bamboui = { path = "../../..", default-features = false }
+

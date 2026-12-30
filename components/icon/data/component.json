@@ -1,0 +1,16 @@
+{
+  "id": "icon",
+  "name": "Icon",
+  "version": "0.1.0",
+  "entry": "icon",
+  "description": "Monochrome SVG icons loaded from node_modules icon packages or a directory.",
+  "props": {
+    "name": { "type": "string", "default": "home" },
+    "size": { "type": "number", "default": 20 },
+    "color": { "type": "string", "default": "" }
+  },
+  "animations": {
+    "hover": "icon/feedback/hover_pop",
+    "press": "icon/feedback/press_tap"
+  }
+}

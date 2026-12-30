@@ -1,0 +1,57 @@
+{
+  "id": "demo_cube",
+  "schema": 1,
+  "name": "Cube, plane and lights",
+  "description": "Escena por defecto del componente scene3d: cubo iluminado, plano, esfera y dos luces (direccional + puntual).",
+  "resolution_scale": 1.0,
+  "paint_hz": 60,
+  "background": "#070b12",
+  "camera": {
+    "projection": "perspective",
+    "fov": 42.0,
+    "position": [2.6, 2.1, 4.4],
+    "target": [0.0, -0.05, 0.0],
+    "up": [0.0, 1.0, 0.0],
+    "near": 0.1,
+    "far": 100.0
+  },
+  "ambient": { "color": "#94a3ff", "intensity": 0.22 },
+  "lights": [
+    {
+      "type": "directional",
+      "direction": [0.4, -1.0, -0.35],
+      "color": "#ffffff",
+      "intensity": 1.35
+    },
+    {
+      "type": "point",
+      "position": [2.2, 1.7, 1.6],
+      "color": "#ff7a59",
+      "intensity": 3.2,
+      "range": 9.0
+    }
+  ],
+  "objects": [
+    {
+      "mesh": "cube",
+      "material": { "kind": "lit", "color": "#dfe7f5", "metallic": 0.15, "roughness": 0.36, "emissive": 0.0 },
+      "position": [0.0, 0.0, 0.0],
+      "scale": [1.0, 1.0, 1.0],
+      "spin": [0.22, 0.42, 0.0]
+    },
+    {
+      "mesh": "plane",
+      "material": { "kind": "lit", "color": "#384563", "metallic": 0.0, "roughness": 0.8, "emissive": 0.0 },
+      "position": [0.0, -1.0, 0.0],
+      "scale": [3.2, 1.0, 3.2],
+      "spin": [0.0, 0.0, 0.0]
+    },
+    {
+      "mesh": "sphere",
+      "material": { "kind": "lit", "color": "#7c5cff", "metallic": 0.45, "roughness": 0.22, "emissive": 0.05 },
+      "position": [1.75, 0.1, -0.55],
+      "scale": [0.48, 0.48, 0.48],
+      "spin": [0.0, 0.6, 0.0]
+    }
+  ]
+}

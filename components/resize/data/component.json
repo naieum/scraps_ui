@@ -1,0 +1,29 @@
+{
+  "id": "resize",
+  "name": "Resize",
+  "version": "0.1.0",
+  "entry": "resize",
+  "description": "Standalone split bar that rebalances the two flow siblings around it; full line, three-dot, short capsule, or edge-to-edge hairline handle that uses the shapes line primitive and can be rotated to any angle.",
+  "props": {
+    "axis": { "type": "string", "default": "horizontal" },
+    "handle": { "type": "string", "default": "line" },
+    "line_thickness": { "type": "number", "default": 0 },
+    "angle": { "type": "number", "default": -1 },
+    "line_color": { "type": "string", "default": "" },
+    "thickness": { "type": "number", "default": 12 },
+    "ratio": { "type": "number", "default": 0.5 },
+    "min_a": { "type": "number", "default": 40 },
+    "min_b": { "type": "number", "default": 40 },
+    "radius": { "type": "number", "default": -1 },
+    "disabled": { "type": "boolean", "default": false },
+    "animated": { "type": "boolean", "default": true },
+    "key": { "type": "string", "default": "" }
+  },
+  "animations": {
+    "hover_dots": "resize/feedback/hover",
+    "press_dot": "resize/feedback/press",
+    "press_capsule": "resize/feedback/press-capsule",
+    "enter": "resize/enter/handle_in",
+    "loop": "resize/loop/handle_breathe"
+  }
+}

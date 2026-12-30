@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "code_editor/enter/editor_reveal",
+  "scope": "code_editor",
+  "target": "code_editor",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada del editor: fundido con 6 px de descenso y escala 99% -> 100% al abrir el documento.",
+  "inspiration": "Vercel v0 iOS app — https://vercel.com/blog/how-we-built-the-v0-ios-app",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.99,
+        "offset_y": 6
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

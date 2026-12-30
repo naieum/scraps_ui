@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "contextmenu/feedback/press_soft",
+  "scope": "contextmenu",
+  "target": "contextmenu",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del menú: compresión al 98.5% al seleccionar una acción.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.985
+      }
+    },
+    {
+      "at": 100,
+      "values": {
+        "t": 1,
+        "scale": 0.985
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

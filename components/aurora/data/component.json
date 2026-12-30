@@ -1,0 +1,121 @@
+{
+  "id": "aurora",
+  "name": "Aurora",
+  "version": "0.1.0",
+  "entry": "aurora",
+  "description": "Animated curtains of light rendered by the aurora shader.",
+  "props": {
+    "width": {
+      "type": "number",
+      "default": 360
+    },
+    "height": {
+      "type": "number",
+      "default": 200
+    },
+    "radius": {
+      "type": "number",
+      "default": 0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 60
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "color_stop_1": {
+      "type": "string",
+      "default": "#4362ff"
+    },
+    "color_stop_2": {
+      "type": "string",
+      "default": "#64ffce"
+    },
+    "color_stop_3": {
+      "type": "string",
+      "default": "#9453ff"
+    },
+    "color_stop_4": {
+      "type": "string",
+      "default": "#fb649e"
+    },
+    "color_stop_5": {
+      "type": "string",
+      "default": "#ead5bb"
+    },
+    "stop_count": {
+      "type": "number",
+      "default": 3
+    },
+    "amplitude": {
+      "type": "number",
+      "default": 1
+    },
+    "blend": {
+      "type": "number",
+      "default": 0.5
+    },
+    "speed": {
+      "type": "number",
+      "default": 1
+    },
+    "wave_height": {
+      "type": "number",
+      "default": 0.5
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    },
+    "glow": {
+      "type": "number",
+      "default": 0.8
+    },
+    "brightness": {
+      "type": "number",
+      "default": 1
+    },
+    "layers": {
+      "type": "number",
+      "default": 2
+    },
+    "direction": {
+      "type": "string",
+      "default": "top"
+    },
+    "mouse_interaction": {
+      "type": "boolean",
+      "default": true
+    },
+    "light_mode": {
+      "type": "boolean",
+      "default": false
+    },
+    "color_a": {
+      "type": "string",
+      "default": ""
+    },
+    "color_b": {
+      "type": "string",
+      "default": ""
+    },
+    "color_c": {
+      "type": "string",
+      "default": ""
+    },
+    "intensity": {
+      "type": "number",
+      "default": -1
+    }
+  }
+}

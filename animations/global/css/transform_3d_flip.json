@@ -1,0 +1,25 @@
+{
+  "schema": 2,
+  "id": "global/css/transform_3d_flip",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Giro 3D con perspective(700px) y rotateY: el renderer proyecta las esquinas del quad en perspectiva.",
+  "inspiration": "MDN transform perspective — https://developer.mozilla.org/docs/Web/CSS/transform-function/perspective",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "transform": "perspective(700px) rotateY(0deg)"
+    },
+    "to": {
+      "transform": "perspective(700px) rotateY(360deg)"
+    }
+  },
+  "animation": {
+    "duration_ms": 2400,
+    "timing_function": "linear",
+    "iteration_count": "infinite",
+    "fill_mode": "both"
+  }
+}

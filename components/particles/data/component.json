@@ -1,0 +1,133 @@
+{
+  "id": "particles",
+  "name": "Particles",
+  "version": "0.1.0",
+  "entry": "particles",
+  "description": "A projected particle field with local connections and interactive forces.",
+  "props": {
+    "width": {
+      "type": "number",
+      "default": 360
+    },
+    "height": {
+      "type": "number",
+      "default": 168
+    },
+    "radius": {
+      "type": "number",
+      "default": 0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 30
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "particle_count": {
+      "type": "number",
+      "default": 200
+    },
+    "particle_spread": {
+      "type": "number",
+      "default": 10
+    },
+    "speed": {
+      "type": "number",
+      "default": 0.1
+    },
+    "particle_colors": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "move_particles_on_hover": {
+      "type": "boolean",
+      "default": true
+    },
+    "particle_hover_factor": {
+      "type": "number",
+      "default": 1
+    },
+    "alpha_particles": {
+      "type": "boolean",
+      "default": false
+    },
+    "particle_base_size": {
+      "type": "number",
+      "default": 100
+    },
+    "size_randomness": {
+      "type": "number",
+      "default": 1
+    },
+    "camera_distance": {
+      "type": "number",
+      "default": 20
+    },
+    "disable_rotation": {
+      "type": "boolean",
+      "default": false
+    },
+    "shape": {
+      "type": "string",
+      "default": "circle"
+    },
+    "glow": {
+      "type": "number",
+      "default": 0.5
+    },
+    "twinkle": {
+      "type": "number",
+      "default": 0.3
+    },
+    "depth_of_field": {
+      "type": "number",
+      "default": 0
+    },
+    "connections": {
+      "type": "boolean",
+      "default": false
+    },
+    "connection_distance": {
+      "type": "number",
+      "default": 110
+    },
+    "hover_effect": {
+      "type": "string",
+      "default": "parallax"
+    },
+    "hover_radius": {
+      "type": "number",
+      "default": 140
+    },
+    "click_burst": {
+      "type": "boolean",
+      "default": true
+    },
+    "drift": {
+      "type": "string",
+      "default": "none"
+    },
+    "drift_speed": {
+      "type": "number",
+      "default": 1
+    },
+    "variation": {
+      "type": "number",
+      "default": 0
+    },
+    "light_mode": {
+      "type": "number",
+      "default": 0
+    }
+  }
+}

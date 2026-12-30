@@ -1,0 +1,149 @@
+{
+  "id": "galaxy",
+  "schema": 1,
+  "alpha_mode": "opaque",
+  "resolution_scale": 1,
+  "paint_hz": 60,
+  "pointer": {
+    "interactive": true,
+    "mode": "spring",
+    "stiffness": 100,
+    "damping": 15
+  },
+  "time": {
+    "intro_ms": 900
+  },
+  "entry": {
+    "vertex": "vs_main",
+    "fragment": "fs_main"
+  },
+  "uniforms": {
+    "color_1": {
+      "type": "color",
+      "slot": 0,
+      "default": "#3580ff"
+    },
+    "color_2": {
+      "type": "color",
+      "slot": 1,
+      "default": "#cd9bff"
+    },
+    "speed": {
+      "type": "number",
+      "slot": 5,
+      "component": 0,
+      "default": 1,
+      "min": -4,
+      "max": 4
+    },
+    "star_speed": {
+      "type": "number",
+      "slot": 5,
+      "component": 1,
+      "default": 0.5,
+      "min": -4,
+      "max": 4
+    },
+    "glow_intensity": {
+      "type": "number",
+      "slot": 5,
+      "component": 2,
+      "default": 0.35,
+      "min": 0,
+      "max": 4
+    },
+    "density": {
+      "type": "number",
+      "slot": 5,
+      "component": 3,
+      "default": 1,
+      "min": 0.1,
+      "max": 3
+    },
+    "layers": {
+      "type": "number",
+      "slot": 6,
+      "component": 0,
+      "default": 4,
+      "min": 2,
+      "max": 8
+    },
+    "focal_x": {
+      "type": "number",
+      "slot": 6,
+      "component": 1,
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "focal_y": {
+      "type": "number",
+      "slot": 6,
+      "component": 2,
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "click_warp": {
+      "type": "number",
+      "slot": 6,
+      "component": 3,
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    "repulsion": {
+      "type": "number",
+      "slot": 7,
+      "component": 0,
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    "twinkle": {
+      "type": "number",
+      "slot": 7,
+      "component": 1,
+      "default": 1,
+      "min": 0,
+      "max": 1
+    },
+    "hue_shift": {
+      "type": "number",
+      "slot": 7,
+      "component": 2,
+      "default": 0,
+      "min": -360,
+      "max": 360
+    },
+    "rotation": {
+      "type": "number",
+      "slot": 7,
+      "component": 3,
+      "default": 0,
+      "min": -360,
+      "max": 360
+    }
+  },
+  "state": {
+    "textures": [
+      {
+        "name": "memory",
+        "width": 1,
+        "height": 1,
+        "init": "zero",
+        "filter": "nearest",
+        "format": "rgba16float"
+      }
+    ]
+  },
+  "passes": [
+    {
+      "id": "advance",
+      "target": "memory",
+      "entry": {
+        "fragment": "simulate"
+      }
+    }
+  ]
+}

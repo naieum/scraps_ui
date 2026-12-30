@@ -1,0 +1,21 @@
+BamboUI for Rust / {system} C and C++ host library
+
+The lib directory contains a prebuilt Rust shared library for {arch} {system}.
+It renders offscreen with a GPU adapter. The examples do not need a desktop
+session. Use a working {driver} driver, a C11 compiler and a C++17 compiler.
+
+To build and run both C hosts and the C++ counter from this directory, run
+
+    scripts/test-hosts.sh lib build
+
+The last example saves build/count.ppm and prints the final count of 42.
+Inspect ffi/examples/counter.cpp for a complete native C++ host.
+The original C ABI is in include/bamboo/embedded_c.h and the optional
+document and input extensions are in include/bamboo/embedded_rust.h.
+Both headers are C and C++ compatible. Use the matching library. No
+BamboUI C++ runtime, Rust toolchain or global library installation is needed.
+
+Use the separate source workspace and its docs/hosts.md for the full
+host contract and instructions to rebuild. License and dependency notices
+are in licenses. This is an independent port of Scrakk-Team/BamboUI.
+

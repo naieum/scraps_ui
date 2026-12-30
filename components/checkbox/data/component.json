@@ -1,0 +1,25 @@
+{
+  "id": "checkbox",
+  "name": "Checkbox",
+  "version": "0.1.0",
+  "entry": "checkbox",
+  "description": "Square checkmark control with a replaceable SVG tick and configurable corner radius.",
+  "props": {
+    "checked": { "type": "boolean", "default": false },
+    "size": { "type": "number", "default": 18 },
+    "radius": { "type": "number", "default": -1 },
+    "border_width": { "type": "number", "default": 1 },
+    "border_color": { "type": "string", "default": "" },
+    "background": { "type": "string", "default": "" },
+    "check": { "type": "string", "default": "" },
+    "check_size": { "type": "number", "default": 0 },
+    "check_scale": { "type": "number", "default": 0.68 },
+    "check_color": { "type": "string", "default": "" },
+    "disabled": { "type": "boolean", "default": false }
+  },
+  "animations": {
+    "state": "checkbox/state/check",
+    "hover": "checkbox/feedback/hover_pop",
+    "press": "checkbox/feedback/press_squish"
+  }
+}

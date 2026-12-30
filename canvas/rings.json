@@ -1,0 +1,39 @@
+{
+  "id": "rings",
+  "schema": 1,
+  "name": "Pulse Rings",
+  "description": "Anillos concéntricos con gradiente radial y texto de estado; preset declarativo del componente canvas.",
+  "width": 320,
+  "height": 180,
+  "radius": 12,
+  "paint_hz": 0,
+  "commands": [
+    {
+      "op": "fill_rect",
+      "x": 0, "y": 0, "w": 320, "h": 180,
+      "fill": { "kind": "linear", "from": [0, 0], "to": [320, 180], "stops": [
+        { "offset": 0.0, "color": "#0b1020" },
+        { "offset": 1.0, "color": "#141b33" }
+      ] }
+    },
+    {
+      "op": "circle", "cx": 160, "cy": 84, "r": 54,
+      "stroke": "#7c5cff", "line_width": 10
+    },
+    {
+      "op": "circle", "cx": 160, "cy": 84, "r": 36,
+      "stroke": "#2ee6d6", "line_width": 5
+    },
+    {
+      "op": "fill_circle", "cx": 160, "cy": 84, "r": 16,
+      "fill": { "kind": "radial", "cx": 160, "cy": 84, "radius": 16, "stops": [
+        { "offset": 0.0, "color": "#ffffff" },
+        { "offset": 1.0, "color": "#7c5cff" }
+      ] }
+    },
+    {
+      "op": "text", "text": "CANVAS 2D", "x": 160, "y": 166,
+      "size": 11, "bold": true, "align": "center", "fill": "#a8a8a8"
+    }
+  ]
+}

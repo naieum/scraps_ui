@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "button/feedback/press_compress",
+  "scope": "button",
+  "target": "button",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Compresión al pulsar: 95% de escala y 1.5 px de hundimiento, liberado al soltar.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.95,
+        "offset_y": 1.5
+      }
+    },
+    {
+      "at": 110,
+      "values": {
+        "t": 1,
+        "scale": 0.95,
+        "offset_y": 1.5
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

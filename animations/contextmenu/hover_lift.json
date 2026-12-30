@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "contextmenu/feedback/hover_lift",
+  "scope": "contextmenu",
+  "target": "contextmenu",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del panel de menú: elevación de 1 px y escala 100.6% del conjunto.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -1,
+        "scale": 1.006
+      }
+    },
+    {
+      "at": 140,
+      "values": {
+        "t": 1,
+        "offset_y": -1,
+        "scale": 1.006
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

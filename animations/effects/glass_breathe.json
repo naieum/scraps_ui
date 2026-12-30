@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "effects/loop/glass_breathe",
+  "scope": "effects",
+  "target": "effects",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Respiración de la superficie de cristal (escala 100% -> 101.5% -> 100%) a 30 Hz.",
+  "inspiration": "Arc UI glass tab bar — http://uiarc.dev/components/glass-tabbar",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0
+      }
+    },
+    {
+      "at": 1200,
+      "values": {
+        "t": 0.5,
+        "scale": 1.015
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 2400,
+      "values": {
+        "t": 1,
+        "scale": 1.0
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

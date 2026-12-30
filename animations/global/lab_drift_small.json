@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "global/lab/drift_small",
+  "scope": "global",
+  "target": "*",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Paint-only looping orbit for the Effects Lab small background shapes (smaller amplitude).",
+  "inspiration": "Vercel Web Interface Guidelines — https://vercel.com/design/guidelines",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "duration_ms": 6000,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 1,
+        "offset_x": 28,
+        "offset_y": 18
+      }
+    },
+    {
+      "at": 1500,
+      "values": {
+        "t": 1,
+        "offset_x": -18,
+        "offset_y": 28
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 3000,
+      "values": {
+        "t": 1,
+        "offset_x": -28,
+        "offset_y": -18
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 4500,
+      "values": {
+        "t": 1,
+        "offset_x": 18,
+        "offset_y": -28
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 6000,
+      "values": {
+        "t": 1,
+        "offset_x": 28,
+        "offset_y": 18
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

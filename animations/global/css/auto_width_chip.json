@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "global/css/auto_width_chip",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Ancho auto a 164px con interpolate-size: el chip crece desde su tamaño intrínseco.",
+  "inspiration": "CSS interpolate-size — https://developer.mozilla.org/docs/Web/CSS/interpolate-size",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "width": "auto"
+    },
+    "to": {
+      "width": "164px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1500,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both",
+    "interpolate_size": true
+  }
+}

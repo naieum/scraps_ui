@@ -1,0 +1,16 @@
+{
+  "id": "canvas",
+  "name": "Canvas",
+  "version": "0.1.0",
+  "entry": "canvas",
+  "description": "Native Canvas2D surface: imperative C++ drawing (rects, rounded rects, circles/ellipses, lines, paths, fill/stroke, linear/radial gradients, text with the existing text stack, images, transforms, clip, opacity) compiled into the existing SDF/triangle/glyph/image batches. The registry form renders a declarative canvas/<id>.json preset; apps can attach their own Canvas2D through the typed API.",
+  "props": {
+    "preset": { "type": "string", "default": "rings" },
+    "width": { "type": "number", "default": 0 },
+    "height": { "type": "number", "default": 0 },
+    "radius": { "type": "number", "default": -1 },
+    "opacity": { "type": "number", "default": 1 },
+    "paint_hz": { "type": "number", "default": -1 },
+    "paused": { "type": "boolean", "default": false }
+  }
+}

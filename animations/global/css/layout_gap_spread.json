@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_gap_spread",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Gap animado de 2px a 20px entre elementos flex: la separación se recalcula por frame.",
+  "inspiration": "MDN gap — https://developer.mozilla.org/docs/Web/CSS/gap",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "gap": "2px"
+    },
+    "to": {
+      "gap": "20px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1500,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "contextmenu/enter/panel_pop",
+  "scope": "contextmenu",
+  "target": "contextmenu",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Apertura del menú contextual: pop desde 94% de escala anclado a su esquina superior.",
+  "inspiration": "Material 3 motion overview — https://m3.material.io/styles/motion/overview/how-it-works",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.94,
+        "offset_y": -4
+      }
+    },
+    {
+      "at": 220,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      },
+      "ease": "out_back"
+    }
+  ]
+}

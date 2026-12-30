@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "global/loop/breathe",
+  "scope": "global",
+  "target": "*",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Respiración lenta de opacidad para focos y estados vivos; loop paint-only a 30 Hz.",
+  "inspiration": "Notion UI animation collection — https://www.ripplix.com/browse/apps/notion-ui-animations",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0.72
+      }
+    },
+    {
+      "at": 1200,
+      "values": {
+        "t": 0.5,
+        "opacity": 1.0
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 2400,
+      "values": {
+        "t": 1,
+        "opacity": 0.72
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

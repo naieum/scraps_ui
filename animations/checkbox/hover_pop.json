@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "checkbox/feedback/hover_pop",
+  "scope": "checkbox",
+  "target": "checkbox",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del checkbox: la caja crece al 108% con curva out_back para invitar al click.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.08
+      }
+    },
+    {
+      "at": 140,
+      "values": {
+        "t": 1,
+        "scale": 1.08
+      },
+      "ease": "out_back"
+    }
+  ]
+}

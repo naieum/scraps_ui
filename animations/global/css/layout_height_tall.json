@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_height_tall",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Altura animada de 24px a 76px: el nodo crece y sus hijos se recolocan sin re-medir hermanos.",
+  "inspiration": "MDN height — https://developer.mozilla.org/docs/Web/CSS/height",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "height": "24px"
+    },
+    "to": {
+      "height": "76px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1400,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

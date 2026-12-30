@@ -1,0 +1,21 @@
+body {
+  background: #14171c;
+  color: #edf1f7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #20252d;
+  border-radius: 16px;
+  width: 400px;
+  padding: 30px;
+  gap: 14px;
+}
+.kicker { color: #64d9b1; font-size: 12px; font-weight: 700; }
+h1 { font-size: 30px; font-weight: 700; }
+.detail { color: #acc0cc; }
+button { background: #80e8bd; color: #101a18; border-radius: 9px; height: 40px; }

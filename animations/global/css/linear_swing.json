@@ -1,0 +1,30 @@
+{
+  "schema": 2,
+  "id": "global/css/linear_swing",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "enter",
+  "description": "Entrada con timing linear() de cuatro paradas y retardo corto; interpola translate y scale.",
+  "inspiration": "CSS Easing Functions Level 1 — https://drafts.csswg.org/css-easing-1/",
+  "keyframes": {
+    "from": {
+      "opacity": 0,
+      "transform": "translateY(20px) scale(0.96)"
+    },
+    "to": {
+      "opacity": 1,
+      "transform": "translateY(0px) scale(1)"
+    }
+  },
+  "animation": {
+    "duration_ms": 640,
+    "delay_ms": 40,
+    "timing_function": "linear(0, 0.18 18%, 0.58 52%, 0.9 80%, 1)",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "both",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

@@ -1,0 +1,24 @@
+[book]
+title = "BamboUI for Rust"
+description = "Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass."
+language = "en"
+src = "src"
+
+[output.html]
+site-url = "/bamboui-rs/"
+git-repository-url = "https://github.com/naieum/bamboui-rs"
+additional-css = ["bamboo.css"]
+additional-js = ["tables.js"]
+default-theme = "light"
+preferred-dark-theme = "navy"
+no-section-label = true
+
+[output.html.playground]
+runnable = false
+
+[output.html.print]
+enable = false
+
+[output.html.search]
+limit-results = 20
+use-boolean-and = true

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "icon/feedback/press_tap",
+  "scope": "icon",
+  "target": "icon",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del icono: se encoge al 84% como un botón de escritorio de macOS.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.84
+      }
+    },
+    {
+      "at": 100,
+      "values": {
+        "t": 1,
+        "scale": 0.84
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

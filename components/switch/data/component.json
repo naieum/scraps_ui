@@ -1,0 +1,31 @@
+{
+  "id": "switch",
+  "name": "Switch",
+  "version": "0.1.0",
+  "entry": "switch",
+  "description": "Toggle track with a sliding thumb; the thumb corners and its content (any SVG or any element) are configurable.",
+  "props": {
+    "checked": { "type": "boolean", "default": false },
+    "width": { "type": "number", "default": 40 },
+    "height": { "type": "number", "default": 22 },
+    "radius": { "type": "number", "default": -1 },
+    "track_color": { "type": "string", "default": "" },
+    "track_on_color": { "type": "string", "default": "" },
+    "border_width": { "type": "number", "default": 0 },
+    "border_color": { "type": "string", "default": "" },
+    "inset": { "type": "number", "default": 2 },
+    "thumb_size": { "type": "number", "default": 0 },
+    "thumb_radius": { "type": "number", "default": -1 },
+    "thumb_color": { "type": "string", "default": "" },
+    "thumb_on_color": { "type": "string", "default": "" },
+    "thumb": { "type": "string", "default": "" },
+    "thumb_content_size": { "type": "number", "default": 0 },
+    "thumb_content_color": { "type": "string", "default": "" },
+    "disabled": { "type": "boolean", "default": false }
+  },
+  "animations": {
+    "state": "switch/state/thumb",
+    "hover": "switch/feedback/hover_halo",
+    "press": "switch/feedback/press_squish"
+  }
+}

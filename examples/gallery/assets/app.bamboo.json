@@ -1,0 +1,12 @@
+{
+  "id":"art.bamboui.RustGallery",
+  "name":"BamboUI Gallery",
+  "wm_class":"art.bamboui.RustGallery",
+  "exec":"bamboui-gallery",
+  "comment":"Interactive gallery for the Rust port of BamboUI",
+  "categories":["Development"],
+  "keywords":["ui","rust","bamboui"],
+  "license":"Apache-2.0",
+  "version":"0.3.0",
+  "icon":{"master":"icon.png","svg":"icon.svg","sizes":[16,24,32,48,64,128,256,512,1024]}
+}

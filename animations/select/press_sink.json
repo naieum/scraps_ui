@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "select/feedback/press_sink",
+  "scope": "select",
+  "target": "select",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del select: hundimiento mínimo (98.8%) para confirmar el clic antes de abrir.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.988,
+        "offset_y": 0.5
+      }
+    },
+    {
+      "at": 110,
+      "values": {
+        "t": 1,
+        "scale": 0.988,
+        "offset_y": 0.5
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

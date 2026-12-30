@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_font_bump",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Font-size animado de 10px a 20px: el texto se re-mide y la altura intrínseca cambia.",
+  "inspiration": "MDN font-size — https://developer.mozilla.org/docs/Web/CSS/font-size",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "font-size": "10px"
+    },
+    "to": {
+      "font-size": "20px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1400,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

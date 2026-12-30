@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "global/css/scroll_progress_fade",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "manual",
+  "description": "Timeline scroll(nearest block): la opacidad y el desplazamiento siguen el offset de scroll con animation-range entry/exit.",
+  "inspiration": "CSS scroll-driven animations — https://developer.mozilla.org/docs/Web/CSS/CSS_scroll-driven_animations",
+  "keyframes": {
+    "from": {
+      "opacity": 0.15,
+      "transform": "translateY(20px)"
+    },
+    "to": {
+      "opacity": 1,
+      "transform": "translateY(0px)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1000,
+    "timing_function": "linear",
+    "fill_mode": "both",
+    "timeline": "scroll(nearest block)",
+    "range": "entry 0% exit 100%"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "title": "Field log",
+  "state": {"name": "Silver Creek", "gps": true, "saved": false},
+  "root": {
+    "type": "col", "key": "log",
+    "style": {"padding": "26px", "gap": "13px", "background": "$bg", "overflow-y":"auto"},
+    "children": [
+      {"type":"text","key":"eyebrow","props":{"value":"OBSERVATION  /  07","weight":"bold","color":"$primary","size":11,"letter_spacing":1.4}},
+      {"type":"text","key":"title","props":{"value":"New field note","size":25,"weight":"bold"}},
+      {"type":"text","key":"intro","props":{"value":"Choose a site and record your settings.","size":14,"color":"$fg_muted"}},
+      {"type":"col","key":"settings","style":{"background":"$surface","padding":"18px","gap":"13px","border-radius":"14px"},"children":[
+        {"type":"text","key":"site-label","props":{"value":"Station name","weight":"bold","size":13}},
+        {"type":"input","key":"station","props":{"value":{"bind":"name"},"placeholder":"Station"},"change":"name"},
+        {"type":"row","key":"flags","style":{"align-items":"center","gap":"10px"},"children":[
+          {"type":"switch","key":"location","props":{"checked":{"bind":"gps"}},"change":"gps"},
+          {"type":"text","key":"gps-label","props":{"value":"Include location","size":13}}
+        ]}
+      ]},
+      {"type":"button","key":"save","props":{"value":"Toggle bookmark"},"click":{"action":"toggle","key":"saved"}},
+      {"type":"text","key":"readout","props":{"value":{"bind":"saved","format":"Bookmarked  ·  {}"},"size":12,"color":"$fg_muted"}}
+    ]
+  }
+}

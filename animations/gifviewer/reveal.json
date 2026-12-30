@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "gifviewer/enter/reveal",
+  "scope": "gifviewer",
+  "target": "gifviewer",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Revelado del GIF: aparece desde 92% de escala con fundido al cargar el medio.",
+  "inspiration": "Vercel v0 iOS app — https://vercel.com/blog/how-we-built-the-v0-ios-app",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.92
+      }
+    },
+    {
+      "at": 280,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

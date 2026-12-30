@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "terminal/enter/boot_fade",
+  "scope": "terminal",
+  "target": "terminal",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Arranque del terminal: fundido con 6 px de descenso al montar la sesión.",
+  "inspiration": "Discord FluidUI micro-interactions — https://github.com/Nightwielder23/discord-fluidui",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 6
+      }
+    },
+    {
+      "at": 320,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

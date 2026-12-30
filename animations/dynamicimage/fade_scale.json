@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "dynamicimage/enter/fade_scale",
+  "scope": "dynamicimage",
+  "target": "dynamicimage",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada de la textura dinámica: fundido y escala 96% -> 100% al montar el frame.",
+  "inspiration": "Linear mobile redesign — https://linear.app/changelog/2025-10-16-mobile-app-redesign",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.96
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

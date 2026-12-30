@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "switch/state/thumb",
+  "scope": "switch",
+  "target": "switch",
+  "role": "state",
+  "trigger": "state",
+  "description": "Thumb travel. The component turns this curve into a distance in its own geometry, so the same clip works at any switch size.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0
+      }
+    },
+    {
+      "at": 170,
+      "values": {
+        "t": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "text/enter/fade_rise",
+  "scope": "text",
+  "target": "text",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada de texto: fundido con 6 px de ascenso para títulos y mensajes nuevos.",
+  "inspiration": "Vercel v0 iOS app — https://vercel.com/blog/how-we-built-the-v0-ios-app",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 6
+      }
+    },
+    {
+      "at": 300,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

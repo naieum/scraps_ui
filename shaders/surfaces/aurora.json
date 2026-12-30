@@ -1,0 +1,135 @@
+{
+  "id": "aurora",
+  "schema": 1,
+  "alpha_mode": "opaque",
+  "resolution_scale": 1,
+  "paint_hz": 60,
+  "pointer": {
+    "interactive": true,
+    "mode": "spring",
+    "stiffness": 100,
+    "damping": 15
+  },
+  "time": {
+    "intro_ms": 900
+  },
+  "entry": {
+    "vertex": "vs_main",
+    "fragment": "fs_main"
+  },
+  "uniforms": {
+    "color_stop_1": {
+      "type": "color",
+      "slot": 0,
+      "default": "#4362ff"
+    },
+    "color_stop_2": {
+      "type": "color",
+      "slot": 1,
+      "default": "#64ffce"
+    },
+    "color_stop_3": {
+      "type": "color",
+      "slot": 2,
+      "default": "#9453ff"
+    },
+    "color_stop_4": {
+      "type": "color",
+      "slot": 3,
+      "default": "#fb649e"
+    },
+    "color_stop_5": {
+      "type": "color",
+      "slot": 4,
+      "default": "#ead5bb"
+    },
+    "speed": {
+      "type": "number",
+      "slot": 5,
+      "component": 0,
+      "default": 1,
+      "min": -6,
+      "max": 6
+    },
+    "amplitude": {
+      "type": "number",
+      "slot": 5,
+      "component": 1,
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    "height": {
+      "type": "number",
+      "slot": 5,
+      "component": 2,
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "blend": {
+      "type": "number",
+      "slot": 5,
+      "component": 3,
+      "default": 0.5,
+      "min": 0,
+      "max": 1
+    },
+    "glow": {
+      "type": "number",
+      "slot": 6,
+      "component": 0,
+      "default": 0.8,
+      "min": 0,
+      "max": 4
+    },
+    "brightness": {
+      "type": "number",
+      "slot": 6,
+      "component": 1,
+      "default": 1,
+      "min": 0,
+      "max": 4
+    },
+    "layers": {
+      "type": "number",
+      "slot": 6,
+      "component": 2,
+      "default": 2,
+      "min": 1,
+      "max": 3
+    },
+    "color_count": {
+      "type": "number",
+      "slot": 6,
+      "component": 3,
+      "default": 3,
+      "min": 1,
+      "max": 5
+    },
+    "scale": {
+      "type": "number",
+      "slot": 7,
+      "component": 0,
+      "default": 1,
+      "min": 0.1,
+      "max": 6
+    },
+    "flip": {
+      "type": "number",
+      "slot": 7,
+      "component": 1,
+      "default": 0,
+      "min": 0,
+      "max": 1
+    },
+    "light_mode": {
+      "type": "number",
+      "slot": 7,
+      "component": 2,
+      "default": 0,
+      "min": 0,
+      "max": 1
+    }
+  }
+}

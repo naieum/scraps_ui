@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "multilineinput/enter/grow_in",
+  "scope": "multilineinput",
+  "target": "multilineinput",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada del textarea creciendo desde 97% de escala y 4 px abajo, como un compositor que se despliega.",
+  "inspiration": "Notion UI animation collection — https://www.ripplix.com/browse/apps/notion-ui-animations",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.97,
+        "offset_y": 4
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

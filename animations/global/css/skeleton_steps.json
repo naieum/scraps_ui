@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "id": "global/css/skeleton_steps",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Barrido de grises por escalones con steps(4, jump-none) para esqueletos de carga.",
+  "inspiration": "Motion: Skeleton shimmer — https://motion.dev/examples/react-skeleton-shimmer",
+  "loop": true,
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "background-color": "#161616"
+    },
+    "25%": {
+      "background-color": "#1c1c1c"
+    },
+    "50%": {
+      "background-color": "#2a2a2a"
+    },
+    "75%": {
+      "background-color": "#1c1c1c"
+    },
+    "to": {
+      "background-color": "#161616"
+    }
+  },
+  "animation": {
+    "duration_ms": 1200,
+    "timing_function": "steps(4, jump-none)",
+    "iteration_count": "infinite",
+    "direction": "normal",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

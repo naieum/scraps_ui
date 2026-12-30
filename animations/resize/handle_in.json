@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "resize/enter/handle_in",
+  "scope": "resize",
+  "target": "resize",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada del handle de resize: aparece creciendo de 96% a 100% de escala.",
+  "inspiration": "How is Linear so fast — https://performance.dev/how-is-linear-so-fast-a-technical-breakdown",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.96,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 180,
+      "values": {
+        "t": 1,
+        "scale": 1,
+        "opacity": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

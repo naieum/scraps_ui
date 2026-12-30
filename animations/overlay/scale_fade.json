@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "overlay/enter/scale_fade",
+  "scope": "overlay",
+  "target": "overlay",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Aparición de overlay/modal: escala 93% -> 100% con 8 px de ascenso y fundido.",
+  "inspiration": "Material 3 motion overview — https://m3.material.io/styles/motion/overview/how-it-works",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.93,
+        "offset_y": 8
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

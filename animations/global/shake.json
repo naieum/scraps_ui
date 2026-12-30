@@ -1,0 +1,67 @@
+{
+  "schema": 1,
+  "id": "global/feedback/shake",
+  "scope": "global",
+  "target": "*",
+  "role": "feedback",
+  "trigger": "click",
+  "description": "Sacudida horizontal de validación en error: oscilación amortiguada con retorno exacto al reposo.",
+  "inspiration": "Motion and micro-interaction patterns — https://dennypratama.com/blog/motion-micro-interaction-patterns-production-ui-ux",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_x": 0,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 50,
+      "values": {
+        "t": 0.13,
+        "offset_x": -7,
+        "opacity": 1
+      },
+      "ease": "out_quad"
+    },
+    {
+      "at": 130,
+      "values": {
+        "t": 0.34,
+        "offset_x": 7,
+        "opacity": 1
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 210,
+      "values": {
+        "t": 0.55,
+        "offset_x": -4.5,
+        "opacity": 1
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 290,
+      "values": {
+        "t": 0.76,
+        "offset_x": 2.5,
+        "opacity": 1
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 380,
+      "values": {
+        "t": 1,
+        "offset_x": 0,
+        "opacity": 1
+      },
+      "ease": "out_sine"
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "waves",
+  "name": "Waves",
+  "version": "0.1.0",
+  "entry": "waves",
+  "description": "A field of flowing strokes with a cursor wake.",
+  "props": {
+    "width": {
+      "type": "number",
+      "default": 360
+    },
+    "height": {
+      "type": "number",
+      "default": 168
+    },
+    "radius": {
+      "type": "number",
+      "default": 0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 30
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "line_color": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "accent_color": {
+      "type": "string",
+      "default": ""
+    },
+    "background_color": {
+      "type": "string",
+      "default": "transparent"
+    },
+    "line_style": {
+      "type": "string",
+      "default": "solid"
+    },
+    "spacing": {
+      "type": "number",
+      "default": 10
+    },
+    "line_width": {
+      "type": "number",
+      "default": 1
+    },
+    "rotation": {
+      "type": "number",
+      "default": 0
+    },
+    "amplitude": {
+      "type": "number",
+      "default": 32
+    },
+    "scale": {
+      "type": "number",
+      "default": 1
+    },
+    "twist": {
+      "type": "number",
+      "default": 1
+    },
+    "speed": {
+      "type": "number",
+      "default": 1
+    },
+    "variation": {
+      "type": "number",
+      "default": 0
+    },
+    "mouse_interaction": {
+      "type": "boolean",
+      "default": true
+    },
+    "mouse_radius": {
+      "type": "number",
+      "default": 175
+    },
+    "mouse_strength": {
+      "type": "number",
+      "default": 1
+    },
+    "bounce": {
+      "type": "number",
+      "default": 0.5
+    },
+    "return_duration": {
+      "type": "number",
+      "default": 1.4
+    },
+    "click_ripple": {
+      "type": "boolean",
+      "default": true
+    },
+    "fade": {
+      "type": "number",
+      "default": 0
+    },
+    "light_mode": {
+      "type": "number",
+      "default": 0
+    }
+  }
+}

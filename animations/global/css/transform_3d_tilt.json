@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/transform_3d_tilt",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Inclinación 3D con rotateX, rotateY, translateZ y scale3d; el padre aplica perspective.",
+  "inspiration": "MDN rotateY — https://developer.mozilla.org/docs/Web/CSS/transform-function/rotateY",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "transform": "rotateX(0deg) rotateY(-28deg) translateZ(0px)"
+    },
+    "to": {
+      "transform": "rotateX(18deg) rotateY(28deg) translateZ(40px)"
+    }
+  },
+  "animation": {
+    "duration_ms": 2000,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "terminal/loop/cursor_glow",
+  "scope": "terminal",
+  "target": "terminal",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Latido muy leve del bloque de terminal (escala 100% -> 100.3%) como eco del cursor activo.",
+  "inspiration": "Discord FluidUI micro-interactions — https://github.com/Nightwielder23/discord-fluidui",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0
+      }
+    },
+    {
+      "at": 800,
+      "values": {
+        "t": 0.5,
+        "scale": 1.003
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 1600,
+      "values": {
+        "t": 1,
+        "scale": 1.0
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

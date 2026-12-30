@@ -1,0 +1,115 @@
+[package]
+name = "bamboui"
+version = "0.3.0"
+edition = "2024"
+rust-version = "1.96"
+license = "Apache-2.0"
+description = "A native, retained Rust UI framework with an instanced WebGPU renderer"
+repository = "https://github.com/naieum/bamboui-rs"
+documentation = "https://naieum.github.io/bamboui-rs/api/bamboui/"
+publish = false
+exclude = ["/dist", "/examples/starter/target", "/examples/starter/overlay.png"]
+
+[features]
+default = ["desktop", "pty", "baked-atlas"]
+baked-atlas = []
+ibus = ["dep:zbus", "dep:xkeysym", "dep:futures-lite", "dep:async-io", "dep:async-channel"]
+spirv = ["wgpu/spirv"]
+baked-spirv = ["spirv","dep:naga"]
+services = ["desktop", "dep:notify-rust", "dep:rfd", "dep:tray-icon"]
+pdf = ["dep:hayro"]
+desktop = ["dep:accesskit_winit", "dep:winit", "dep:arboard", "dep:objc2-app-kit","dep:objc2-foundation", "windows/Win32_Graphics_Gdi"]
+pty = ["dep:portable-pty"]
+
+[dependencies]
+accesskit = "0.25.2"
+accesskit_winit = { version = "0.34.3", optional = true }
+fluent-bundle = "0.16"
+unic-langid = "0.9"
+similar = { version = "3.3", features = ["inline"] }
+hayro = { version = "0.10", optional = true }
+notify-rust = { version = "4.19", optional = true }
+rfd = { version = "0.18", optional = true }
+tray-icon = { version = "0.29", default-features = false, features = ["ksni"], optional = true }
+anyhow = "1"
+base64 = "0.22"
+emojis = "0.9"
+arboard = { version = "3.7", default-features = false, features = ["wayland-data-control"], optional = true }
+bytemuck = { version = "1.25", features = ["derive", "min_const_generics"] }
+cosmic-text = "0.19"
+crc32fast = "1"
+glam = { version = "0.34", features = ["bytemuck", "serde"] }
+half = "2"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "ico", "bmp", "tiff"] }
+libloading = "0.8"
+pollster = "0.4"
+portable-pty = { version = "0.9", optional = true }
+pulldown-cmark = { version = "0.13", default-features = false }
+resvg = { version = "0.51", default-features = false }
+regex = "1"
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = "1"
+syntect = { version = "5.3", default-features = false, features = ["default-fancy"] }
+taffy = "0.14"
+tempfile = "3"
+tobj = "4"
+unicode-segmentation = "1"
+unicode-width = "0.2"
+vt100 = "0.18"
+wgpu = "30"
+winit = {version = "0.30", optional = true}
+
+[target.'cfg(unix)'.dependencies]
+zbus = { version = "5", default-features = false, features = ["async-io"], optional = true }
+xkeysym = { version = "0.2", optional = true }
+futures-lite = { version = "2", optional = true }
+async-io = { version = "2", optional = true }
+async-channel = { version = "2", optional = true }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+glow = "0.17"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Direct3D12", "Win32_Graphics_Dxgi_Common", "Win32_System_Threading", "Win32_Security"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+objc2-app-kit = {version="0.3",default-features=false,features=["std","NSImage","NSApplication","NSResponder"],optional=true}
+objc2-foundation = {version="0.3",default-features=false,features=["std","NSData"],optional=true}
+objc2-metal = { version = "0.3", default-features = false, features = ["MTLDevice", "MTLTexture", "MTLPixelFormat", "MTLResource", "MTLAllocation", "MTLEvent", "objc2-io-surface"] }
+objc2-io-surface = { version = "0.3", default-features = false, features = ["IOSurfaceRef"] }
+
+[dev-dependencies]
+accesskit_consumer = "0.39.3"
+
+[build-dependencies]
+naga = {version="30", features=["wgsl-in","spv-out"], optional=true}
+serde_json = "1"
+
+[profile.dev]
+debug = 0
+strip = "none"
+
+[profile.release]
+lto = "thin"
+strip = "none"
+[[example]]
+name = "hello"
+required-features = ["desktop"]
+
+[workspace]
+members = ["ffi", "tools/bui"]
+resolver = "3"
+
+[[example]]
+name = "windows"
+required-features = ["desktop"]
+
+[[example]]
+name = "gallery"
+required-features = ["desktop"]
+
+[[example]]
+name = "workbench"
+required-features = ["desktop"]

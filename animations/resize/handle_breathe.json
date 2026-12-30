@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "id": "resize/loop/handle_breathe",
+  "scope": "resize",
+  "target": "resize",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Latido de opacidad del handle de resize (55% -> 100% -> 55%) para indicar que es arrastrable.",
+  "inspiration": "How is Linear so fast — https://performance.dev/how-is-linear-so-fast-a-technical-breakdown",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0.55
+      }
+    },
+    {
+      "at": 800,
+      "values": {
+        "t": 0.5,
+        "opacity": 1.0
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 1600,
+      "values": {
+        "t": 1,
+        "opacity": 0.55
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

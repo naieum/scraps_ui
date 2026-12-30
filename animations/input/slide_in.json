@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "input/enter/slide_in",
+  "scope": "input",
+  "target": "input",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada del campo de texto deslizando 10 px desde la izquierda con fundido.",
+  "inspiration": "Linear mobile redesign — https://linear.app/changelog/2025-10-16-mobile-app-redesign",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_x": -10,
+        "scale": 1
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_x": 0,
+        "scale": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

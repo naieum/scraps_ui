@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "global/enter/stagger_up",
+  "scope": "global",
+  "target": "*",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada corta para elementos de lista; combinar con phase_offset para una cascada escalonada.",
+  "inspiration": "Chrome: stagger with sibling-index() — https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/dynamic-sibling-animations",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 12,
+        "scale": 0.98
+      }
+    },
+    {
+      "at": 320,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0,
+        "scale": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "global/click/tap_pop",
+  "scope": "global",
+  "target": "*",
+  "role": "click",
+  "trigger": "click",
+  "description": "Pop táctil de énfasis al hacer click (escala 1.08 y vuelve); feedback inmediato para botones e iconos.",
+  "inspiration": "Spotify Design: bringing the heart to life — https://spotify.design/article/bringing-the-spotify-heart-to-life",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 80,
+      "values": {
+        "t": 0.381,
+        "scale": 1.08,
+        "opacity": 1
+      },
+      "ease": "out_back"
+    },
+    {
+      "at": 210,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "opacity": 1
+      },
+      "ease": "in_out_cubic"
+    }
+  ]
+}

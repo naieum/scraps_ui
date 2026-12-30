@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "checkbox/feedback/press_squish",
+  "scope": "checkbox",
+  "target": "checkbox",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del checkbox: la caja se comprime al 88% mientras el dedo/ratón está abajo.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.88
+      }
+    },
+    {
+      "at": 100,
+      "values": {
+        "t": 1,
+        "scale": 0.88
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

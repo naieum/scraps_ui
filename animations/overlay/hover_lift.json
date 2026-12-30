@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "overlay/feedback/hover_lift",
+  "scope": "overlay",
+  "target": "overlay",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del overlay: elevación de 2 px y escala 100.8% para indicar superficie flotante.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -2,
+        "scale": 1.008
+      }
+    },
+    {
+      "at": 160,
+      "values": {
+        "t": 1,
+        "offset_y": -2,
+        "scale": 1.008
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

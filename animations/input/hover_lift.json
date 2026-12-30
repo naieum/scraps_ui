@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "input/feedback/hover_lift",
+  "scope": "input",
+  "target": "input",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del input: elevación de 1 px y escala 100.4% para destacar el campo activo.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -1,
+        "scale": 1.004
+      }
+    },
+    {
+      "at": 150,
+      "values": {
+        "t": 1,
+        "offset_y": -1,
+        "scale": 1.004
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

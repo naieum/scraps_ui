@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "markdown/enter/document_reveal",
+  "scope": "markdown",
+  "target": "markdown",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Revelado del documento markdown: 12 px de ascenso suave con fundido al renderizar.",
+  "inspiration": "Notion UI animation collection — https://www.ripplix.com/browse/apps/notion-ui-animations",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 12
+      }
+    },
+    {
+      "at": 300,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

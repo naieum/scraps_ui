@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_flex_basis",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Flex-basis animado de 24px a 100px en una fila fija: el reparto flex se recalcula en el padre.",
+  "inspiration": "MDN flex-basis — https://developer.mozilla.org/docs/Web/CSS/flex-basis",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "flex-basis": "24px"
+    },
+    "to": {
+      "flex-basis": "100px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1600,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

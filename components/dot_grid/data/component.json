@@ -1,0 +1,109 @@
+{
+  "id": "dot_grid",
+  "name": "Dot Grid",
+  "version": "0.1.0",
+  "entry": "dot_grid",
+  "description": "A lattice of dots displaced by the pointer and click waves.",
+  "props": {
+    "width": {
+      "type": "number",
+      "default": 360
+    },
+    "height": {
+      "type": "number",
+      "default": 168
+    },
+    "radius": {
+      "type": "number",
+      "default": 0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 60
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "dot_size": {
+      "type": "number",
+      "default": 5
+    },
+    "gap": {
+      "type": "number",
+      "default": 18
+    },
+    "base_color": {
+      "type": "string",
+      "default": "#393c51"
+    },
+    "active_color": {
+      "type": "string",
+      "default": "#b4ffdf"
+    },
+    "proximity": {
+      "type": "number",
+      "default": 140
+    },
+    "strength": {
+      "type": "number",
+      "default": 1
+    },
+    "bounce": {
+      "type": "number",
+      "default": 0.6
+    },
+    "tension": {
+      "type": "number",
+      "default": 0.4
+    },
+    "return_duration": {
+      "type": "number",
+      "default": 0.8
+    },
+    "shock_radius": {
+      "type": "number",
+      "default": 320
+    },
+    "shock_strength": {
+      "type": "number",
+      "default": 5
+    },
+    "swell": {
+      "type": "number",
+      "default": 0.8
+    },
+    "stretch": {
+      "type": "number",
+      "default": 0.5
+    },
+    "glow": {
+      "type": "number",
+      "default": 0.5
+    },
+    "shape": {
+      "type": "string",
+      "default": "circle"
+    },
+    "fade": {
+      "type": "number",
+      "default": 0
+    },
+    "mouse_interaction": {
+      "type": "boolean",
+      "default": true
+    },
+    "click_shock": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

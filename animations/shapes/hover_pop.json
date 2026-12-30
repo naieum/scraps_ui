@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "shapes/feedback/hover_pop",
+  "scope": "shapes",
+  "target": "shapes",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover de forma decorativa: escala 110% con out_back manteniendo el punto de anclaje.",
+  "inspiration": "Spotify Design: bringing the heart to life — https://spotify.design/article/bringing-the-spotify-heart-to-life",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.1
+      }
+    },
+    {
+      "at": 160,
+      "values": {
+        "t": 1,
+        "scale": 1.1
+      },
+      "ease": "out_back"
+    }
+  ]
+}

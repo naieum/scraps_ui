@@ -1,0 +1,93 @@
+{
+  "id": "count_up",
+  "name": "Count Up",
+  "version": "0.1.0",
+  "entry": "count_up",
+  "description": "A timed, formatted numeric label.",
+  "props": {
+    "name": {
+      "type": "string",
+      "default": "count_up"
+    },
+    "from": {
+      "type": "number",
+      "default": 0
+    },
+    "to": {
+      "type": "number",
+      "default": 1000
+    },
+    "direction": {
+      "type": "string",
+      "default": "up"
+    },
+    "delay": {
+      "type": "number",
+      "default": 0
+    },
+    "duration": {
+      "type": "number",
+      "default": 2
+    },
+    "start_when": {
+      "type": "boolean",
+      "default": true
+    },
+    "separator": {
+      "type": "string",
+      "default": ""
+    },
+    "prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "mode": {
+      "type": "string",
+      "default": "count"
+    },
+    "easing": {
+      "type": "string",
+      "default": "easeOut"
+    },
+    "decimals": {
+      "type": "number",
+      "default": -1
+    },
+    "format": {
+      "type": "string",
+      "default": "standard"
+    },
+    "trigger": {
+      "type": "string",
+      "default": "view"
+    },
+    "replay_on_hover": {
+      "type": "boolean",
+      "default": false
+    },
+    "value": {
+      "type": "number",
+      "default": -1
+    },
+    "size": {
+      "type": "number",
+      "default": 28
+    },
+    "bold": {
+      "type": "boolean",
+      "default": true
+    },
+    "color": {
+      "type": "string",
+      "default": ""
+    },
+    "auto_play": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

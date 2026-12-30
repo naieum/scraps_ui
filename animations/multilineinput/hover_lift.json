@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "multilineinput/feedback/hover_lift",
+  "scope": "multilineinput",
+  "target": "multilineinput",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del área multilínea: elevación sutil de 1 px sin alterar el área de edición.",
+  "inspiration": "Raycast technical deep dive — https://www.raycast.com/blog/a-technical-deep-dive-into-the-new-raycast",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -1,
+        "scale": 1.003
+      }
+    },
+    {
+      "at": 150,
+      "values": {
+        "t": 1,
+        "offset_y": -1,
+        "scale": 1.003
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

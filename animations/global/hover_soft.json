@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "global/transition/hover_soft",
+  "scope": "global",
+  "target": "*",
+  "role": "transition",
+  "trigger": "hover",
+  "description": "Interpolación del estilo de hover (color, borde, opacidad) frame a frame vía hover_mix; opt-in con hover_transition().",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0
+      }
+    },
+    {
+      "at": 140,
+      "values": {
+        "t": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

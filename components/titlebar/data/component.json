@@ -1,0 +1,18 @@
+{
+  "id": "titlebar",
+  "name": "Titlebar",
+  "version": "0.1.0",
+  "entry": "titlebar",
+  "description": "Custom window title bar with minimize/maximize/close controls.",
+  "props": {
+    "title": { "type": "string", "default": "BamboUI" },
+    "height": { "type": "number", "default": 36 },
+    "show_minimize": { "type": "boolean", "default": true },
+    "show_maximize": { "type": "boolean", "default": true },
+    "show_close": { "type": "boolean", "default": true }
+  },
+  "animations": {
+    "enter": "titlebar/enter/bar_slide",
+    "btn_hover": "titlebar/feedback/btn_hover"
+  }
+}

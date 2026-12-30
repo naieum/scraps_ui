@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "id": "imagecontainer/loop/ken_burns",
+  "scope": "imagecontainer",
+  "target": "imagecontainer",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Ken Burns lento en loop: zoom 100% -> 106% y deriva horizontal de 2 px a 30 Hz.",
+  "inspiration": "Arc UI glass tab bar — http://uiarc.dev/components/glass-tabbar",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0,
+        "offset_x": 0
+      }
+    },
+    {
+      "at": 3000,
+      "values": {
+        "t": 0.5,
+        "scale": 1.06,
+        "offset_x": 2
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 6000,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "offset_x": 0
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

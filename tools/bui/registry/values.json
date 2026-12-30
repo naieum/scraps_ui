@@ -1,0 +1,29 @@
+{
+  "$comment": "Value equivalence registry: CSS keyword -> BamboUI enum/member name. `element` maps to the C++ enum member, `component` maps to the string a manifest prop expects. Unknown values are reported as gaps, never guessed.",
+  "version": 1,
+  "values": {
+    "justify-content": {
+      "element": { "flex-start": "Start", "start": "Start", "flex-end": "End", "end": "End", "center": "Center", "space-between": "SpaceBetween", "space-around": "SpaceAround" }
+    },
+    "align-items": {
+      "element": { "flex-start": "Start", "start": "Start", "flex-end": "End", "end": "End", "center": "Center", "stretch": "Stretch" }
+    },
+    "align-self": {
+      "element": { "auto": "Auto", "flex-start": "Start", "start": "Start", "flex-end": "End", "end": "End", "center": "Center", "stretch": "Stretch" }
+    },
+    "flex-wrap": {
+      "element": { "nowrap": "NoWrap", "wrap": "Wrap" }
+    },
+    "position": {
+      "element": { "static": "Relative", "relative": "Relative", "absolute": "Absolute" }
+    },
+    "text-align": {
+      "element": { "left": "Start", "start": "Start", "right": "End", "end": "End", "center": "Center" },
+      "component": { "left": "left", "start": "left", "right": "right", "end": "right", "center": "center" }
+    },
+    "font-weight": {
+      "element": { "normal": "Regular", "400": "Regular", "500": "Medium", "600": "SemiBold", "bold": "Bold", "bolder": "Bold", "700": "Bold", "800": "Bold", "900": "Bold" },
+      "component": { "normal": "regular", "400": "regular", "500": "medium", "600": "semibold", "bold": "bold", "bolder": "bold", "700": "bold", "800": "bold", "900": "bold" }
+    }
+  }
+}

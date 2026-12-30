@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "titlebar/feedback/btn_hover",
+  "scope": "titlebar",
+  "target": "titlebar",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover de los botones de ventana (minimizar/maximizar/cerrar): escala 106% paint-only.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.06
+      }
+    },
+    {
+      "at": 120,
+      "values": {
+        "t": 1,
+        "scale": 1.06
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

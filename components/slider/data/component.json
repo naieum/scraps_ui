@@ -1,0 +1,1750 @@
+{
+  "id": "slider",
+  "name": "Slider",
+  "version": "0.2.0",
+  "entry": "slider",
+  "description": "Native BamboUI single/range slider with keyboard, wheel, ticks, formatting, state persistence and full per-part Style control.",
+  "props": {
+    "value": {
+      "type": "number",
+      "default": 0
+    },
+    "min": {
+      "type": "number",
+      "default": 0
+    },
+    "max": {
+      "type": "number",
+      "default": 100
+    },
+    "step": {
+      "type": "number",
+      "default": 1
+    },
+    "width": {
+      "type": "number",
+      "default": 240
+    },
+    "height": {
+      "type": "number",
+      "default": 28
+    },
+    "track_height": {
+      "type": "number",
+      "default": 4
+    },
+    "thumb_size": {
+      "type": "number",
+      "default": 16
+    },
+    "shape": {
+      "type": "string",
+      "default": "oval"
+    },
+    "orientation": {
+      "type": "string",
+      "default": "horizontal"
+    },
+    "radius": {
+      "type": "number",
+      "default": -1
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "state_key": {
+      "type": "string",
+      "default": "slider"
+    },
+    "key": {
+      "type": "string",
+      "default": ""
+    },
+    "range": {
+      "type": "boolean",
+      "default": false
+    },
+    "upper_value": {
+      "type": "number",
+      "default": 100
+    },
+    "min_separation": {
+      "type": "number",
+      "default": 0
+    },
+    "inverted": {
+      "type": "boolean",
+      "default": false
+    },
+    "rtl": {
+      "type": "boolean",
+      "default": false
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_ticks": {
+      "type": "boolean",
+      "default": false
+    },
+    "ticks": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_count": {
+      "type": "number",
+      "default": 0
+    },
+    "show_tick_labels": {
+      "type": "boolean",
+      "default": false
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "description": {
+      "type": "string",
+      "default": ""
+    },
+    "show_value": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_value_bubble": {
+      "type": "boolean",
+      "default": false
+    },
+    "aria_label": {
+      "type": "string",
+      "default": ""
+    },
+    "value_format": {
+      "type": "string",
+      "default": ""
+    },
+    "decimals": {
+      "type": "number",
+      "default": -1
+    },
+    "prefix": {
+      "type": "string",
+      "default": ""
+    },
+    "suffix": {
+      "type": "string",
+      "default": ""
+    },
+    "reset_value": {
+      "type": "string",
+      "default": ""
+    },
+    "reset_upper_value": {
+      "type": "string",
+      "default": ""
+    },
+    "reset_on_double_click": {
+      "type": "boolean",
+      "default": true
+    },
+    "wheel_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "wheel_step": {
+      "type": "number",
+      "default": 0
+    },
+    "page_step": {
+      "type": "number",
+      "default": 0
+    },
+    "focusable": {
+      "type": "boolean",
+      "default": true
+    },
+    "track_background": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_width": {
+      "type": "number",
+      "default": -1
+    },
+    "track_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_background": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_width": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_background": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_width": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_hover_background": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_hover_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_press_background": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_press_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_width": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_offset": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_color": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_thickness": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_length": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_label_color": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_label_font_size": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_label_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "label_color": {
+      "type": "string",
+      "default": ""
+    },
+    "label_font_size": {
+      "type": "number",
+      "default": -1
+    },
+    "label_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "description_color": {
+      "type": "string",
+      "default": ""
+    },
+    "description_font_size": {
+      "type": "number",
+      "default": -1
+    },
+    "description_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "value_color": {
+      "type": "string",
+      "default": ""
+    },
+    "value_font_size": {
+      "type": "number",
+      "default": -1
+    },
+    "value_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_background": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_text_color": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_width": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_padding_x": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_padding_y": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_font_size": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_gap": {
+      "type": "number",
+      "default": -1
+    },
+    "disabled_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "root_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "root_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "root_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "root_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "root_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "root_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "root_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "root_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "root_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "root_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "root_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "root_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "root_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "root_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "root_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "root_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "root_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "root_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "root_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "root_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "root_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "root_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "root_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "track_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "track_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "track_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "track_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "track_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "track_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "track_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "track_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "track_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "track_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "track_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "track_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "track_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "track_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "track_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "track_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "track_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "track_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "track_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "fill_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "fill_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "fill_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "fill_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "fill_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "fill_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "fill_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "fill_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "fill_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "fill_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "thumb_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "thumb_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "thumb_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_upper_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "thumb_upper_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "thumb_upper_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_upper_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_upper_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_upper_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "thumb_upper_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "thumb_upper_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "thumb_upper_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "thumb_upper_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "ticks_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "ticks_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "ticks_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "ticks_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "ticks_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "ticks_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "ticks_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "ticks_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "ticks_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "ticks_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "tick_labels_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "tick_labels_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "tick_labels_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "tick_labels_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "tick_labels_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "tick_labels_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "tick_labels_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "tick_labels_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "tick_labels_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "tick_labels_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "label_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "label_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "label_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "label_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "label_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "label_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "label_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "label_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "label_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "label_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "label_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "label_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "label_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "label_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "label_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "label_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "label_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "label_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "label_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "label_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "label_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "label_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "label_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "description_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "description_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "description_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "description_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "description_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "description_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "description_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "description_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "description_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "description_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "description_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "description_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "description_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "description_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "description_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "description_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "description_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "description_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "description_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "description_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "description_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "description_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "description_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "value_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "value_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "value_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "value_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "value_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "value_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "value_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "value_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "value_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "value_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "value_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "value_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "value_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "value_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "value_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "value_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "value_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "value_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "value_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "value_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "value_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "value_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "value_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "bubble_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "bubble_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "bubble_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "bubble_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "bubble_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "bubble_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "bubble_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "bubble_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "bubble_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "bubble_border_beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_shadow_preset": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_shadow_dx": {
+      "type": "number",
+      "default": 0
+    },
+    "focus_ring_shadow_dy": {
+      "type": "number",
+      "default": 6
+    },
+    "focus_ring_shadow_blur": {
+      "type": "number",
+      "default": 14
+    },
+    "focus_ring_shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "focus_ring_shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "focus_ring_bg_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_bg_gradient_mid": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_bg_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_bg_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "focus_ring_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam": {
+      "type": "boolean",
+      "default": false
+    },
+    "focus_ring_border_beam_width": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_glow": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_glow_strength": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_speed": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "focus_ring_border_beam_softness": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_beam": {
+      "type": "number",
+      "default": -1
+    },
+    "focus_ring_border_beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "focus_ring_border_beam_to": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "animations": {
+    "state": "slider/state/thumb_glide",
+    "hover_thumb": "slider/feedback/thumb_hover",
+    "press_thumb": "slider/feedback/thumb_press"
+  }
+}

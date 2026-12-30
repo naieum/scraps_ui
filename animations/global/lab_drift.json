@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "id": "global/lab/drift",
+  "scope": "global",
+  "target": "*",
+  "role": "loop",
+  "trigger": "loop",
+  "description": "Paint-only looping orbit for the Effects Lab background blobs. Constant t=1 so motion multiplies channels directly; the core applies offset_x/offset_y without rebuilding or laying out the tree.",
+  "inspiration": "Vercel Web Interface Guidelines — https://vercel.com/design/guidelines",
+  "tick_rate": 60,
+  "loop": true,
+  "paint_hz": 30,
+  "duration_ms": 9000,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 1,
+        "offset_x": 0,
+        "offset_y": 110
+      }
+    },
+    {
+      "at": 2250,
+      "values": {
+        "t": 1,
+        "offset_x": 120,
+        "offset_y": 0
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 4500,
+      "values": {
+        "t": 1,
+        "offset_x": 0,
+        "offset_y": -110
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 6750,
+      "values": {
+        "t": 1,
+        "offset_x": -120,
+        "offset_y": 0
+      },
+      "ease": "in_out_sine"
+    },
+    {
+      "at": 9000,
+      "values": {
+        "t": 1,
+        "offset_x": 0,
+        "offset_y": 110
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "gifviewer",
+  "name": "GIF Viewer",
+  "version": "0.1.0",
+  "entry": "gifviewer",
+  "description": "Animated GIF viewer with configurable size, aspect fit, rounded corners, border and background.",
+  "props": {
+    "src": { "type": "string", "default": "" },
+    "width": { "type": "number", "default": 0 },
+    "height": { "type": "number", "default": 0 },
+    "fit": { "type": "string", "default": "cover" },
+    "radius": { "type": "number", "default": 0 },
+    "radius_tl": { "type": "number", "default": -1 },
+    "radius_tr": { "type": "number", "default": -1 },
+    "radius_br": { "type": "number", "default": -1 },
+    "radius_bl": { "type": "number", "default": -1 },
+    "border": { "type": "boolean", "default": false },
+    "border_width": { "type": "number", "default": 1 },
+    "border_color": { "type": "string", "default": "" },
+    "background": { "type": "string", "default": "" },
+    "opacity": { "type": "number", "default": 1 }
+  },
+  "animations": {
+    "enter": "gifviewer/enter/reveal",
+    "hover": "gifviewer/feedback/hover_zoom"
+  }
+}

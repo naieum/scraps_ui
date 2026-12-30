@@ -1,0 +1,10 @@
+log = FIELD LOG  /  07
+station = Silver Creek
+location = North ridge · 1,420 m
+summary = The spring peak arrived in May. Both gauges picked up a second pulse after the first autumn storm.
+next = Next visit
+follow = Check the west gauge, clear the leaf screen and repeat the calibration before noon.
+conditions = Conditions
+notes = Station notes
+placeholder = Write a field note…
+language = Language

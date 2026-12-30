@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "global/feedback/hover",
+  "scope": "global",
+  "target": "*",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Enter and leave of any hover style. Near-instant.",
+  "inspiration": "Apple HIG Motion — https://developer.apple.com/design/human-interface-guidelines/motion",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0
+      }
+    },
+    {
+      "at": 1,
+      "values": {
+        "t": 1
+      },
+      "ease": "linear"
+    }
+  ]
+}

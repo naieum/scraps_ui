@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "global/feedback/lift",
+  "scope": "global",
+  "target": "*",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Paint-only lift for any element. t is the curve; offset_y and scale are the final transform, so the same clip raises on enter and lowers on leave. Trigger it from hover, click or code.",
+  "inspiration": "ui-animation-polish component recipes — https://github.com/hasanify/ui-animation-polish/blob/main/references/component-recipes.md",
+  "tick_rate": 120,
+  "duration_ms": 180,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -8,
+        "scale": 1.03
+      }
+    },
+    {
+      "at": 180,
+      "values": {
+        "t": 1,
+        "offset_y": -8,
+        "scale": 1.03
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

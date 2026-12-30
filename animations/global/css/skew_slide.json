@@ -1,0 +1,32 @@
+{
+  "schema": 2,
+  "id": "global/css/skew_slide",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Deslizamiento oscilante con translateX, skewX y scale; skew queda como estado y translate/scale se pintan.",
+  "inspiration": "MDN CSS transforms — https://developer.mozilla.org/docs/Web/CSS/transform",
+  "loop": true,
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "transform": "translateX(-6px) skewX(0deg) scale(0.98)"
+    },
+    "50%": {
+      "transform": "translateX(6px) skewX(-8deg) scale(1.02)"
+    },
+    "to": {
+      "transform": "translateX(-6px) skewX(0deg) scale(0.98)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1600,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "normal",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

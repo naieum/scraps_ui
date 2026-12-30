@@ -1,0 +1,65 @@
+{
+  "id": "shader_surface",
+  "name": "Shader Surface",
+  "version": "0.1.0",
+  "entry": "shader_surface",
+  "description": "GPU quad painted by a WGSL surface preset (shaders/surfaces/<id>.json + .wgsl). Standard + extended uniforms (resolution, local time override/offset/speed, pointer spring/easing + velocity, click/drag events, intro timing, theme colors, user params), optional multipass state textures (ping-pong RGBA8/RGBA16F) and state passes render into a node-sized offscreen target and composite through Style with local damage and paint_hz pacing.",
+  "props": {
+    "preset": {
+      "type": "string",
+      "default": "aurora"
+    },
+    "texture": {
+      "type": "string",
+      "default": ""
+    },
+    "width": {
+      "type": "number",
+      "default": 320
+    },
+    "height": {
+      "type": "number",
+      "default": 180
+    },
+    "radius": {
+      "type": "number",
+      "default": 0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "resolution_scale": {
+      "type": "number",
+      "default": -1
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": -1
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "pointer_follow": {
+      "type": "boolean",
+      "default": false
+    },
+    "params": {
+      "type": "string",
+      "default": ""
+    },
+    "time_override": {
+      "type": "number",
+      "default": -1
+    },
+    "time_offset": {
+      "type": "number",
+      "default": 0
+    },
+    "time_speed": {
+      "type": "number",
+      "default": 1
+    }
+  }
+}

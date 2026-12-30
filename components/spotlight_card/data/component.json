@@ -1,0 +1,113 @@
+{
+  "id": "spotlight_card",
+  "name": "Spotlight Card",
+  "version": "0.1.0",
+  "entry": "spotlight_card",
+  "description": "A panel with pointer lighting and a soft border reflection.",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "Spotlight"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "default": 18
+    },
+    "subtitle_size": {
+      "type": "number",
+      "default": 13
+    },
+    "surface": {
+      "type": "string",
+      "default": ""
+    },
+    "border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "title_color": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle_color": {
+      "type": "string",
+      "default": ""
+    },
+    "padding": {
+      "type": "number",
+      "default": 20
+    },
+    "radius": {
+      "type": "number",
+      "default": 18
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 60
+    },
+    "width": {
+      "type": "number",
+      "default": 280
+    },
+    "height": {
+      "type": "number",
+      "default": 170
+    },
+    "spotlight_color": {
+      "type": "string",
+      "default": ""
+    },
+    "intensity": {
+      "type": "number",
+      "default": 0.19
+    },
+    "spotlight_size": {
+      "type": "number",
+      "default": 220
+    },
+    "softness": {
+      "type": "number",
+      "default": 0.7
+    },
+    "shape": {
+      "type": "string",
+      "default": "circle"
+    },
+    "border_glow": {
+      "type": "number",
+      "default": 0.6
+    },
+    "proximity": {
+      "type": "number",
+      "default": 80
+    },
+    "smoothing": {
+      "type": "number",
+      "default": 0.3
+    },
+    "ambient": {
+      "type": "boolean",
+      "default": false
+    },
+    "flare": {
+      "type": "boolean",
+      "default": true
+    },
+    "grain": {
+      "type": "number",
+      "default": 0
+    },
+    "theme": {
+      "type": "string",
+      "default": "dark"
+    }
+  }
+}

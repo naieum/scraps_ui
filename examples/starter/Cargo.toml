@@ -1,0 +1,25 @@
+[package]
+name = "bamboui-starter"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# An independent Cargo project. The library is the only dependency.
+[workspace]
+
+[features]
+default = ["desktop"]
+desktop = ["bamboui/desktop"]
+
+[dependencies]
+bamboui = { path = "../..", default-features = false }
+
+[[bin]]
+name = "counter"
+path = "src/main.rs"
+required-features = ["desktop"]
+
+[[bin]]
+name = "overlay"
+path = "src/bin/overlay.rs"
+

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "button/feedback/hover_nudge",
+  "scope": "button",
+  "target": "button",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover con desplazamiento horizontal de 3 px: el botón acompaña la dirección de la acción (patrón flecha de Stripe).",
+  "inspiration": "Stripe hover arrow button effects — https://www.aicssanimations.com/guides/button-hover-effect-examples",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_x": 3
+      }
+    },
+    {
+      "at": 160,
+      "values": {
+        "t": 1,
+        "offset_x": 3
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

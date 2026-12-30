@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "overlay/exit/dismiss",
+  "scope": "overlay",
+  "target": "overlay",
+  "role": "exit",
+  "trigger": "exit",
+  "description": "Salida de overlay/modal: se encoge al 95%, baja 6 px y se desvanece (disparada por el host al cerrar).",
+  "inspiration": "ui-animation-polish component recipes — https://github.com/hasanify/ui-animation-polish/blob/main/references/component-recipes.md",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      }
+    },
+    {
+      "at": 180,
+      "values": {
+        "t": 1,
+        "opacity": 0,
+        "scale": 0.95,
+        "offset_y": 6
+      },
+      "ease": "in_cubic"
+    }
+  ]
+}

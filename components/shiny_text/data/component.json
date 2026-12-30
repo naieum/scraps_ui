@@ -1,0 +1,89 @@
+{
+  "id": "shiny_text",
+  "name": "Shiny Text",
+  "version": "0.1.0",
+  "entry": "shiny_text",
+  "description": "An animated gradient masked by shaped text.",
+  "props": {
+    "text": {
+      "type": "string",
+      "default": "Shiny Text"
+    },
+    "color": {
+      "type": "string",
+      "default": "#a7abb7"
+    },
+    "shine_color": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "speed": {
+      "type": "number",
+      "default": 2
+    },
+    "delay": {
+      "type": "number",
+      "default": 0
+    },
+    "angle": {
+      "type": "number",
+      "default": 120
+    },
+    "shine_width": {
+      "type": "number",
+      "default": 40
+    },
+    "softness": {
+      "type": "number",
+      "default": 0.8
+    },
+    "bands": {
+      "type": "number",
+      "default": 1
+    },
+    "glow": {
+      "type": "number",
+      "default": 0
+    },
+    "direction": {
+      "type": "string",
+      "default": "left"
+    },
+    "easing": {
+      "type": "string",
+      "default": "smooth"
+    },
+    "trigger": {
+      "type": "string",
+      "default": "loop"
+    },
+    "yoyo": {
+      "type": "boolean",
+      "default": false
+    },
+    "follow_pointer": {
+      "type": "boolean",
+      "default": false
+    },
+    "pause_on_hover": {
+      "type": "boolean",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false
+    },
+    "size": {
+      "type": "number",
+      "default": 22
+    },
+    "bold": {
+      "type": "boolean",
+      "default": true
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 60
+    }
+  }
+}

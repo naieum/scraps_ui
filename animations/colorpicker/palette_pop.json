@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "colorpicker/enter/palette_pop",
+  "scope": "colorpicker",
+  "target": "colorpicker",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Aparición del selector de color: pop de escala 95% -> 100% con out_back.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.95
+      }
+    },
+    {
+      "at": 240,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1
+      },
+      "ease": "out_back"
+    }
+  ]
+}

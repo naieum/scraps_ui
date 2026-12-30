@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "switch/feedback/press_squish",
+  "scope": "switch",
+  "target": "switch",
+  "role": "feedback",
+  "trigger": "press",
+  "description": "Press del switch: el track se comprime al 94% antes de completar el toggle.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.94
+      }
+    },
+    {
+      "at": 100,
+      "values": {
+        "t": 1,
+        "scale": 0.94
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

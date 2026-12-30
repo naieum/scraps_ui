@@ -1,0 +1,36 @@
+{
+  "schema": 2,
+  "id": "global/css/paused_badge",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "hover",
+  "description": "Muestra el primer keyframe congelado: play_state paused con fill both, color y radio.",
+  "inspiration": "Web Animations — https://www.w3.org/TR/web-animations-1/",
+  "keyframes": {
+    "from": {
+      "opacity": 0.9,
+      "background-color": "#1c1c1c",
+      "border-radius": "10px"
+    },
+    "50%": {
+      "opacity": 1,
+      "background-color": "#f2f2f2",
+      "border-radius": "24px"
+    },
+    "to": {
+      "opacity": 0.9,
+      "background-color": "#1c1c1c",
+      "border-radius": "10px"
+    }
+  },
+  "animation": {
+    "duration_ms": 800,
+    "timing_function": "ease",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "both",
+    "play_state": "paused",
+    "composition": "replace"
+  }
+}

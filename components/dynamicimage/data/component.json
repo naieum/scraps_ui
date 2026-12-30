@@ -1,0 +1,26 @@
+{
+  "id": "dynamicimage",
+  "name": "DynamicImage",
+  "version": "0.1.0",
+  "entry": "dynamicimage",
+  "description": "Live image surface fed by a host-owned DynamicTexture (screen preview, camera, video, canvas). The texture itself is typed C++ data, so the registry form paints the surface chrome without a frame.",
+  "props": {
+    "width": { "type": "number", "default": 0 },
+    "height": { "type": "number", "default": 0 },
+    "fit": { "type": "string", "default": "contain" },
+    "radius": { "type": "number", "default": 0 },
+    "radius_tl": { "type": "number", "default": -1 },
+    "radius_tr": { "type": "number", "default": -1 },
+    "radius_br": { "type": "number", "default": -1 },
+    "radius_bl": { "type": "number", "default": -1 },
+    "border": { "type": "boolean", "default": false },
+    "border_width": { "type": "number", "default": 1 },
+    "border_color": { "type": "string", "default": "" },
+    "background": { "type": "string", "default": "" },
+    "opacity": { "type": "number", "default": 1 }
+  },
+  "animations": {
+    "enter": "dynamicimage/enter/fade_scale",
+    "loop": "dynamicimage/loop/live_breathe"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "markdown/feedback/hover_lift",
+  "scope": "markdown",
+  "target": "markdown",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del bloque markdown: elevación de 1 px y escala 100.2% muy sutil.",
+  "inspiration": "Notion UI animation collection — https://www.ripplix.com/browse/apps/notion-ui-animations",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": 0,
+        "scale": 1.0
+      }
+    },
+    {
+      "at": 150,
+      "values": {
+        "t": 1,
+        "offset_y": -1,
+        "scale": 1.002
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

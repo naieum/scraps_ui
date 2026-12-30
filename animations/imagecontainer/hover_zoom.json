@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "id": "imagecontainer/feedback/hover_zoom",
+  "scope": "imagecontainer",
+  "target": "imagecontainer",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Zoom de imagen al hover: escala 104% con out_cubic, sin mover el layout.",
+  "inspiration": "Vercel Web Interface Guidelines — https://vercel.com/design/guidelines",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.04
+      }
+    },
+    {
+      "at": 220,
+      "values": {
+        "t": 1,
+        "scale": 1.04
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

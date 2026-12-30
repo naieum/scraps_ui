@@ -1,0 +1,879 @@
+{
+  "$comment": "CSS property <-> BamboUI equivalence registry. Each property gets a stable ID; both directions (web->native, native->web) resolve through this table. element = Element mutator, component = manifest prop of a tagged component, gap = no equivalent (reported, never silently dropped).",
+  "version": 1,
+  "properties": {
+    "display": {
+      "id": 1,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "display"
+      }
+    },
+    "flex-direction": {
+      "id": 2,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "flex-direction"
+      }
+    },
+    "flex-wrap": {
+      "id": 3,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "flex-wrap"
+      }
+    },
+    "justify-content": {
+      "id": 4,
+      "type": "enum",
+      "inherit": false,
+      "element": {
+        "method": "justify",
+        "enum": "Justify"
+      }
+    },
+    "align-items": {
+      "id": 5,
+      "type": "enum",
+      "inherit": false,
+      "element": {
+        "method": "items",
+        "enum": "Align"
+      }
+    },
+    "align-self": {
+      "id": 6,
+      "type": "enum",
+      "inherit": false,
+      "element": {
+        "method": "align_self",
+        "enum": "Align"
+      }
+    },
+    "gap": {
+      "id": 7,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "gap",
+        "arg": "float_px"
+      }
+    },
+    "row-gap": {
+      "id": 8,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "gap",
+        "arg": "float_px"
+      }
+    },
+    "column-gap": {
+      "id": 9,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "gap",
+        "arg": "float_px"
+      }
+    },
+    "padding-top": {
+      "id": 10,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "pt",
+        "arg": "float_px"
+      }
+    },
+    "padding-right": {
+      "id": 11,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "pr",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "padding_right"
+      }
+    },
+    "padding-bottom": {
+      "id": 12,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "pb",
+        "arg": "float_px"
+      }
+    },
+    "padding-left": {
+      "id": 13,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "pl",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "padding_left"
+      }
+    },
+    "margin": {
+      "id": 14,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "margin"
+      }
+    },
+    "margin-top": {
+      "id": 15,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "margin"
+      }
+    },
+    "margin-right": {
+      "id": 16,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "margin"
+      }
+    },
+    "margin-bottom": {
+      "id": 17,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "margin"
+      }
+    },
+    "margin-left": {
+      "id": 18,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "margin"
+      }
+    },
+    "width": {
+      "id": 19,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "w",
+        "arg": "length"
+      },
+      "component": {
+        "prop": "width"
+      }
+    },
+    "height": {
+      "id": 20,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "h",
+        "arg": "length"
+      },
+      "component": {
+        "prop": "height"
+      }
+    },
+    "min-width": {
+      "id": 21,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "min_w",
+        "arg": "length"
+      }
+    },
+    "min-height": {
+      "id": 22,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "min_h",
+        "arg": "length"
+      }
+    },
+    "max-width": {
+      "id": 23,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "max_w",
+        "arg": "length"
+      }
+    },
+    "max-height": {
+      "id": 24,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "max_h",
+        "arg": "length"
+      }
+    },
+    "flex-grow": {
+      "id": 25,
+      "type": "number",
+      "inherit": false,
+      "element": {
+        "method": "grow",
+        "arg": "number"
+      }
+    },
+    "flex-shrink": {
+      "id": 26,
+      "type": "number",
+      "inherit": false,
+      "element": {
+        "method": "shrink",
+        "arg": "number"
+      }
+    },
+    "flex-basis": {
+      "id": 27,
+      "type": "length",
+      "inherit": false,
+      "element": {
+        "method": "basis",
+        "arg": "length"
+      }
+    },
+    "position": {
+      "id": 28,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "position"
+      }
+    },
+    "top": {
+      "id": 29,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "top",
+        "arg": "float_px"
+      }
+    },
+    "right": {
+      "id": 30,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "right",
+        "arg": "float_px"
+      }
+    },
+    "bottom": {
+      "id": 31,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "bottom",
+        "arg": "float_px"
+      }
+    },
+    "left": {
+      "id": 32,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "left",
+        "arg": "float_px"
+      }
+    },
+    "z-index": {
+      "id": 33,
+      "type": "number",
+      "inherit": false,
+      "element": {
+        "method": "index",
+        "arg": "int"
+      }
+    },
+    "background-color": {
+      "id": 34,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "method": "bg",
+        "arg": "color"
+      },
+      "component": {
+        "prop": "background"
+      }
+    },
+    "background": {
+      "id": 35,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "background"
+      }
+    },
+    "opacity": {
+      "id": 36,
+      "type": "number",
+      "inherit": false,
+      "element": {
+        "method": "opacity",
+        "arg": "number"
+      },
+      "text": true
+    },
+    "border-radius": {
+      "id": 37,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "border-radius"
+      },
+      "component": {
+        "prop": "radius"
+      }
+    },
+    "border-top-left-radius": {
+      "id": 38,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "rounded_tl",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "radius_tl"
+      }
+    },
+    "border-top-right-radius": {
+      "id": 39,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "rounded_tr",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "radius_tr"
+      }
+    },
+    "border-bottom-right-radius": {
+      "id": 40,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "rounded_br",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "radius_br"
+      }
+    },
+    "border-bottom-left-radius": {
+      "id": 41,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "method": "rounded_bl",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "radius_bl"
+      }
+    },
+    "border": {
+      "id": 42,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "border"
+      }
+    },
+    "border-width": {
+      "id": 43,
+      "type": "length_px",
+      "inherit": false,
+      "element": {
+        "special": "border-width"
+      }
+    },
+    "border-color": {
+      "id": 44,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "special": "border-color"
+      }
+    },
+    "border-style": {
+      "id": 45,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "border-style"
+      }
+    },
+    "box-shadow": {
+      "id": 46,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "box-shadow"
+      }
+    },
+    "color": {
+      "id": 47,
+      "type": "color",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "text_color",
+        "arg": "color"
+      },
+      "component": {
+        "prop": "text_color"
+      }
+    },
+    "font-size": {
+      "id": 48,
+      "type": "length_px",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "text_size",
+        "arg": "float_px"
+      },
+      "component": {
+        "prop": "size"
+      }
+    },
+    "font-weight": {
+      "id": 49,
+      "type": "enum",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "font_weight",
+        "enum": "FontWeight"
+      },
+      "component": {
+        "prop": "weight",
+        "value": "component-name"
+      }
+    },
+    "line-height": {
+      "id": 50,
+      "type": "number",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "leading",
+        "arg": "number"
+      },
+      "component": {
+        "prop": "leading"
+      }
+    },
+    "letter-spacing": {
+      "id": 51,
+      "type": "length_px",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "letter_spacing",
+        "arg": "float_px"
+      }
+    },
+    "text-align": {
+      "id": 52,
+      "type": "enum",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "method": "text_align",
+        "enum": "TextAlign"
+      },
+      "component": {
+        "prop": "align",
+        "value": "css-name"
+      }
+    },
+    "white-space": {
+      "id": 53,
+      "type": "keyword",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "special": "white-space"
+      }
+    },
+    "text-wrap": {
+      "id": 96,
+      "type": "keyword",
+      "inherit": false,
+      "text": true,
+      "element": {
+        "special": "text-wrap"
+      }
+    },
+    "text-wrap-mode": {
+      "id": 97,
+      "type": "keyword",
+      "inherit": false,
+      "text": true,
+      "element": {
+        "special": "text-wrap"
+      }
+    },
+    "text-overflow": {
+      "id": 54,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "text-overflow"
+      }
+    },
+    "overflow": {
+      "id": 55,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "overflow"
+      }
+    },
+    "visibility": {
+      "id": 56,
+      "type": "keyword",
+      "inherit": true,
+      "element": {
+        "special": "visibility"
+      }
+    },
+    "cursor": {
+      "id": 57,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "no cursor API yet"
+      }
+    },
+    "font-family": {
+      "id": 58,
+      "type": "keyword",
+      "inherit": true,
+      "element": {
+        "gap": "single embedded font family in the renderer"
+      }
+    },
+    "text-transform": {
+      "id": 59,
+      "type": "keyword",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "special": "text-transform"
+      }
+    },
+    "text-decoration": {
+      "id": 60,
+      "type": "keyword",
+      "inherit": true,
+      "element": {
+        "gap": "no text-decoration (markdown inline only)"
+      }
+    },
+    "background-image": {
+      "id": 61,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "gradient"
+      }
+    },
+    "transform": {
+      "id": 62,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "transform"
+      }
+    },
+    "transition": {
+      "id": 63,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "CSS transitions are not wired to the anim module yet"
+      }
+    },
+    "animation": {
+      "id": 64,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "CSS animations are not wired to the anim module yet"
+      }
+    },
+    "filter": {
+      "id": 65,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "no filter pipeline: blur/glow approximated with shadow layers"
+      }
+    },
+    "box-sizing": {
+      "id": 66,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "box-sizing"
+      }
+    },
+    "float": {
+      "id": 67,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "float"
+      }
+    },
+    "clear": {
+      "id": 68,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "clear"
+      }
+    },
+    "list-style": {
+      "id": 69,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "list-marker"
+      }
+    },
+    "font-style": {
+      "id": 70,
+      "type": "keyword",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "special": "font-style"
+      }
+    },
+    "border-top": {
+      "id": 71,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border/border_color)"
+      }
+    },
+    "border-right": {
+      "id": 72,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border/border_color)"
+      }
+    },
+    "border-bottom": {
+      "id": 73,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border/border_color)"
+      }
+    },
+    "border-left": {
+      "id": 74,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border/border_color)"
+      }
+    },
+    "overflow-y": {
+      "id": 75,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "overflow-axis"
+      }
+    },
+    "overflow-x": {
+      "id": 76,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "overflow-axis"
+      }
+    },
+    "flex": {
+      "id": 77,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "flex"
+      }
+    },
+    "list-style-type": {
+      "id": 78,
+      "type": "keyword",
+      "inherit": true,
+      "text": true,
+      "element": {
+        "special": "list-marker"
+      }
+    },
+    "list-style-position": {
+      "id": 79,
+      "type": "keyword",
+      "inherit": true,
+      "element": {
+        "special": "list-marker"
+      }
+    },
+    "border-top-color": {
+      "id": 80,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border / border_color)"
+      }
+    },
+    "border-right-color": {
+      "id": 81,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border / border_color)"
+      }
+    },
+    "border-bottom-color": {
+      "id": 82,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border / border_color)"
+      }
+    },
+    "border-left-color": {
+      "id": 83,
+      "type": "color",
+      "inherit": false,
+      "element": {
+        "gap": "only a uniform border exists (border / border_color)"
+      }
+    },
+    "border-collapse": {
+      "id": 84,
+      "type": "keyword",
+      "inherit": true,
+      "element": {
+        "gap": "no table layout: cells are ordinary flex boxes"
+      }
+    },
+    "border-spacing": {
+      "id": 85,
+      "type": "length_px",
+      "inherit": true,
+      "element": {
+        "gap": "no table layout: cells are ordinary flex boxes"
+      }
+    },
+    "grid-template-columns": {
+      "id": 86,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "grid-columns"
+      }
+    },
+    "grid-template-rows": {
+      "id": 87,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "grid-rows"
+      }
+    },
+    "grid-auto-flow": {
+      "id": 88,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "grid-flow"
+      }
+    },
+    "grid-column": {
+      "id": 89,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "grid-column"
+      }
+    },
+    "grid-row": {
+      "id": 90,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "grid-row"
+      }
+    },
+    "place-items": {
+      "id": 91,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "place-items"
+      }
+    },
+    "place-content": {
+      "id": 92,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "place-content"
+      }
+    },
+    "justify-items": {
+      "id": 93,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "justify-items"
+      }
+    },
+    "align-content": {
+      "id": 94,
+      "type": "keyword",
+      "inherit": false,
+      "element": {
+        "special": "align-content"
+      }
+    },
+    "aspect-ratio": {
+      "id": 95,
+      "type": "number",
+      "inherit": false,
+      "element": {
+        "method": "aspect_ratio",
+        "arg": "number"
+      }
+    }
+  }
+}

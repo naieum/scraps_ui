@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/clip_circle_reveal",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Clip-path inset interpolable: revela la tarjeta desde un inset hasta el rectángulo redondeado.",
+  "inspiration": "MDN clip-path — https://developer.mozilla.org/docs/Web/CSS/clip-path",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "clip-path": "inset(22% 22% 22% 22%)"
+    },
+    "to": {
+      "clip-path": "inset(0% 0% 0% 0%)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1600,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

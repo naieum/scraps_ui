@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "id": "dragdrop/click/snap_bounce",
+  "scope": "dragdrop",
+  "target": "dragdrop",
+  "role": "click",
+  "trigger": "click",
+  "description": "Rebote al soltar un elemento: absorbe el impacto encogiendo a 94%, rebota a 102% y asienta.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.94,
+        "offset_y": 0,
+        "opacity": 1
+      }
+    },
+    {
+      "at": 120,
+      "values": {
+        "t": 0.429,
+        "scale": 1.02,
+        "offset_y": -4,
+        "opacity": 1
+      },
+      "ease": "out_back"
+    },
+    {
+      "at": 280,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "offset_y": 0,
+        "opacity": 1
+      },
+      "ease": "in_out_sine"
+    }
+  ]
+}

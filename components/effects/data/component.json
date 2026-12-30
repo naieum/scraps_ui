@@ -1,0 +1,173 @@
+{
+  "id": "effects",
+  "name": "Effects",
+  "version": "0.1.0",
+  "entry": "effects",
+  "description": "Backdrop and surface effects. blur blurs what is painted behind the node (CSS backdrop-filter) with an optional vertical mask gradient; liquid_glass bends, magnifies, splits and tints the backdrop with real refraction; grain textures the node's own painted content with film noise and ordered dithering; border_beam draws an animated gradient border with an optional travelling arc and glow; vibrancy turns the backdrop blur into a material with saturation, brightness, contrast and a tint. All respect the node's rounded corners and clip. When kind is custom/post_process, custom_effect names an effect under shaders/effects/ and custom_params is an optional JSON object of uniform overrides.",
+  "props": {
+    "kind": {
+      "type": "string",
+      "default": "blur"
+    },
+    "blur": {
+      "type": "number",
+      "default": 8
+    },
+    "mask_top": {
+      "type": "number",
+      "default": 0
+    },
+    "mask_bottom": {
+      "type": "number",
+      "default": 1
+    },
+    "refraction": {
+      "type": "number",
+      "default": 1.0
+    },
+    "magnify": {
+      "type": "number",
+      "default": 0.0
+    },
+    "dispersion": {
+      "type": "number",
+      "default": 0.12
+    },
+    "bend_curve": {
+      "type": "number",
+      "default": 1.6
+    },
+    "bevel": {
+      "type": "number",
+      "default": 0.0
+    },
+    "tint": {
+      "type": "number",
+      "default": 0.6
+    },
+    "tint_color": {
+      "type": "string",
+      "default": ""
+    },
+    "saturation": {
+      "type": "number",
+      "default": 1.0
+    },
+    "rim": {
+      "type": "number",
+      "default": 1.0
+    },
+    "fresnel": {
+      "type": "number",
+      "default": 1.0
+    },
+    "light": {
+      "type": "number",
+      "default": 1.0
+    },
+    "light_angle": {
+      "type": "number",
+      "default": 270.0
+    },
+    "cursor_light": {
+      "type": "boolean",
+      "default": true
+    },
+    "mirror": {
+      "type": "number",
+      "default": 1.0
+    },
+    "shadow": {
+      "type": "number",
+      "default": 1.0
+    },
+    "opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "intensity": {
+      "type": "number",
+      "default": 0.06
+    },
+    "grain_scale": {
+      "type": "number",
+      "default": 1.0
+    },
+    "dither": {
+      "type": "number",
+      "default": 0.0
+    },
+    "speed": {
+      "type": "number",
+      "default": 0.0
+    },
+    "border_width": {
+      "type": "number",
+      "default": 1.5
+    },
+    "glow": {
+      "type": "number",
+      "default": 8.0
+    },
+    "glow_strength": {
+      "type": "number",
+      "default": 0.5
+    },
+    "beam_speed": {
+      "type": "number",
+      "default": 0.35
+    },
+    "beam_angle": {
+      "type": "number",
+      "default": 0.0
+    },
+    "beam_softness": {
+      "type": "number",
+      "default": 0.35
+    },
+    "beam_amount": {
+      "type": "number",
+      "default": 0.8
+    },
+    "beam_from": {
+      "type": "string",
+      "default": ""
+    },
+    "beam_to": {
+      "type": "string",
+      "default": ""
+    },
+    "vibrancy_saturation": {
+      "type": "number",
+      "default": 1.8
+    },
+    "vibrancy_brightness": {
+      "type": "number",
+      "default": 1.0
+    },
+    "vibrancy_contrast": {
+      "type": "number",
+      "default": 1.0
+    },
+    "vibrancy_tint": {
+      "type": "string",
+      "default": ""
+    },
+    "vibrancy_tint_opacity": {
+      "type": "number",
+      "default": 0.0
+    },
+    "custom_effect": {
+      "type": "string",
+      "default": ""
+    },
+    "custom_params": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "animations": {
+    "enter": "effects/enter/glass_reveal",
+    "loop": "effects/loop/glass_breathe"
+  }
+}

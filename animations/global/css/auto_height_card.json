@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "global/css/auto_height_card",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Altura auto a 132px con interpolate-size allow-keywords: mide el intrínseco y interpola px a px.",
+  "inspiration": "CSS interpolate-size — https://developer.mozilla.org/docs/Web/CSS/interpolate-size",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "height": "auto"
+    },
+    "to": {
+      "height": "132px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1500,
+    "timing_function": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both",
+    "interpolate_size": true
+  }
+}

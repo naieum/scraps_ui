@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "code_editor/state/caret_line",
+  "scope": "code_editor",
+  "target": "code_editor",
+  "role": "state",
+  "trigger": "state",
+  "description": "Caret travel between rows. The component feeds it the absolute document y of the caret; changing a line with arrows, Home/End or a click eases the bar to the destination row instead of snapping. Independent from code_editor/state/caret (the column travel).",
+  "inspiration": "Vercel v0 iOS app — https://vercel.com/blog/how-we-built-the-v0-ios-app",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0
+      }
+    },
+    {
+      "at": 80,
+      "values": {
+        "t": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

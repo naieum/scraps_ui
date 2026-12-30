@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "resize/feedback/hover",
+  "scope": "resize",
+  "target": "resize",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover feedback for 3-dot resize handles: dots fade in.",
+  "inspiration": "How is Linear so fast — https://performance.dev/how-is-linear-so-fast-a-technical-breakdown",
+  "tick_rate": 120,
+  "duration_ms": 140,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 1.0,
+        "opacity": 0.0
+      }
+    },
+    {
+      "at": 140,
+      "values": {
+        "t": 1,
+        "scale": 1.0,
+        "opacity": 1.0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

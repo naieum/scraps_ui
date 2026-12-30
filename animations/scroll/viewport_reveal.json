@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "id": "scroll/enter/viewport_reveal",
+  "scope": "scroll",
+  "target": "scroll",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada del viewport con scroll: fundido y ascenso de 8 px conservando el offset guardado.",
+  "inspiration": "Linear mobile redesign — https://linear.app/changelog/2025-10-16-mobile-app-redesign",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "offset_y": 8
+      }
+    },
+    {
+      "at": 260,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "offset_y": 0
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

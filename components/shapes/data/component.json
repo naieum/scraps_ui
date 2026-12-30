@@ -1,0 +1,22 @@
+{
+  "id": "shapes",
+  "name": "Shapes",
+  "version": "0.1.0",
+  "entry": "shapes",
+  "description": "Squares, rects, lines at any angle, triangles and regular polygons with a custom thickness.",
+  "props": {
+    "shape": { "type": "string", "default": "square" },
+    "width": { "type": "number", "default": 96 },
+    "height": { "type": "number", "default": 96 },
+    "angle": { "type": "number", "default": 0 },
+    "thickness": { "type": "number", "default": 0 },
+    "sides": { "type": "number", "default": 5 },
+    "radius": { "type": "number", "default": 0 },
+    "fill": { "type": "string", "default": "" },
+    "stroke": { "type": "string", "default": "" }
+  },
+  "animations": {
+    "enter": "shapes/enter/grow_in",
+    "hover": "shapes/feedback/hover_pop"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "schema": 2,
+  "id": "global/css/shake_x",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "click",
+  "description": "Sacudida horizontal de error con selectores múltiples (10%/30%/50%/70%/90% y 20%/40%/60%/80%).",
+  "inspiration": "CSS Easing Functions Level 1 — https://drafts.csswg.org/css-easing-1/",
+  "keyframes": {
+    "from": {
+      "transform": "translateX(0px)"
+    },
+    "10%, 30%, 50%, 70%, 90%": {
+      "transform": "translateX(-5px)"
+    },
+    "20%, 40%, 60%, 80%": {
+      "transform": "translateX(5px)"
+    },
+    "to": {
+      "transform": "translateX(0px)"
+    }
+  },
+  "animation": {
+    "duration_ms": 520,
+    "timing_function": "linear",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "none",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

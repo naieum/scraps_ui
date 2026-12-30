@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "checkbox/state/check",
+  "scope": "checkbox",
+  "target": "checkbox",
+  "role": "state",
+  "trigger": "state",
+  "description": "The tick lands: it fades in while growing past its size and settles back. Two channels because opacity and scale are different amounts of the same motion.",
+  "inspiration": "Stripe payment success page patterns — https://stripe.com/resources/more/payment-successful-pages",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "scale": 0.55
+      }
+    },
+    {
+      "at": 110,
+      "values": {
+        "t": 1,
+        "scale": 1.12
+      },
+      "ease": "out_cubic"
+    },
+    {
+      "at": 190,
+      "values": {
+        "t": 1,
+        "scale": 1.0
+      },
+      "ease": "in_out_cubic"
+    }
+  ]
+}

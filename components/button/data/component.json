@@ -1,0 +1,155 @@
+{
+  "id": "button",
+  "name": "Button",
+  "version": "0.1.0",
+  "entry": "button",
+  "description": "Clickable single-line label with theme paint, configurable border and hover.",
+  "props": {
+    "value": {
+      "type": "string",
+      "default": "Button"
+    },
+    "size": {
+      "type": "number",
+      "default": 15
+    },
+    "weight": {
+      "type": "string",
+      "default": "semibold"
+    },
+    "width": {
+      "type": "number",
+      "default": 0
+    },
+    "fit_content": {
+      "type": "boolean",
+      "default": false
+    },
+    "height": {
+      "type": "number",
+      "default": 40
+    },
+    "padding_x": {
+      "type": "number",
+      "default": 16
+    },
+    "compact": {
+      "type": "boolean",
+      "default": false
+    },
+    "radius": {
+      "type": "number",
+      "default": -1
+    },
+    "border": {
+      "type": "boolean",
+      "default": true
+    },
+    "border_width": {
+      "type": "number",
+      "default": 1
+    },
+    "border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "background": {
+      "type": "string",
+      "default": ""
+    },
+    "text_color": {
+      "type": "string",
+      "default": ""
+    },
+    "align": {
+      "type": "string",
+      "default": "center"
+    },
+    "text_x": {
+      "type": "number",
+      "default": 0
+    },
+    "text_y": {
+      "type": "number",
+      "default": 0
+    },
+    "hover": {
+      "type": "boolean",
+      "default": true
+    },
+    "hover_background": {
+      "type": "string",
+      "default": ""
+    },
+    "hover_border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "hover_text_color": {
+      "type": "string",
+      "default": ""
+    },
+    "shadow": {
+      "type": "boolean",
+      "default": false
+    },
+    "shadow_preset": {
+      "type": "string",
+      "default": "none"
+    },
+    "shadow_dx": {
+      "type": "number",
+      "default": -1
+    },
+    "shadow_dy": {
+      "type": "number",
+      "default": -1
+    },
+    "shadow_blur": {
+      "type": "number",
+      "default": -1
+    },
+    "shadow_spread": {
+      "type": "number",
+      "default": 0
+    },
+    "shadow_spread_x": {
+      "type": "number",
+      "default": 0
+    },
+    "shadow_spread_y": {
+      "type": "number",
+      "default": 0
+    },
+    "shadow_intensity": {
+      "type": "number",
+      "default": 1
+    },
+    "shadow_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "shadow_color": {
+      "type": "string",
+      "default": ""
+    },
+    "leading": {
+      "type": "number",
+      "default": 1.2
+    },
+    "padding_left": {
+      "type": "number",
+      "default": -1
+    },
+    "padding_right": {
+      "type": "number",
+      "default": -1
+    }
+  },
+  "animations": {
+    "hover_transition": "global/transition/hover_soft",
+    "hover": "button/feedback/hover_nudge",
+    "press": "button/feedback/press_compress",
+    "click": "button/click/tap_pop"
+  }
+}

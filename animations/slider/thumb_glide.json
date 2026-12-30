@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "id": "slider/state/thumb_glide",
+  "scope": "slider",
+  "target": "slider",
+  "role": "state",
+  "trigger": "state",
+  "description": "Deslizamiento del thumb entre el valor anterior y el nuevo (drag o cambio de estado), interpolando la fracción 0..1.",
+  "inspiration": "How is Linear so fast — https://performance.dev/how-is-linear-so-fast-a-technical-breakdown",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0
+      }
+    },
+    {
+      "at": 110,
+      "values": {
+        "t": 1
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

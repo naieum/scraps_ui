@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "select/feedback/hover_lift",
+  "scope": "select",
+  "target": "select",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover del trigger de select: elevación de 1.5 px y escala 100.4%.",
+  "inspiration": "Linear mobile redesign — https://linear.app/changelog/2025-10-16-mobile-app-redesign",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -1.5,
+        "scale": 1.004
+      }
+    },
+    {
+      "at": 160,
+      "values": {
+        "t": 1,
+        "offset_y": -1.5,
+        "scale": 1.004
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

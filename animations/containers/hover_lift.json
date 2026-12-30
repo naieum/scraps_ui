@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "id": "containers/feedback/hover_lift",
+  "scope": "containers",
+  "target": "containers",
+  "role": "feedback",
+  "trigger": "hover",
+  "description": "Hover de tarjeta/panel: elevación de 2 px y escala 100.5% solo-paint.",
+  "inspiration": "ui-animation-polish component recipes — https://github.com/hasanify/ui-animation-polish/blob/main/references/component-recipes.md",
+  "tick_rate": 120,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "offset_y": -2,
+        "scale": 1.005
+      }
+    },
+    {
+      "at": 160,
+      "values": {
+        "t": 1,
+        "offset_y": -2,
+        "scale": 1.005
+      },
+      "ease": "out_cubic"
+    }
+  ]
+}

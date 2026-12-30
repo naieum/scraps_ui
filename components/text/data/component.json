@@ -1,0 +1,23 @@
+{
+  "id": "text",
+  "name": "Text",
+  "version": "0.1.0",
+  "entry": "text",
+  "description": "Rich text with inline markdown, wrapping, ellipsis and line clamping.",
+  "props": {
+    "value": { "type": "string", "default": "" },
+    "size": { "type": "number", "default": 15 },
+    "weight": { "type": "string", "default": "regular" },
+    "line_height": { "type": "number", "default": 1.35 },
+    "letter_spacing": { "type": "number", "default": 0 },
+    "align": { "type": "string", "default": "start" },
+    "wrap": { "type": "string", "default": "wrap" },
+    "line_clamp": { "type": "number", "default": 0 },
+    "markdown": { "type": "boolean", "default": true },
+    "selectable": { "type": "boolean", "default": true }
+  },
+  "animations": {
+    "enter": "text/enter/fade_rise",
+    "loop": "text/loop/soft_breathe"
+  }
+}

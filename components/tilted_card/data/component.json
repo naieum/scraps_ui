@@ -1,0 +1,145 @@
+{
+  "id": "tilted_card",
+  "name": "Tilted Card",
+  "version": "0.1.0",
+  "entry": "tilted_card",
+  "description": "A perspective panel responding to pointer movement.",
+  "props": {
+    "title": {
+      "type": "string",
+      "default": "Tilted Card"
+    },
+    "subtitle": {
+      "type": "string",
+      "default": ""
+    },
+    "title_size": {
+      "type": "number",
+      "default": 18
+    },
+    "subtitle_size": {
+      "type": "number",
+      "default": 13
+    },
+    "surface": {
+      "type": "string",
+      "default": ""
+    },
+    "border_color": {
+      "type": "string",
+      "default": ""
+    },
+    "title_color": {
+      "type": "string",
+      "default": ""
+    },
+    "subtitle_color": {
+      "type": "string",
+      "default": ""
+    },
+    "padding": {
+      "type": "number",
+      "default": 20
+    },
+    "radius": {
+      "type": "number",
+      "default": 18
+    },
+    "paused": {
+      "type": "boolean",
+      "default": false
+    },
+    "paint_hz": {
+      "type": "number",
+      "default": 60
+    },
+    "width": {
+      "type": "number",
+      "default": -1
+    },
+    "height": {
+      "type": "number",
+      "default": -1
+    },
+    "container_width": {
+      "type": "number",
+      "default": 300
+    },
+    "container_height": {
+      "type": "number",
+      "default": 300
+    },
+    "image_width": {
+      "type": "number",
+      "default": 300
+    },
+    "image_height": {
+      "type": "number",
+      "default": 300
+    },
+    "caption_text": {
+      "type": "string",
+      "default": ""
+    },
+    "scale_on_hover": {
+      "type": "number",
+      "default": 1.05
+    },
+    "rotate_amplitude": {
+      "type": "number",
+      "default": 12
+    },
+    "show_tooltip": {
+      "type": "boolean",
+      "default": true
+    },
+    "perspective": {
+      "type": "number",
+      "default": 800
+    },
+    "smoothness": {
+      "type": "number",
+      "default": 0.6
+    },
+    "glare": {
+      "type": "number",
+      "default": 0.5
+    },
+    "glare_color": {
+      "type": "string",
+      "default": "#ffffff"
+    },
+    "shadow": {
+      "type": "number",
+      "default": 0.5
+    },
+    "parallax": {
+      "type": "number",
+      "default": 1
+    },
+    "axis": {
+      "type": "string",
+      "default": "both"
+    },
+    "reverse": {
+      "type": "boolean",
+      "default": false
+    },
+    "floating": {
+      "type": "boolean",
+      "default": false
+    },
+    "intro": {
+      "type": "boolean",
+      "default": true
+    },
+    "max_tilt": {
+      "type": "number",
+      "default": -1
+    },
+    "scale_hover": {
+      "type": "number",
+      "default": -1
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_inset_slide",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Inset left de 0px a 26px sobre posición relativa: desplazamiento de layout real, no transform.",
+  "inspiration": "MDN inset — https://developer.mozilla.org/docs/Web/CSS/inset",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "left": "0px"
+    },
+    "to": {
+      "left": "26px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1300,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/gradient_rotate_flow",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Gradiente lineal animado: ángulo y colores de paradas interpolan por frame en el shader de rects.",
+  "inspiration": "MDN linear-gradient — https://developer.mozilla.org/docs/Web/CSS/gradient/linear-gradient",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "background-image": "linear-gradient(0deg, #16181d 0%, #6f7684 100%)"
+    },
+    "to": {
+      "background-image": "linear-gradient(120deg, #6f7684 0%, #f2f4f8 100%)"
+    }
+  },
+  "animation": {
+    "duration_ms": 2000,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

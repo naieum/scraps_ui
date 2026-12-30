@@ -1,0 +1,43 @@
+{
+  "id": "tooltip",
+  "name": "Tooltip",
+  "version": "0.1.0",
+  "entry": "tooltip",
+  "description": "Floating label with configurable size, border, radius and per-corner radii.",
+  "props": {
+    "value": { "type": "string", "default": "Tooltip" },
+    "size": { "type": "number", "default": 13 },
+    "weight": { "type": "string", "default": "regular" },
+    "compact": { "type": "boolean", "default": false },
+    "delay": { "type": "number", "default": 0.4 },
+    "width": { "type": "number", "default": 0 },
+    "height": { "type": "number", "default": 0 },
+    "padding_x": { "type": "number", "default": 10 },
+    "padding_y": { "type": "number", "default": 6 },
+    "background": { "type": "string", "default": "" },
+    "text_color": { "type": "string", "default": "" },
+    "border": { "type": "boolean", "default": true },
+    "border_width": { "type": "number", "default": 1 },
+    "border_color": { "type": "string", "default": "" },
+    "radius": { "type": "number", "default": 8 },
+    "radius_tl": { "type": "number", "default": -1 },
+    "radius_tr": { "type": "number", "default": -1 },
+    "radius_br": { "type": "number", "default": -1 },
+    "radius_bl": { "type": "number", "default": -1 },
+    "shadow": { "type": "boolean", "default": false },
+    "shadow_preset": { "type": "string", "default": "none" },
+    "shadow_dx": { "type": "number", "default": -1 },
+    "shadow_dy": { "type": "number", "default": -1 },
+    "shadow_blur": { "type": "number", "default": -1 },
+    "shadow_spread": { "type": "number", "default": 0 },
+    "shadow_spread_x": { "type": "number", "default": 0 },
+    "shadow_spread_y": { "type": "number", "default": 0 },
+    "shadow_intensity": { "type": "number", "default": 1 },
+    "shadow_opacity": { "type": "number", "default": 1 },
+    "shadow_color": { "type": "string", "default": "" }
+  },
+  "animations": {
+    "enter": "tooltip/enter/rise_fade",
+    "exit": "tooltip/exit/fade_down"
+  }
+}

@@ -1,0 +1,10 @@
+log = CUADERNO  /  07
+station = Arroyo de Plata
+location = Cresta norte · 1420 m
+summary = El máximo de primavera llegó en mayo. Ambos pluviómetros registraron un segundo pico tras la primera tormenta de otoño.
+next = Próxima visita
+follow = Revisa el pluviómetro oeste, limpia la rejilla y repite la calibración antes del mediodía.
+conditions = Condiciones
+notes = Notas de la estación
+placeholder = Escribe una nota…
+language = Idioma

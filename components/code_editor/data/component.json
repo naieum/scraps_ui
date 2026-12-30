@@ -1,0 +1,463 @@
+{
+  "id": "code_editor",
+  "name": "CodeEditor",
+  "version": "0.1.0",
+  "entry": "code_editor",
+  "description": "Full editor surface: piece-table buffer, own selection, gutter, virtualized scrolling, tree-sitter decorations via a host SyntaxProvider.",
+  "props": {
+    "value": {
+      "type": "string",
+      "default": ""
+    },
+    "size": {
+      "type": "number",
+      "default": 14
+    },
+    "syntax": {
+      "type": "string",
+      "default": "none"
+    },
+    "selectable": {
+      "type": "boolean",
+      "default": true
+    },
+    "read_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "font_family": {
+      "type": "string",
+      "default": "monospace"
+    },
+    "selection_bezier": {
+      "type": "boolean",
+      "default": true
+    },
+    "auto_pair": {
+      "type": "boolean",
+      "default": true
+    },
+    "whitespace": {
+      "type": "string",
+      "default": "selection"
+    },
+    "caret_animation": {
+      "type": "number",
+      "default": 0
+    },
+    "caret_line_animation": {
+      "type": "number",
+      "default": 0
+    },
+    "radius": {
+      "type": "number",
+      "default": -1
+    },
+    "radius_tl": {
+      "type": "number",
+      "default": -1
+    },
+    "radius_tr": {
+      "type": "number",
+      "default": -1
+    },
+    "radius_br": {
+      "type": "number",
+      "default": -1
+    },
+    "radius_bl": {
+      "type": "number",
+      "default": -1
+    },
+    "use_default_scrollbar": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollbar": {
+      "type": "string",
+      "default": "auto"
+    },
+    "scrollbar_side": {
+      "type": "string",
+      "default": "right"
+    },
+    "scrollbar_width": {
+      "type": "number",
+      "default": 4
+    },
+    "scrollbar_hover_width": {
+      "type": "number",
+      "default": 8
+    },
+    "scrollbar_inset": {
+      "type": "number",
+      "default": 2
+    },
+    "scrollbar_radius": {
+      "type": "number",
+      "default": -1
+    },
+    "scrollbar_min_thumb": {
+      "type": "number",
+      "default": 20
+    },
+    "scrollbar_reveal": {
+      "type": "string",
+      "default": "inherit"
+    },
+    "scrollbar_reserve": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollbar_color": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_track_color": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_hover_color": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_hover_opacity": {
+      "type": "number",
+      "default": -1
+    },
+    "scrollbar_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_hover_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_hover_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_hover_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_liquid_glass": {
+      "type": "boolean",
+      "default": false
+    },
+    "scrollbar_hover_liquid_glass": {
+      "type": "boolean",
+      "default": false
+    },
+    "scrollbar_glass_refraction": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_magnify": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_glass_dispersion": {
+      "type": "number",
+      "default": 0.12
+    },
+    "scrollbar_glass_bend_curve": {
+      "type": "number",
+      "default": 1.6
+    },
+    "scrollbar_glass_bevel": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_glass_blur": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_glass_tint": {
+      "type": "number",
+      "default": 0.6
+    },
+    "scrollbar_glass_tint_color": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_glass_saturation": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_rim": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_fresnel": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_light": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_light_angle": {
+      "type": "number",
+      "default": 270
+    },
+    "scrollbar_glass_cursor_light": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollbar_glass_mirror": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_shadow": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_glass_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_gradient_from": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_track_gradient_to": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_track_gradient_angle": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_track_liquid_glass": {
+      "type": "boolean",
+      "default": false
+    },
+    "scrollbar_track_glass_refraction": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_magnify": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_track_glass_dispersion": {
+      "type": "number",
+      "default": 0.12
+    },
+    "scrollbar_track_glass_bend_curve": {
+      "type": "number",
+      "default": 1.6
+    },
+    "scrollbar_track_glass_bevel": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_track_glass_blur": {
+      "type": "number",
+      "default": 0
+    },
+    "scrollbar_track_glass_tint": {
+      "type": "number",
+      "default": 0.6
+    },
+    "scrollbar_track_glass_tint_color": {
+      "type": "string",
+      "default": ""
+    },
+    "scrollbar_track_glass_saturation": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_rim": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_fresnel": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_light": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_light_angle": {
+      "type": "number",
+      "default": 270
+    },
+    "scrollbar_track_glass_cursor_light": {
+      "type": "boolean",
+      "default": true
+    },
+    "scrollbar_track_glass_mirror": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_shadow": {
+      "type": "number",
+      "default": 1
+    },
+    "scrollbar_track_glass_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap": {
+      "type": "boolean",
+      "default": true
+    },
+    "use_default_minimap": {
+      "type": "boolean",
+      "default": true
+    },
+    "minimap_interactive": {
+      "type": "boolean",
+      "default": true
+    },
+    "minimap_show_viewport": {
+      "type": "boolean",
+      "default": true
+    },
+    "minimap_width": {
+      "type": "number",
+      "default": 0
+    },
+    "minimap_width_fraction": {
+      "type": "number",
+      "default": 0.15
+    },
+    "minimap_min_width_columns": {
+      "type": "number",
+      "default": 20
+    },
+    "minimap_max_width_columns": {
+      "type": "number",
+      "default": 80
+    },
+    "minimap_column_width": {
+      "type": "number",
+      "default": 1.2
+    },
+    "minimap_line_height": {
+      "type": "number",
+      "default": 2.5
+    },
+    "minimap_line_fill": {
+      "type": "number",
+      "default": 0.58
+    },
+    "minimap_min_segment_width": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap_min_line_thickness": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap_max_segments_per_line": {
+      "type": "number",
+      "default": 64
+    },
+    "minimap_tab_columns": {
+      "type": "number",
+      "default": 4
+    },
+    "minimap_merge_gap_columns": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap_padding": {
+      "type": "number",
+      "default": 4
+    },
+    "minimap_opacity": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap_viewport_min_height": {
+      "type": "number",
+      "default": 12
+    },
+    "minimap_viewport_border_width": {
+      "type": "number",
+      "default": 1
+    },
+    "minimap_wheel_lines": {
+      "type": "number",
+      "default": 3
+    },
+    "minimap_background": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_viewport": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_viewport_hover": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_viewport_active": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_viewport_border": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_text_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_keyword_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_string_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_comment_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_number_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_type_color": {
+      "type": "string",
+      "default": ""
+    },
+    "minimap_punctuation_color": {
+      "type": "string",
+      "default": ""
+    },
+    "ime_enabled": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "animations": {
+    "caret": "code_editor/state/caret",
+    "caret_line": "code_editor/state/caret_line",
+    "caret_loop": "code_editor/loop/caret_pulse",
+    "enter": "code_editor/enter/editor_reveal"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 2,
+  "id": "global/css/reverse_outro",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "click",
+  "description": "Salida invertida con direction reverse y fill forwards: empieza visible y se desvanece al pulsar.",
+  "inspiration": "MDN CSS animations — https://developer.mozilla.org/docs/Web/CSS/CSS_animations",
+  "keyframes": {
+    "from": {
+      "opacity": 0,
+      "transform": "translateY(14px)"
+    },
+    "to": {
+      "opacity": 1,
+      "transform": "translateY(0px)"
+    }
+  },
+  "animation": {
+    "duration_ms": 520,
+    "timing_function": "cubic-bezier(0.4, 0, 0.2, 1)",
+    "iteration_count": 1,
+    "direction": "reverse",
+    "fill_mode": "forwards",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}

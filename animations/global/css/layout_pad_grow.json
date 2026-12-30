@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/layout_pad_grow",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Padding animado de 4px a 18px: el contenido se desplaza dentro de la caja sin cambiar el tamaño exterior.",
+  "inspiration": "MDN padding — https://developer.mozilla.org/docs/Web/CSS/padding",
+  "paint_hz": 30,
+  "keyframes": {
+    "from": {
+      "padding": "4px"
+    },
+    "to": {
+      "padding": "18px"
+    }
+  },
+  "animation": {
+    "duration_ms": 1500,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

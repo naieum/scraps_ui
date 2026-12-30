@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/clip_polygon_morph",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Clip-path polygon animable entre dos triángulos: máscara SDF evaluada en el shader de rects.",
+  "inspiration": "MDN clip-path polygon — https://developer.mozilla.org/docs/Web/CSS/basic-shape/polygon",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "clip-path": "polygon(50% 0%, 100% 100%, 0% 100%)"
+    },
+    "to": {
+      "clip-path": "polygon(0% 0%, 100% 50%, 0% 100%)"
+    }
+  },
+  "animation": {
+    "duration_ms": 1800,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

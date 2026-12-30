@@ -1,0 +1,21 @@
+{
+  "id": "crt",
+  "schema": 1,
+  "name": "CRT",
+  "description": "Monitor CRT: curvatura de pantalla, aberración cromática, scanlines, parpadeo y viñeta.",
+  "attribution": "Inspired by classic Shadertoy CRT shaders (MIT-style educational shaders)",
+  "license": "MIT",
+  "resolution_scale": 1.0,
+  "passes": [
+    { "shader": "crt.wgsl", "vertex": "vs_main", "fragment": "fs_main" }
+  ],
+  "uniforms": {
+    "scanline_intensity": { "type": "number", "default": 0.35, "min": 0.0, "max": 1.0, "slot": 0, "component": 0 },
+    "scanline_count": { "type": "number", "default": 32.0, "min": 8.0, "max": 480.0, "slot": 0, "component": 1 },
+    "curvature": { "type": "number", "default": 0.12, "min": 0.0, "max": 0.6, "slot": 0, "component": 2 },
+    "aberration": { "type": "number", "default": 0.0025, "min": 0.0, "max": 0.02, "slot": 0, "component": 3 },
+    "vignette": { "type": "number", "default": 0.55, "min": 0.0, "max": 1.0, "slot": 1, "component": 0 },
+    "flicker": { "type": "number", "default": 0.06, "min": 0.0, "max": 0.5, "slot": 1, "component": 1 },
+    "saturation": { "type": "number", "default": 1.15, "min": 0.0, "max": 2.0, "slot": 1, "component": 2 }
+  }
+}

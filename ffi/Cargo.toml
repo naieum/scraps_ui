@@ -1,0 +1,14 @@
+[package]
+name = "bamboui-ffi"
+version = "0.3.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "bamboo"
+crate-type = ["cdylib"]
+
+[dependencies]
+bamboui = { path = "..", default-features = false }
+

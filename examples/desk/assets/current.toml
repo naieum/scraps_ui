@@ -1,0 +1,19 @@
+[station]
+name = "Silver Creek"
+code = "SC-07"
+area = "north"
+active = true
+elevation = 1420
+
+[monitoring]
+interval = 30
+mode = "automatic"
+
+[calibration]
+gauge = "west"
+offset = 0.25
+units = "mm"
+
+[report]
+format = "csv"
+include_notes = true

@@ -1,0 +1,15 @@
+{
+  "id": "native_surface",
+  "name": "Native Surface",
+  "version": "0.1.0",
+  "entry": "native_surface",
+  "description": "Host node that embeds an external native shared library surface (PIXELS, SHARED_TEXTURE, PRIMITIVES or GPU_COMMANDS) inside a BamboUI window. Apps attach a plugin-owned bamboo::native::NativeSurface through the typed API; the registry form paints a sized chrome placeholder with radius/opacity. The node forwards pointer, wheel, key, char and IME commit events and honors layout size, radius, opacity, paint_hz and pause.",
+  "props": {
+    "width": { "type": "number", "default": 320 },
+    "height": { "type": "number", "default": 180 },
+    "radius": { "type": "number", "default": 0 },
+    "opacity": { "type": "number", "default": 1 },
+    "paint_hz": { "type": "number", "default": 0 },
+    "paused": { "type": "boolean", "default": false }
+  }
+}

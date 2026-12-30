@@ -1,0 +1,22 @@
+{
+  "id": "bloom",
+  "schema": 1,
+  "name": "Bloom + Vignette",
+  "description": "Bloom en tres pases (extracción de brillos, desenfoque separable en ping-pong y composición con viñeta).",
+  "attribution": "Inspired by Unity/Shadertoy multi-pass bloom pipelines (MIT-style educational shaders)",
+  "license": "MIT",
+  "resolution_scale": 1.0,
+  "passes": [
+    { "shader": "bright.wgsl", "vertex": "vs_main", "fragment": "fs_main" },
+    { "shader": "blur.wgsl", "vertex": "vs_main", "fragment": "fs_main" },
+    { "shader": "composite.wgsl", "vertex": "vs_main", "fragment": "fs_main" }
+  ],
+  "uniforms": {
+    "threshold": { "type": "number", "default": 0.62, "min": 0.0, "max": 1.0, "slot": 0, "component": 0 },
+    "intensity": { "type": "number", "default": 1.15, "min": 0.0, "max": 3.0, "slot": 0, "component": 1 },
+    "radius": { "type": "number", "default": 1.6, "min": 0.4, "max": 5.0, "slot": 0, "component": 2 },
+    "vignette": { "type": "number", "default": 0.4, "min": 0.0, "max": 1.0, "slot": 0, "component": 3 },
+    "tint": { "type": "color", "default": "#ffffff", "slot": 1, "component": 0 },
+    "exposure": { "type": "number", "default": 1.0, "min": 0.2, "max": 2.5, "slot": 2, "component": 0 }
+  }
+}

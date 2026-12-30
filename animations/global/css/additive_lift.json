@@ -1,0 +1,27 @@
+{
+  "schema": 2,
+  "id": "global/css/additive_lift",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "hover",
+  "description": "Levantamiento aditivo (composition add): suma translate y multiplica scale sobre el estilo base.",
+  "inspiration": "Web Animations — https://www.w3.org/TR/web-animations-1/",
+  "keyframes": {
+    "from": {
+      "transform": "translateY(0px) scale(1)"
+    },
+    "to": {
+      "transform": "translateY(-9px) scale(1.04)"
+    }
+  },
+  "animation": {
+    "duration_ms": 240,
+    "timing_function": "cubic-bezier(0.2, 0, 0, 1)",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "both",
+    "play_state": "running",
+    "composition": "add"
+  }
+}

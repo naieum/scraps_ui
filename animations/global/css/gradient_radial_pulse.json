@@ -1,0 +1,26 @@
+{
+  "schema": 2,
+  "id": "global/css/gradient_radial_pulse",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "loop",
+  "description": "Gradiente radial básico con paradas de color animadas.",
+  "inspiration": "MDN radial-gradient — https://developer.mozilla.org/docs/Web/CSS/gradient/radial-gradient",
+  "paint_hz": 60,
+  "keyframes": {
+    "from": {
+      "background-image": "radial-gradient(circle at 50% 50%, #f2f4f8 0%, #16181d 100%)"
+    },
+    "to": {
+      "background-image": "radial-gradient(circle at 50% 50%, #16181d 0%, #f2f4f8 100%)"
+    }
+  },
+  "animation": {
+    "duration_ms": 2000,
+    "timing_function": "ease-in-out",
+    "iteration_count": "infinite",
+    "direction": "alternate",
+    "fill_mode": "both"
+  }
+}

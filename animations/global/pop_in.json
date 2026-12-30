@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "id": "global/enter/pop_in",
+  "scope": "global",
+  "target": "*",
+  "role": "enter",
+  "trigger": "enter",
+  "description": "Entrada con rebote elástico (spring/out_back) desde 86% de escala; para popovers y diálogos.",
+  "inspiration": "Material 3 Expressive motion physics — https://m3.material.io/blog/m3-expressive-motion-theming",
+  "tick_rate": 120,
+  "direct": true,
+  "keys": [
+    {
+      "at": 0,
+      "values": {
+        "t": 0,
+        "opacity": 0,
+        "scale": 0.86,
+        "offset_y": 4
+      }
+    },
+    {
+      "at": 280,
+      "values": {
+        "t": 1,
+        "opacity": 1,
+        "scale": 1,
+        "offset_y": 0
+      },
+      "ease": "out_back"
+    }
+  ]
+}

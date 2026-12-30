@@ -1,0 +1,43 @@
+{
+  "schema": 2,
+  "id": "global/css/bounce_in",
+  "scope": "global",
+  "target": "*",
+  "role": "css",
+  "trigger": "enter",
+  "description": "Entrada con rebote elástico en seis keyframes porcentuales que escalan y aterrizan.",
+  "inspiration": "Animate.css — https://animate.style/",
+  "keyframes": {
+    "0%": {
+      "opacity": 0,
+      "transform": "scale(0.3)"
+    },
+    "20%": {
+      "opacity": 1,
+      "transform": "scale(1.1)"
+    },
+    "40%": {
+      "transform": "scale(0.9)"
+    },
+    "60%": {
+      "opacity": 1,
+      "transform": "scale(1.03)"
+    },
+    "80%": {
+      "transform": "scale(0.97)"
+    },
+    "100%": {
+      "opacity": 1,
+      "transform": "scale(1)"
+    }
+  },
+  "animation": {
+    "duration_ms": 720,
+    "timing_function": "cubic-bezier(0.215, 0.61, 0.355, 1)",
+    "iteration_count": 1,
+    "direction": "normal",
+    "fill_mode": "both",
+    "play_state": "running",
+    "composition": "replace"
+  }
+}
