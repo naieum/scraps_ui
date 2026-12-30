@@ -1,10 +1,13 @@
-//! Build native Rust applications with BamboUI and its `wgpu` renderer.
+//! scrapsUI is an independent Rust port of [BamboUI](https://bamboui.art/), the C++
+//! framework by [Scrakk-Team and the BamboUI contributors](https://github.com/Scrakk-Team/bamboui).
+//! It uses `wgpu` for rendering.
 //!
-//! [Guides](https://naieum.github.io/bamboui-rs/) ·
-//! [First app](https://naieum.github.io/bamboui-rs/getting-started.html) ·
-//! [Multiple windows](https://naieum.github.io/bamboui-rs/windows.html) ·
-//! [Embedding](https://naieum.github.io/bamboui-rs/embedding.html) ·
-//! [Source](https://github.com/naieum/bamboui-rs)
+//! [Guides](https://naieum.github.io/scraps_ui/) ·
+//! [First app](https://naieum.github.io/scraps_ui/getting-started.html) ·
+//! [Multiple windows](https://naieum.github.io/scraps_ui/windows.html) ·
+//! [Embedding](https://naieum.github.io/scraps_ui/embedding.html) ·
+//! [Source](https://github.com/naieum/scraps_ui) ·
+//! [Credits](https://naieum.github.io/scraps_ui/credits.html)
 //!
 //! Start with [`prelude`]. A view produces an owned [`Element`] tree using
 //! [`Ui`] for state, themes and component construction. Use [`Runtime`] for
@@ -13,9 +16,9 @@
 //!
 //! ```no_run
 //! # #[cfg(feature = "desktop")]
-//! # fn main() -> bamboui::Result<()> {
-//! use bamboui::prelude::*;
-//! bamboui::run("My application", |ui| {
+//! # fn main() -> scraps_ui::Result<()> {
+//! use scraps_ui::prelude::*;
+//! scraps_ui::run("My application", |ui| {
 //!     let count = ui.signal("count", 0_u32);
 //!     col![
 //!         text("").bind_text(count.clone()).text_size(32.),

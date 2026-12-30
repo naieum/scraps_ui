@@ -1,0 +1,12 @@
+{
+  "id":"io.github.naieum.scrapsUI.Gallery",
+  "name":"scrapsUI Gallery",
+  "wm_class":"io.github.naieum.scrapsUI.Gallery",
+  "exec":"scraps_ui_gallery",
+  "comment":"Examples for scrapsUI, an independent Rust port of Scrakk-Team's BamboUI",
+  "categories":["Development"],
+  "keywords":["ui","rust","scraps_ui"],
+  "license":"Apache-2.0",
+  "version":"0.4.0",
+  "icon":{"master":"icon.png","svg":"icon.svg","sizes":[16,24,32,48,64,128,256,512,1024]}
+}

@@ -82,7 +82,7 @@ impl Runtime {
         window.set_bounds(physical(Rect::size(self.ui.size.x, self.ui.size.y), scale));
         let mut nodes = vec![(root, window)];
         let mut info = TreeInfo::new(root);
-        info.toolkit_name = Some("BamboUI".to_owned());
+        info.toolkit_name = Some("scrapsUI".to_owned());
         info.toolkit_version = Some(env!("CARGO_PKG_VERSION").to_owned());
         let mut parent = vec![None; self.tree.nodes.len()];
         let mut focus = root;

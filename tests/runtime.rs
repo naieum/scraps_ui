@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::*;
+use scraps_ui::*;
 fn runtime(f: impl FnMut(&mut Ui) -> Element + 'static) -> Runtime {
     Runtime::with_text(Theme::dark(), f, TextSystem::new(false))
 }

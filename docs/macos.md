@@ -9,7 +9,7 @@ Use Rust 1.96 or newer and the Apple command line tools. Run these commands from
 1. Build the inspector.
 
    ```sh
-   cargo build --locked -p bui
+   cargo build --locked -p scraps_ui_cli
    ```
 
 2. Start the editor with Metal.
@@ -38,7 +38,7 @@ To draw into a texture without a window, use the overlay example. It submits the
 cargo run --locked --manifest-path examples/starter/Cargo.toml --no-default-features --bin overlay -- overlay.png
 ```
 
-See [embedding in Rust](embedding.md) for the render pass and [C and C++ hosts](hosts.md) for `libbamboo.dylib`.
+See [embedding in Rust](embedding.md) for the render pass and [C and C++ hosts](hosts.md) for `libscraps_ui_ffi.dylib`.
 
 ## Build the app bundle
 
@@ -50,10 +50,10 @@ python3 scripts/package-macos.py
 
 The script builds the gallery, inspector and host library. It creates a local app with an ad-hoc signature and verifies it. The app has no Apple notarization.
 
-On Apple Silicon, open `dist/bamboui-gallery-macos-arm64-0.3.0.zip` to extract **BamboUI Gallery.app**. From the directory that contains the app, run this command to start the two-window example.
+On Apple Silicon, open `dist/scraps_ui_gallery-macos-arm64-0.4.0.zip` to extract **scrapsUI Gallery.app**. From the directory that contains the app, run this command to start the two-window example.
 
 ```sh
-"BamboUI Gallery.app/Contents/MacOS/bamboui-gallery" --windows
+"scrapsUI Gallery.app/Contents/MacOS/scraps_ui_gallery" --windows
 ```
 
 ## Run the platform checks

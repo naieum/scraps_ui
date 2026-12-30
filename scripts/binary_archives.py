@@ -24,10 +24,10 @@ def archive(directory, dest):
 
 
 def package_hosts(scratch, dest, lib, legal, *, platform, arch, version):
-    hosts = scratch / f"bamboui-hosts-{platform}-{arch}-{version}"
+    hosts = scratch / f"scraps_ui_hosts-{platform}-{arch}-{version}"
     (hosts / "lib").mkdir(parents=True)
     shutil.copyfile(lib, hosts / "lib" / lib.name)
-    for item in ("include/bamboo/embedded_c.h", "include/bamboo/embedded_rust.h",
+    for item in ("include/scraps_ui.h", "include/bamboo/embedded_c.h", "include/bamboo/embedded_rust.h",
                  "ffi/tests/embedded.c", "ffi/tests/document.c",
                  "ffi/examples/counter.cpp", "scripts/test-hosts.sh"):
         (hosts / item).parent.mkdir(exist_ok=True, parents=True)

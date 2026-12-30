@@ -1,8 +1,8 @@
 //! Maintainer utility for rebuilding the bundled, platform-independent Inter
 //! coverage map. Consumers use the generated file directly at compile time.
 use anyhow::{Result, ensure};
-use bamboui::{Color, Text, TextStyle, TextSystem};
 use cosmic_text::{SubpixelBin, SwashContent};
+use scraps_ui::{Color, Text, TextStyle, TextSystem};
 use std::collections::BTreeSet;
 
 const WIDTH: usize = 1024;

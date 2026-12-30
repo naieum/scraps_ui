@@ -1,4 +1,4 @@
-# Exercise BamboUI through Windows UI Automation, scoped to a fresh test process.
+# Exercise scrapsUI through Windows UI Automation, scoped to a fresh test process.
 param(
     [Parameter(Mandatory=$true)][string]$Gallery,
     [int]$TimeoutSeconds = 45
@@ -10,14 +10,14 @@ $File = (Resolve-Path -LiteralPath $Gallery).Path
 
 # Process.MainWindowHandle omits invisible windows in a non-interactive
 # session. In that case inspect only threads in the child we just launched.
-if (-not ('BambooTest.Workbench' -as [type])) {
+if (-not ('ScrapsUiTest.Workbench' -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace BambooTest {
+namespace ScrapsUiTest {
     public static class Workbench {
         private delegate bool Visit(IntPtr window, IntPtr data);
         [DllImport("user32.dll")]
@@ -38,7 +38,7 @@ namespace BambooTest {
                     var type = new StringBuilder(128);
                     GetWindowThreadProcessId(window, out owner);
                     GetClassName(window, type, type.Capacity);
-                    if (owner != process.Id || type.ToString() != "art.bamboui.RustGallery")
+                    if (owner != process.Id || type.ToString() != "io.github.naieum.scrapsUI.Gallery")
                         return true;
                     var name = new StringBuilder(256);
                     GetWindowText(window, name, name.Capacity);
@@ -51,7 +51,7 @@ namespace BambooTest {
             return found;
         }
         public static void Close(Process process) {
-            IntPtr window = Find(process, "BamboUI Workbench");
+            IntPtr window = Find(process, "scrapsUI Workbench");
             if (window != IntPtr.Zero) PostMessage(window, 0x0010, IntPtr.Zero, IntPtr.Zero);
         }
     }
@@ -59,8 +59,8 @@ namespace BambooTest {
 '@
 }
 
-function Wait-BambooButton([System.Diagnostics.Process]$App, [string]$Label,
-                           [string]$Title = 'BamboUI Workbench') {
+function Wait-ScrapsUiButton([System.Diagnostics.Process]$App, [string]$Label,
+                           [string]$Title = 'scrapsUI Workbench') {
     $Watch = [Diagnostics.Stopwatch]::StartNew()
     $ByName = [System.Windows.Automation.PropertyCondition]::new(
         [System.Windows.Automation.AutomationElement]::NameProperty, $Label)
@@ -71,7 +71,7 @@ function Wait-BambooButton([System.Diagnostics.Process]$App, [string]$Label,
     while ($Watch.Elapsed.TotalSeconds -lt $TimeoutSeconds) {
         $App.Refresh()
         if ($App.HasExited) { throw "Gallery exited with code $($App.ExitCode)" }
-        $Hwnd = [BambooTest.Workbench]::Find($App, $Title)
+        $Hwnd = [ScrapsUiTest.Workbench]::Find($App, $Title)
         if ($Hwnd -ne [IntPtr]::Zero) {
             try {
                 $Window = [System.Windows.Automation.AutomationElement]::FromHandle($Hwnd)
@@ -91,21 +91,21 @@ function Wait-BambooButton([System.Diagnostics.Process]$App, [string]$Label,
 $TestApp = Start-Process -PassThru -NoNewWindow -FilePath $File -ArgumentList @(
     '--workbench', '--panel', 'tools', '--size', '1010x870')
 try {
-    $Switch = Wait-BambooButton $TestApp 'Light'
+    $Switch = Wait-ScrapsUiButton $TestApp 'Light'
     $Pattern = $Switch.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern)
     $Pattern.Invoke()
-    $null = Wait-BambooButton $TestApp 'Dark'
-    $Detach = Wait-BambooButton $TestApp 'Detach Records'
+    $null = Wait-ScrapsUiButton $TestApp 'Dark'
+    $Detach = Wait-ScrapsUiButton $TestApp 'Detach Records'
     $Detach.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    $Dock = Wait-BambooButton $TestApp 'Dock' 'Records'
-    $null = Wait-BambooButton $TestApp 'Copy' 'Records'
+    $Dock = Wait-ScrapsUiButton $TestApp 'Dock' 'Records'
+    $null = Wait-ScrapsUiButton $TestApp 'Copy' 'Records'
     $Dock.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
-    $null = Wait-BambooButton $TestApp 'Panels'
-    $null = Wait-BambooButton $TestApp 'Copy'
+    $null = Wait-ScrapsUiButton $TestApp 'Panels'
+    $null = Wait-ScrapsUiButton $TestApp 'Copy'
     Write-Output 'Windows UI Automation switched themes, detached Records and redocked it.'
 } finally {
     if (-not $TestApp.HasExited) {
-        [BambooTest.Workbench]::Close($TestApp)
+        [ScrapsUiTest.Workbench]::Close($TestApp)
         if (-not $TestApp.WaitForExit(10000)) { $TestApp.Kill(); $TestApp.WaitForExit() }
     }
     $TestApp.Dispose()

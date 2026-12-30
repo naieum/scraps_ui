@@ -2,11 +2,13 @@
 
 ## Upstream framework
 
-This is an independent Rust port of [Scrakk-Team/BamboUI](https://github.com/Scrakk-Team/bamboui/tree/e884c61662c8fdb6d9f8746970a2a2143275a2c2), version 0.0.1, revision `e884c61662c8fdb6d9f8746970a2a2143275a2c2`. Copyright 2026 BamboUI Contributors. The repository includes the [Apache 2.0 license](../LICENSE) and [notice](../NOTICE).
+[Scrakk-Team and the BamboUI contributors](https://github.com/Scrakk-Team/bamboui) created [BamboUI](https://bamboui.art/), the original C++ framework and renderer. scrapsUI is an independent Rust port of [BamboUI 0.0.1](https://github.com/Scrakk-Team/bamboui/tree/e884c61662c8fdb6d9f8746970a2a2143275a2c2), revision `e884c61662c8fdb6d9f8746970a2a2143275a2c2`.
 
-The port implements the runtime, retained view tree, controls, renderer, shader surface host, device integration, tools and examples in Rust. The two frameworks have separate APIs. See [the original source](https://github.com/Scrakk-Team/bamboui) for the C++ implementation.
+Copyright 2026 BamboUI Contributors. The repository includes the [Apache 2.0 license](../LICENSE) and [notice](../NOTICE).
 
-These files and assets follow the upstream distribution.
+scrapsUI implements the runtime, view tree, controls, renderer, tools and examples in Rust. See [what changed from C++](compatibility.md) for the differences between the two APIs.
+
+The following files and assets come from BamboUI.
 
 - C headers, native binding declarations from the headers and the optional C++ interoperability fixture in `ffi/tests`
 - 116 animation clips, 31 component manifests, scene and canvas presets and six SVG icons
@@ -17,6 +19,10 @@ The upstream project includes visual components from [React Bits](https://github
 
 The Rust port implements Aurora, Tilted Card, Shiny Text, Count Up, Spotlight Card, Dot Grid, Particles and Waves independently. It also uses independent WGSL for Aurora, Plasma, Orb, Galaxy and Ripple Grid. The appearance, parameter ranges and defaults can differ. The gallery adds its own Tidal Bloom shader and trefoil material.
 
+## Raven
+
+Oscar Soirey created [Raven](https://github.com/oscar-soirey/Raven), a GUI library written in C. Its support for docking, saved layouts and editable grids helped shape the [Workbench](workbench.md) feature list. The [comparison](raven.md) links to the source and tests reviewed. scrapsUI implements these features in Rust and ships no Raven code or assets.
+
 ## Fonts
 
 - [Inter](https://github.com/rsms/inter), Copyright 2020 The Inter Project Authors. The variable font comes from [Google Fonts](https://github.com/google/fonts/tree/main/ofl/inter). See [Inter OFL](../assets/fonts/Inter-OFL.txt). The optional baked atlas contains coverage masks generated from this face by [bake_atlas](../examples/bake_atlas.rs).
@@ -26,4 +32,4 @@ Each font retains its SIL Open Font License 1.1. When redistributing bundled fon
 
 ## Rust dependencies
 
-Cargo resolves dependencies under their individual licenses. See [Cargo.toml](../Cargo.toml) for the direct dependencies and [Cargo.lock](../Cargo.lock) for the versions used by this workspace. Use `cargo metadata --format-version 1` for package license metadata with your selected features and target. The optional binary distributions include license texts and source archive links. Look in `usr/share/licenses/bamboui-gallery-bin` in the Linux application, `Contents/Resources/Licenses` in the macOS application, or `licenses` in the Windows gallery and all host archives. [Additional license files](../packaging/licenses) cover pinned dependencies and the MinGW-w64 runtime used for Windows builds.
+Cargo resolves dependencies under their individual licenses. See [Cargo.toml](../Cargo.toml) for the direct dependencies and [Cargo.lock](../Cargo.lock) for the versions used by this workspace. Use `cargo metadata --format-version 1` for package license metadata with your selected features and target. The optional binary distributions include license texts and source archive links. Look in `usr/share/licenses/scraps_ui_gallery_bin` in the Linux application, `Contents/Resources/Licenses` in the macOS application, or `licenses` in the Windows gallery and all host archives. [Additional license files](../packaging/licenses) cover pinned dependencies and the MinGW-w64 runtime used for Windows builds.

@@ -44,20 +44,20 @@ def sources():
 
 def main():
     info = metadata(ROOT)
-    lib = next(p for p in info["packages"] if p["name"] == "bamboui")
+    lib = next(p for p in info["packages"] if p["name"] == "scraps_ui")
     for example in ("examples/starter", "examples/live/builder"):
         metadata(ROOT / example)
-    subprocess.run(["cargo", "package", "--locked", "--allow-dirty", "-p", "bamboui"],
+    subprocess.run(["cargo", "package", "--locked", "--allow-dirty", "-p", "scraps_ui"],
                    cwd=ROOT, check=True)
-    crate = Path(info["target_directory"]) / "package" / f"bamboui-{lib['version']}.crate"
+    crate = Path(info["target_directory"]) / "package" / f"scraps_ui-{lib['version']}.crate"
     DIST.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=DIST) as staging:
-        archive = Path(staging) / "bamboui-rs.zip"
+        archive = Path(staging) / "scraps_ui.zip"
         with zipfile.ZipFile(archive, "w") as output:
             for path in sorted(sources()):
                 if path.is_symlink() or not path.is_file():
                     raise ValueError(f"unsupported source file: {path}")
-                entry = zipfile.ZipInfo("bamboui-rs/" + path.relative_to(ROOT).as_posix())
+                entry = zipfile.ZipInfo("scraps_ui/" + path.relative_to(ROOT).as_posix())
                 entry.create_system = 3
                 mode = 0o755 if path.stat().st_mode & 0o111 or path.suffix == ".sh" else 0o644
                 entry.external_attr = (stat.S_IFREG | mode) << 16
@@ -65,7 +65,7 @@ def main():
                                 compresslevel=9)
         with zipfile.ZipFile(archive) as check:
             for name in check.namelist():
-                original = ROOT / Path(name).relative_to("bamboui-rs")
+                original = ROOT / Path(name).relative_to("scraps_ui")
                 if check.read(name) != original.read_bytes():
                     raise ValueError(f"workspace changed while packaging {original}")
         shutil.copyfile(crate, Path(staging) / crate.name)

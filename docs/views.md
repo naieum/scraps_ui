@@ -5,7 +5,7 @@ A view receives a `Ui` and returns an owned `Element` tree. The desktop loop acc
 ## A reusable component
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 struct Volume {
     gain: Signal<f32>,
@@ -44,7 +44,7 @@ fn view(ui: &mut Ui) -> Element {
 }
 ```
 
-Run the view with `bamboui::run("Mixer", view)` or pass it to `Runtime::new(Theme::dark(), view)`. [The starter](../examples/starter/src/lib.rs) shows another component with a headless test. For a small view use plain functions. Components are useful when a struct owns data, callback handles or a group of related controls.
+Run the view with `scraps_ui::run("Mixer", view)` or pass it to `Runtime::new(Theme::dark(), view)`. [The starter](../examples/starter/src/lib.rs) shows another component with a headless test. For a small view use plain functions. Components are useful when a struct owns data, callback handles or a group of related controls.
 
 ## State and invalidation
 
@@ -56,7 +56,7 @@ Keep business state in the app. Pass signals to children and clone the handle in
 | `.bind`, `.bind_text`, `.bind_bg` and other typed bindings | Rerun dependent node bindings. Layout happens for geometry or intrinsic size changes. |
 | `.paint` or `.paint_above` | Record the display list again |
 | `.motion` | Update animation state and layout or repaint as needed |
-| `peek` or `bamboui::untracked` | No dependency for that read |
+| `peek` or `scraps_ui::untracked` | No dependency for that read |
 
 `get` clones the value. Use `with` for a borrowed read. `set` skips equal values. `update` modifies in place and notifies, and `replace` returns the old value.
 
@@ -65,7 +65,7 @@ Each borrowed read or update holds a lock. Finish the closure before reading or 
 A signal is usable from worker threads when its value is thread-safe. The desktop host wakes the loop on writes. Hosts that supply their own event loop should call `Runtime::set_waker`.
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let count = Signal::new(0_u32);
 let display = count.clone();
@@ -79,7 +79,7 @@ count.set(1);
 assert!(rt.frame(size, 1., 0.02)?);
 assert_eq!(rt.stats.bindings, 1);
 assert!(!rt.stats.built);
-# Ok::<(), bamboui::Error>(())
+# Ok::<(), scraps_ui::Error>(())
 ```
 
 `Runtime::request_build`, `request_layout` and `request_paint` are explicit invalidation methods for changes outside the signal system. Keep the default `UpdateMode::Automatic` for normal applications.
@@ -88,7 +88,7 @@ assert!(!rt.stats.built);
 
 - `row![]` and `col![]` expand to `row()` and `col()` with successive children. Use `.children(iter)` for lists and `.child_if(condition, || ...)` for conditional elements.
 - Dimensions are logical pixels. `pct(100.)` means the full available dimension. Use `.flex_1()` for a flexible child that can shrink, `.shrink(0.)` to keep a fixed control's size, and `.min_w(0.)` on flexible text containers. `.gap` separates children and `.p` adds padding.
-- `.grid_cols(3)`, `.grid_rows(2)` and `.grid_span(2, 1)` are grid helpers. `.style(|s| ...)` exposes the Taffy style directly. Use `bamboui::taffy` for its types. Use `.absolute().at(x, y)` for positioned children, `.clip()` to constrain descendant painting and hit testing, and `.z_index` to control order.
+- `.grid_cols(3)`, `.grid_rows(2)` and `.grid_span(2, 1)` are grid helpers. `.style(|s| ...)` exposes the Taffy style directly. Use `scraps_ui::taffy` for its types. Use `.absolute().at(x, y)` for positioned children, `.clip()` to constrain descendant painting and hit testing, and `.z_index` to control order.
 - Give interactive or reorderable rows a stable, globally unique `.key` based on a record ID. An unkeyed node follows its position. Keys let focus, local state and scroll offsets follow moves between parents. A repeated explicit key is an error. `.label` supplies a readable inspector name.
 - `Ui::state` stores values in the runtime. `EventCtx::state` and `PaintCtx::state` store values on a mounted node. Use the runtime for values that must survive unmounts or list virtualization.
 
@@ -97,7 +97,7 @@ assert!(!rt.stats.built);
 Events bubble through ancestors. Use `ctx.stop()` to consume one, `ctx.focus(key)` or `ctx.blur()` to move focus, and `ctx.change(value)` to emit a typed control change. Handlers have access to the node's local pointer coordinates. A `Runtime::shortcut` gets the logical key, modifiers, repeat flag and outgoing requests. It returns true to consume the key.
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let mut rt = Runtime::new(Theme::dark(), |ui| {
     primary("Save", ui.theme())
@@ -114,7 +114,7 @@ rt.frame(vec2(400., 240.), 1., 0.)?;
 assert!(rt.click_key("save"));
 let _remaining = rt.requests();
 assert!(saved.peek());
-# Ok::<(), bamboui::Error>(())
+# Ok::<(), scraps_ui::Error>(())
 ```
 
 The host drains requests with `Runtime::requests()`. The desktop host handles window and clipboard requests. Handle `OpenLink` and `Custom` in your app. Your app decides which links to open and which actions to run.
@@ -123,7 +123,7 @@ The host drains requests with `Runtime::requests()`. The desktop host handles wi
 
 | Upstream concept | Rust application code |
 | --- | --- |
-| CMake library and native window runner | `bamboui` Cargo dependency and `App::run` |
+| CMake library and native window runner | `scraps_ui` Cargo dependency and `App::run` |
 | View builder taking a mutable UI context | A function, closure or typed `Component` |
 | State entry and signal binding | `ui.signal`, cloned `Signal<T>`, `.bind_*` |
 | Layout chain or custom style | Element builders and Taffy styles |

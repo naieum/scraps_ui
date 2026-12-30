@@ -8,7 +8,7 @@ use std::rc::Rc;
 /// A component can move its data into event and paint callbacks. To keep
 /// values across rebuilds, pass in a [Signal] or obtain one from [Ui::signal].
 ///
-///     use bamboui::prelude::*;
+///     use scraps_ui::prelude::*;
 ///
 ///     struct Counter(Signal<i32>);
 ///
@@ -103,7 +103,7 @@ impl Component for Element {
 
 /// A flex row that accepts any mixture of elements and text.
 ///
-///     use bamboui::prelude::*;
+///     use scraps_ui::prelude::*;
 ///     let header = row!["Library", spacer(), button("Add")].items_center();
 #[macro_export]
 macro_rules! row {
@@ -112,7 +112,7 @@ macro_rules! row {
 
 /// A flex column. All [Element] builders can be chained on the result.
 ///
-///     use bamboui::prelude::*;
+///     use scraps_ui::prelude::*;
 ///     let panel = col![text("Title").bold(), "Body"].gap(12.).p(20.);
 #[macro_export]
 macro_rules! col {

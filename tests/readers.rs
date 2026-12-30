@@ -1,4 +1,4 @@
-use bamboui::{Result, Selection, TextSystem, prelude::*};
+use scraps_ui::{Result, Selection, TextSystem, prelude::*};
 
 #[test]
 fn styled_runs_and_grapheme_navigation_survive_a_rebuild() -> Result<()> {

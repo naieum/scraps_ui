@@ -1,6 +1,6 @@
 //! A repeatable, windowless workload for comparing the retained update paths.
 //! cargo run --release --example bench -- --samples 120 [--gpu]
-use bamboui::{Renderer, Result, TextSystem, prelude::*, serde_json::json, wgpu};
+use scraps_ui::{Renderer, Result, TextSystem, prelude::*, serde_json::json, wgpu};
 use std::time::{Duration, Instant};
 
 const WIDTH: u32 = 1280;
@@ -150,7 +150,7 @@ fn main() -> Result<()> {
             "--samples" => {
                 samples = args
                     .next()
-                    .ok_or_else(|| bamboui::anyhow::anyhow!("missing sample count"))?
+                    .ok_or_else(|| scraps_ui::anyhow::anyhow!("missing sample count"))?
                     .parse()?
             }
             "--gpu" => gpu = true,
@@ -158,10 +158,10 @@ fn main() -> Result<()> {
                 println!("bench [--samples 120] [--gpu]");
                 return Ok(());
             }
-            _ => bamboui::anyhow::bail!("unrecognized argument {arg}"),
+            _ => scraps_ui::anyhow::bail!("unrecognized argument {arg}"),
         }
     }
-    bamboui::anyhow::ensure!(
+    scraps_ui::anyhow::ensure!(
         (1..=1_000_000).contains(&samples),
         "samples must be 1..=1000000"
     );

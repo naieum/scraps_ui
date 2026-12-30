@@ -1,9 +1,9 @@
-//! Native development tools for the Rust BamboUI workspace.
+//! Preview, inspect and package scrapsUI applications.
 mod css;
 mod port;
 use anyhow::{Context, Result, ensure};
-use bamboui::prelude::*;
 use clap::{Args, Parser, Subcommand, ValueEnum};
+use scraps_ui::prelude::*;
 use std::{
     fs,
     io::{self, Write},
@@ -22,7 +22,7 @@ macro_rules! outputln {
 }
 
 #[derive(Parser)]
-#[command(name = "bui", version, about)]
+#[command(name = "scraps_ui", version, about)]
 struct Cli {
     #[command(subcommand)]
     command: Command,
@@ -149,7 +149,7 @@ enum IconAction {
 }
 impl IconAction {
     fn run(self) -> Result<()> {
-        let root = |opt: Option<PathBuf>| opt.map_or_else(bamboui::identity::data_home, Ok);
+        let root = |opt: Option<PathBuf>| opt.map_or_else(scraps_ui::identity::data_home, Ok);
         match self {
             Self::Validate { manifest } => {
                 let app = AppIdentity::load(manifest)?;
@@ -184,7 +184,7 @@ impl IconAction {
             ),
             Self::RemoveUser { app_id, data_home } => outputln!(
                 "{:?}",
-                bamboui::identity::remove_user(&root(data_home)?, &app_id)?
+                scraps_ui::identity::remove_user(&root(data_home)?, &app_id)?
             ),
         }
         Ok(())
@@ -277,7 +277,7 @@ fn read(path: &Path) -> Result<Document> {
         let out = port::import(path, &[])?;
         if !out.gaps.is_empty() {
             eprintln!(
-                "{} import gaps. Use 'bui port --gaps report.json' for details.",
+                "{} import gaps. Use 'scraps_ui port --gaps report.json' for details.",
                 out.gaps.len()
             );
         }
@@ -328,7 +328,7 @@ fn main() -> Result<()> {
             view,
         } => {
             let runtime = view.runtime(&input)?;
-            let mut preview = Embedded::new(runtime, bamboui::Renderer::headless()?)?;
+            let mut preview = Embedded::new(runtime, scraps_ui::Renderer::headless()?)?;
             preview.scale = view.scale;
             let [w, h] = view.dimensions()?;
             preview.save(w, h, view.time, output)?;
@@ -377,11 +377,11 @@ fn main() -> Result<()> {
         } => {
             view.validate()?;
             let mut options = WindowOptions::new(
-                format!("BamboUI • {}", input.display()),
+                format!("scrapsUI • {}", input.display()),
                 view.width,
                 view.height,
             )
-            .app_id("art.bamboui.Preview");
+            .app_id("io.github.naieum.scrapsUI.Preview");
             let cargo = input.file_name().is_some_and(|s| s == "Cargo.toml");
             let live = if screenshot.is_some() {
                 options.exit_after_frames = Some(3);
@@ -400,7 +400,7 @@ fn main() -> Result<()> {
                     *paths = converted.inputs;
                     if !converted.gaps.is_empty() {
                         eprintln!(
-                            "{} import gaps. Use 'bui port --gaps report.json' for details.",
+                            "{} import gaps. Use 'scraps_ui port --gaps report.json' for details.",
                             converted.gaps.len()
                         );
                     }
@@ -422,27 +422,27 @@ fn main() -> Result<()> {
                 input.is_some() || pipe,
                 "provide --input snapshot.json or --pipe"
             );
-            let mut opts =
-                WindowOptions::new("BamboUI Inspector", 810, 690).app_id("art.bamboui.Inspector");
+            let mut opts = WindowOptions::new("scrapsUI Inspector", 810, 690)
+                .app_id("io.github.naieum.scrapsUI.Inspector");
             opts.screenshot = screenshot;
             opts.min_size = Some([220, 240]);
             let first = input
                 .map(|p| -> Result<_> { Ok(serde_json::from_slice(&fs::read(p)?)?) })
                 .transpose()?;
-            bamboui::devtools::inspector::run(opts, first, pipe)?;
+            scraps_ui::devtools::inspector::run(opts, first, pipe)?;
         }
         Command::Iconpack { action } => action.run()?,
         Command::Catalog { id, animations } => {
             if animations {
                 if let Some(id) = id {
-                    let (name, source) = bamboui::animation::PRESETS
+                    let (name, source) = scraps_ui::animation::PRESETS
                         .iter()
                         .find(|(s, _)| s == &id)
                         .context("unknown animation")?;
                     eprintln!("{name}");
                     outputln!("{source}");
                 } else {
-                    for (id, _) in bamboui::animation::PRESETS {
+                    for (id, _) in scraps_ui::animation::PRESETS {
                         outputln!("{id}");
                     }
                 }
@@ -478,7 +478,7 @@ mod tests {
         let o = port::import(Path::new("tests/fixtures/card.html"), &[])?;
         assert!(o.gaps.is_empty(), "{:?}", o.gaps);
         assert_eq!(o.inputs.len(), 2);
-        assert_eq!(o.document.title, "Bamboo & Rust");
+        assert_eq!(o.document.title, "scrapsUI & Rust");
         let n = &o.document.root.children[0];
         assert_eq!(n.key, "card");
         assert_eq!(n.children[0].props["value"], "Project **Oak**");

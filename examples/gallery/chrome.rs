@@ -219,7 +219,7 @@ pub fn header(ui: &Ui, page: Signal<usize>, active: usize) -> Element {
         .gap(10.)
         .child(glyph("logo", if small { 23. } else { 29. }, t.primary))
         .child_if(!small, || {
-            title("BamboUI", 21., t.fg)
+            title("scrapsUI", 21., t.fg)
                 .weight(710)
                 .letter_spacing(-0.95)
         })

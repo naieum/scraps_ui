@@ -120,7 +120,7 @@ impl Default for IbusConfig {
             address: String::new(),
             service_name: "org.freedesktop.IBus".into(),
             object_path: "/org/freedesktop/IBus".into(),
-            client_name: "BamboUI".into(),
+            client_name: "scrapsUI".into(),
             connect_timeout_ms: 500,
             call_timeout_ms: 100,
         }
@@ -208,8 +208,8 @@ impl ImeConfig {
         Ok(())
     }
     pub fn from_env() -> Result<Self> {
-        let mut config = match env::var_os("BAMBOO_IME_CONFIG") {
-            Some(path) => Self::from_file(path).context("BAMBOO_IME_CONFIG")?,
+        let mut config = match env::var_os("SCRAPS_UI_IME_CONFIG") {
+            Some(path) => Self::from_file(path).context("SCRAPS_UI_IME_CONFIG")?,
             None => Self::default(),
         };
         config.apply_overrides(|k| env::var(k).ok())?;
@@ -224,40 +224,40 @@ impl ImeConfig {
             })
         };
         let mut next = self.clone();
-        if let Some(v) = read("BAMBOO_IME") {
+        if let Some(v) = read("SCRAPS_UI_IME") {
             next.enabled = boolean(&v)?;
         }
-        if let Some(v) = read("BAMBOO_IME_BACKEND") {
+        if let Some(v) = read("SCRAPS_UI_IME_BACKEND") {
             next.backend = v;
         }
-        if let Some(v) = read("BAMBOO_IME_AUTO_ORDER") {
+        if let Some(v) = read("SCRAPS_UI_IME_AUTO_ORDER") {
             next.auto_order = v.split(',').map(|s| s.trim().to_string()).collect();
         }
-        if let Some(v) = read("BAMBOO_IME_MAX_SURROUNDING_CHARS") {
+        if let Some(v) = read("SCRAPS_UI_IME_MAX_SURROUNDING_CHARS") {
             next.max_surrounding_chars = v.parse()?;
         }
-        if let Some(v) = read("BAMBOO_IME_PREEDIT_VISIBLE") {
+        if let Some(v) = read("SCRAPS_UI_IME_PREEDIT_VISIBLE") {
             next.preedit.visible = boolean(&v)?;
         }
-        if let Some(v) = read("BAMBOO_IME_PREEDIT_UNDERLINE") {
+        if let Some(v) = read("SCRAPS_UI_IME_PREEDIT_UNDERLINE") {
             next.preedit.underline = boolean(&v)?;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_ADDRESS") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_ADDRESS") {
             next.ibus.address = v;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_SERVICE_NAME") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_SERVICE_NAME") {
             next.ibus.service_name = v;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_OBJECT_PATH") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_OBJECT_PATH") {
             next.ibus.object_path = v;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_CLIENT_NAME") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_CLIENT_NAME") {
             next.ibus.client_name = v;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_CONNECT_TIMEOUT_MS") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_CONNECT_TIMEOUT_MS") {
             next.ibus.connect_timeout_ms = v.parse()?;
         }
-        if let Some(v) = read("BAMBOO_IME_IBUS_CALL_TIMEOUT_MS") {
+        if let Some(v) = read("SCRAPS_UI_IME_IBUS_CALL_TIMEOUT_MS") {
             next.ibus.call_timeout_ms = v.parse()?;
         }
         next.validate()?;

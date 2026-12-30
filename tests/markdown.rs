@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{TextSystem, prelude::*};
+use scraps_ui::{TextSystem, prelude::*};
 
 const TEXT: &str = r#"---
 team: Rust

@@ -38,7 +38,7 @@ impl Target {
             "readback exceeds buffer limit"
         );
         let buf = gpu.device.create_buffer(&w::BufferDescriptor {
-            label: Some("bamboo readback"),
+            label: Some("scraps_ui readback"),
             size: bytes,
             usage: w::BufferUsages::COPY_DST | w::BufferUsages::MAP_READ,
             mapped_at_creation: false,
@@ -171,7 +171,7 @@ impl Gpu {
             required_features | (adapter.features() & w::Features::VULKAN_EXTERNAL_MEMORY_DMA_BUF);
         let (device, queue) = adapter
             .request_device(&w::DeviceDescriptor {
-                label: Some("BamboUI"),
+                label: Some("scrapsUI"),
                 required_features,
                 memory_hints: w::MemoryHints::MemoryUsage,
                 required_limits: w::Limits::default().using_resolution(adapter.limits()),
@@ -205,14 +205,14 @@ impl Gpu {
                 // SAFETY: an empty native cache never consumes external driver bytes.
                 unsafe {
                     device.create_pipeline_cache(&w::PipelineCacheDescriptor {
-                        label: Some("BamboUI"),
+                        label: Some("scrapsUI"),
                         data: None,
                         fallback: true,
                     })
                 }
             });
         let sampler = device.create_sampler(&w::SamplerDescriptor {
-            label: Some("bamboo linear"),
+            label: Some("scraps_ui linear"),
             min_filter: w::FilterMode::Linear,
             mag_filter: w::FilterMode::Linear,
             ..Default::default()
@@ -235,7 +235,7 @@ impl Gpu {
     pub fn encoder(&self) -> w::CommandEncoder {
         self.device
             .create_command_encoder(&w::CommandEncoderDescriptor {
-                label: Some("bamboo"),
+                label: Some("scraps_ui"),
             })
     }
     pub fn target(&self, w: u32, h: u32) -> Result<Target> {
@@ -266,7 +266,7 @@ impl Gpu {
                 | w::TextureUsages::COPY_DST
         };
         let texture = self.device.create_texture(&w::TextureDescriptor {
-            label: Some("bamboo target"),
+            label: Some("scraps_ui target"),
             size: w::Extent3d {
                 width,
                 height,
@@ -553,7 +553,7 @@ impl Gpu {
             })
             .collect::<Vec<_>>();
         self.device.create_bind_group(&w::BindGroupDescriptor {
-            label: Some("bamboo resources"),
+            label: Some("scraps_ui resources"),
             layout,
             entries: &entries,
         })
@@ -576,7 +576,7 @@ impl Gpu {
         let layout = self
             .device
             .create_bind_group_layout(&w::BindGroupLayoutDescriptor {
-                label: Some("bamboo layout"),
+                label: Some("scraps_ui layout"),
                 entries: &entries,
             });
         self.layouts
@@ -664,7 +664,7 @@ pub(super) fn fullscreen_load(
     clear: Option<Color>,
 ) {
     let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
-        label: Some("bamboo fullscreen"),
+        label: Some("scraps_ui fullscreen"),
         color_attachments: &[Some(attachment(view, clear))],
         ..Default::default()
     });

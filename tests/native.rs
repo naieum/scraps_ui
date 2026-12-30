@@ -1,6 +1,6 @@
 //! Integration contract for the upstream Apache-2.0 test plugin.
 use anyhow::Result;
-use bamboui::{
+use scraps_ui::{
     native::{Config, Mode, abi::*},
     prelude::*,
 };
@@ -9,7 +9,7 @@ use std::rc::Rc;
 #[test]
 #[ignore = "requires a trusted upstream test plugin and a WebGPU adapter"]
 fn upstream_plugin() -> Result<()> {
-    let path = std::env::var("BAMBOO_TEST_PLUGIN")?;
+    let path = std::env::var("SCRAPS_UI_TEST_PLUGIN")?;
     for mode in [
         Mode::Pixels,
         Mode::Primitives,
@@ -97,7 +97,7 @@ fn upstream_plugin() -> Result<()> {
 #[test]
 #[ignore = "requires Metal and the IOSurface fixture"]
 fn iosurface() -> Result<()> {
-    let path = std::env::var("BAMBOO_IOSURFACE_TEST_PLUGIN")?;
+    let path = std::env::var("SCRAPS_UI_IOSURFACE_TEST_PLUGIN")?;
     // SAFETY: this fixture is built from ffi/tests/iosurface.c.
     let native = unsafe {
         NativeSurface::load(
@@ -119,7 +119,7 @@ fn iosurface() -> Result<()> {
 #[test]
 #[ignore = "requires a trusted upstream test plugin and a WebGPU adapter"]
 fn shared_texture_fallback() -> Result<()> {
-    let path = std::env::var("BAMBOO_TEST_PLUGIN")?;
+    let path = std::env::var("SCRAPS_UI_TEST_PLUGIN")?;
     for gpu in [true, false] {
         // SAFETY: only used with upstream's known plugin. Both paths explicitly
         // reject the fixture's dummy handle without ever dereferencing it.
@@ -152,7 +152,7 @@ fn shared_texture_fallback() -> Result<()> {
 
 #[test]
 fn dma_buf_descriptor_rejects_short_rows_and_invalid_fences() {
-    use bamboui::native::shared::*;
+    use scraps_ui::native::shared::*;
     let mut d = Descriptor {
         struct_size: size_of::<Descriptor>() as u32,
         api_version: BAMBOO_NATIVE_ABI_VERSION,
@@ -194,7 +194,7 @@ fn dma_buf_descriptor_rejects_short_rows_and_invalid_fences() {
 #[test]
 #[ignore = "requires /dev/udmabuf and a Vulkan adapter supporting DMA-BUF"]
 fn vulkan_dma_buf() -> Result<()> {
-    use bamboui::{Gpu, native::shared::*};
+    use scraps_ui::{Gpu, native::shared::*};
     use std::{
         fs::{File, OpenOptions},
         io::Write,
@@ -211,7 +211,7 @@ fn vulkan_dma_buf() -> Result<()> {
     let size = 65536;
     let fd = unsafe {
         libc::memfd_create(
-            c"bui-test".as_ptr(),
+            c"scraps_ui-test".as_ptr(),
             libc::MFD_CLOEXEC | libc::MFD_ALLOW_SEALING,
         )
     };
@@ -287,12 +287,12 @@ fn vulkan_dma_buf() -> Result<()> {
 #[ignore = "requires an EGL device with GL_OES_EGL_image"]
 fn egl_image_and_fence() -> Result<()> {
     use anyhow::Context;
-    use bamboui::{
+    use glow::HasContext;
+    use scraps_ui::{
         Gpu,
         native::shared::*,
         wgpu::{self as w, hal::api::Gles},
     };
-    use glow::HasContext;
     use std::ffi::c_void;
     type Ptr = *mut c_void;
     type ImageFn = unsafe extern "system" fn(Ptr, Ptr, u32, Ptr, *const i32) -> Ptr;
@@ -407,7 +407,7 @@ fn egl_image_and_fence() -> Result<()> {
 #[ignore = "requires D3D12, set WGPU_BACKEND=dx12"]
 fn dxgi_texture_and_fence() -> Result<()> {
     use anyhow::Context;
-    use bamboui::{
+    use scraps_ui::{
         Gpu,
         native::shared::*,
         wgpu::{self as w, hal::api::Dx12},

@@ -1,12 +1,12 @@
 [package]
-name = "bamboui"
-version = "0.3.0"
+name = "scraps_ui"
+version = "0.4.0"
 edition = "2024"
 rust-version = "1.96"
 license = "Apache-2.0"
-description = "A native, retained Rust UI framework with an instanced WebGPU renderer"
-repository = "https://github.com/naieum/bamboui-rs"
-documentation = "https://naieum.github.io/bamboui-rs/api/bamboui/"
+description = "scrapsUI, an independent Rust port of Scrakk-Team's BamboUI framework with a wgpu renderer"
+repository = "https://github.com/naieum/scraps_ui"
+documentation = "https://naieum.github.io/scraps_ui/api/scraps_ui/"
 publish = false
 exclude = ["/dist", "/examples/starter/target", "/examples/starter/overlay.png"]
 
@@ -99,7 +99,7 @@ name = "hello"
 required-features = ["desktop"]
 
 [workspace]
-members = ["ffi", "tools/bui"]
+members = ["ffi", "tools/cli"]
 resolver = "3"
 
 [[example]]

@@ -2,7 +2,7 @@ use accesskit::{
     Action as A, ActionData as Data, ActionRequest, Node, NodeId, TextPosition, TextSelection,
     TreeId, TreeUpdate,
 };
-use bamboui::{Result, TextSystem, prelude::*};
+use scraps_ui::{Result, TextSystem, prelude::*};
 
 fn runtime(view: impl FnMut(&mut Ui) -> Element + 'static) -> Runtime {
     Runtime::with_text(Theme::dark(), view, TextSystem::new(false))
@@ -13,7 +13,7 @@ fn frame(rt: &mut Runtime, t: f64) -> Result<TreeUpdate> {
     // Construct the same consumer tree used by the platform adapters. It
     // validates ownership, focus and the absence of dangling node references.
     let tree = accesskit_consumer::Tree::new(update.clone(), true);
-    assert_eq!(tree.state().toolkit_name(), "BamboUI");
+    assert_eq!(tree.state().toolkit_name(), "scrapsUI");
     Ok(update)
 }
 fn find<'a>(tree: &'a TreeUpdate, key: &str) -> (NodeId, &'a Node) {

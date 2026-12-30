@@ -1,25 +1,25 @@
-# BamboUI development tools
+# scrapsUI development tools
 
-`bui` is a standalone Rust binary in [tools/bui](../tools/bui). Applications using `bamboui` as a dependency do not pull in the command-line parser or the HTML importer. Run the examples from the source workspace.
+`scraps_ui` is a standalone Rust binary in [tools/cli](../tools/cli). Applications using `scraps_ui` as a dependency do not pull in the command-line parser or the HTML importer. Run the examples from the source workspace.
 
 ```bash
-cargo build --locked -p bui
+cargo build --locked -p scraps_ui_cli
 export PATH="$PWD/target/debug:$PATH"
-bui --help
-bui catalog
-bui catalog slider
-bui catalog --animations
-bui catalog --animations button/feedback/hover_nudge > target/nudge.json
+scraps_ui --help
+scraps_ui catalog
+scraps_ui catalog slider
+scraps_ui catalog --animations
+scraps_ui catalog --animations button/feedback/hover_nudge > target/nudge.json
 ```
 
-`cargo run -p bui -- catalog` works without a PATH change. The Linux gallery package installs `bui` beside `bamboui-gallery`. Use `--help` after a subcommand to list its arguments.
+`cargo run -p scraps_ui_cli -- catalog` works without a PATH change. The Linux gallery package installs `scraps_ui` beside `scraps_ui_gallery`. Use `--help` after a subcommand to list its arguments.
 
 ## Preview and reload
 
 ```bash
-bui dev examples/live/counter.bui.json
-bui dev examples/live/card.html --width 800 --height 500 --bounds
-bui dev examples/live/builder/Cargo.toml
+scraps_ui dev examples/live/counter.bui.json
+scraps_ui dev examples/live/card.html --width 800 --height 500 --bounds
+scraps_ui dev examples/live/builder/Cargo.toml
 ```
 
 - Edit the [counter](../examples/live/counter.bui.json) while it is open. Click **Add one**, edit the label and save. The preview process keeps the count when the edit succeeds.
@@ -68,10 +68,10 @@ Rust code can use `Document::signal` to access the same state and `ViewNode::bin
 ## Inspect and render
 
 ```bash
-bui inspect examples/live/card.html --width 800 --height 500
-bui inspect examples/live/counter.bui.json --json > target/tree.json
-bui inspector --input target/tree.json
-bui render examples/live/card.html --width 800 --height 500 --scale 2 --time 0.5 -o target/card.png
+scraps_ui inspect examples/live/card.html --width 800 --height 500
+scraps_ui inspect examples/live/counter.bui.json --json > target/tree.json
+scraps_ui inspector --input target/tree.json
+scraps_ui render examples/live/card.html --width 800 --height 500 --scale 2 --time 0.5 -o target/card.png
 ```
 
 `inspect` computes a retained tree without a window or GPU. A snapshot records node keys, parent links, rectangles, clips, interaction state, diagnostics and frame statistics.
@@ -80,18 +80,18 @@ bui render examples/live/card.html --width 800 --height 500 --scale 2 --time 0.5
 
 In a standard desktop window **F11** toggles the layout overlay. **F12** starts a separate inspector with a picker, tree, frame information and console. It looks beside the executable or one level up from a Cargo `examples` directory.
 
-Set `BAMBOO_DEVTOOLS_BIN` to an absolute path to the trusted `bui` executable if needed. Set `WindowOptions::allow_devtools` to false to disable the integration. The inspector communicates over child process pipes. No server is required.
+Set `SCRAPS_UI_DEVTOOLS_BIN` to an absolute path to the trusted `scraps_ui` executable if needed. Set `WindowOptions::allow_devtools` to false to disable the integration. The inspector communicates over child process pipes. No server is required.
 
 ## Import local HTML and CSS
 
 ```bash
-bui port examples/live/card.html --strict --gaps target/gaps.json -o target/card.rs
-bui port examples/live/card.html --format json -o target/card.bui.json
-bui port examples/live/card.html --format builder -o target/builder.rs
-bui anim tools/bui/tests/fixtures/card.css --name enter --timing '360ms ease both' -o target/enter.json
+scraps_ui port examples/live/card.html --strict --gaps target/gaps.json -o target/card.rs
+scraps_ui port examples/live/card.html --format json -o target/card.bui.json
+scraps_ui port examples/live/card.html --format builder -o target/builder.rs
+scraps_ui anim tools/cli/tests/fixtures/card.css --name enter --timing '360ms ease both' -o target/enter.json
 ```
 
-The default output is a Rust desktop program using `bamboui::prelude`. Use it as `src/main.rs` in a project that depends on the library. The builder form prints the document for `bui dev Cargo.toml`. Use the JSON output directly with `dev`, `inspect` or `render`.
+The default output is a Rust desktop program using `scraps_ui::prelude`. Use it as `src/main.rs` in a project that depends on the library. The builder form prints the document for `scraps_ui dev Cargo.toml`. Use the JSON output directly with `dev`, `inspect` or `render`.
 
 The importer maps common semantic tags, form controls, local images, inline declarations and linked stylesheets. It handles supported selectors, variables, layout, colors and keyframes. Repeat `--css path.css` for each additional stylesheet. The importer resolves implicit file references under the HTML directory.
 
@@ -101,16 +101,16 @@ Check the gap report and compare the output with the original. Some browser layo
 
 ## Application identity
 
-Use the [gallery's manifest](../examples/gallery/assets/app.bamboo.json) as a reference. Keep the reverse-domain ID, Linux desktop basename, WM class and runtime app ID consistent. The icon paths are relative to the manifest folder. Use a square, high-resolution master image.
+Use the [gallery's manifest](../examples/gallery/assets/app.scraps_ui.json) as a reference. Keep the reverse-domain ID, Linux desktop basename, WM class and runtime app ID consistent. The icon paths are relative to the manifest folder. Use a square, high-resolution master image.
 
 ```bash
-manifest=examples/gallery/assets/app.bamboo.json
-bui iconpack validate --manifest "$manifest"
-bui iconpack generate --manifest "$manifest" -o target/icons
+manifest=examples/gallery/assets/app.scraps_ui.json
+scraps_ui iconpack validate --manifest "$manifest"
+scraps_ui iconpack generate --manifest "$manifest" -o target/icons
 cargo build --locked --release --example gallery
 # Run the matching staging command for the binary you built
-bui iconpack app-dir --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.AppDir
-bui iconpack mac-bundle --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.app
+scraps_ui iconpack app-dir --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.AppDir
+scraps_ui iconpack mac-bundle --manifest "$manifest" --binary target/release/examples/gallery -o target/Gallery.app
 ```
 
 `generate` creates platform metadata, PNG sizes, hicolor files, ICO, ICNS and a Rust asset module. The staging commands copy the supplied executable. They do not cross-compile, sign or publish an app. See [the Arch guide](arch.md) for packaging the gallery together with its inspector and notices.
@@ -118,8 +118,8 @@ bui iconpack mac-bundle --manifest "$manifest" --binary target/release/examples/
 For XDG desktop integration you can test install and removal in an isolated data directory. These two commands manage launchers and icons. Supply the executable separately on the application's search path.
 
 ```bash
-bui iconpack install-user --manifest "$manifest" --data-home "$PWD/target/mock-xdg"
-bui iconpack remove-user --app-id art.bamboui.RustGallery --data-home "$PWD/target/mock-xdg"
+scraps_ui iconpack install-user --manifest "$manifest" --data-home "$PWD/target/mock-xdg"
+scraps_ui iconpack remove-user --app-id io.github.naieum.scrapsUI.Gallery --data-home "$PWD/target/mock-xdg"
 ```
 
 Omitting `--data-home` targets your actual XDG data home. The installer records managed files and checks for conflicts or local changes before replacing or removing them. Launching a normal window never invokes installation.

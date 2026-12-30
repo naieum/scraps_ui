@@ -1,10 +1,10 @@
-# BamboUI for Rust and Raven
+# scrapsUI and Raven
 
-The comparison covers BamboUI for Rust 0.3.0 and [Oscar Soirey’s Raven at `4f1b2e4`](https://github.com/oscar-soirey/Raven/tree/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4) (December 25, 2026). This is a source review of the public API, implementation and test fixtures. The BamboUI examples below have native tests. The review did not include running Raven or measuring comparative performance.
+[Oscar Soirey’s Raven](https://github.com/oscar-soirey/Raven) helped shape the Workbench feature list. This comparison covers scrapsUI 0.4.0 and [Raven at `4f1b2e4`](https://github.com/oscar-soirey/Raven/tree/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4) (December 25, 2026). It draws on Raven’s public API, implementation and test fixtures. The review did not include running Raven or comparing performance.
 
-## What changed in 0.3
+## Workbench features
 
-The [Workbench example](workbench.md) shows how to use these eight features. It uses BamboUI for layout, input and rendering. Raven is a comparison point here and is not a dependency.
+The [Workbench example](workbench.md) shows how to use these eight features. It uses scrapsUI for layout, input and rendering. It has no dependency on Raven.
 
 | Feature | Try it in Workbench | Application integration |
 | --- | --- | --- |
@@ -19,9 +19,9 @@ The [Workbench example](workbench.md) shows how to use these eight features. It 
 
 ## Windows and panels
 
-| Workflow | BamboUI for Rust | Raven |
+| Workflow | scrapsUI | Raven |
 | --- | --- | --- |
-| Open two projects, share a model across tools, or keep a preview open | [WindowManager](../src/app/windows.rs) owns the list of windows. Each has its own runtime, input and render target. Compatible windows share a GPU. | Native [window creation](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L2650), [ownership](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L2889) and [focus](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L3161). BamboUI supports parented system dialogs. Arbitrary owner and child window hierarchies remain a separate feature. |
+| Open two projects, share a model across tools, or keep a preview open | [WindowManager](../src/app/windows.rs) owns the list of windows. Each has its own runtime, input and render target. Compatible windows share a GPU. | Native [window creation](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L2650), [ownership](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L2889) and [focus](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window.c#L3161). scrapsUI supports parented system dialogs. Arbitrary owner and child window hierarchies remain a separate feature. |
 | Detach a tab and return it | [DockArea](../src/dock) supports tab reordering, splits, floating windows and **Dock**. The [gallery editor](../examples/gallery/pages/files.rs) also preserves undo across detachment. Direct drag-to-redock across separate native windows and free-floating in-window cards remain gaps. | A general [dock area](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widgets/dock_area.c#L2446), [floating panels](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widgets/dock_area.c#L1292), drag-to-redock and [in-window cards](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/tests/test_dock_in_window.c). See the [tear-off test](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/tests/test_dock_tearing.c). |
 | Reopen an app as the user left it | [DockLayout](../src/dock/layout.rs) saves group order, active tabs, split ratios, hidden panels and floating placements. The app supplies stable panel IDs and persists document state separately. | [Named window state](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window_state.c#L1276) includes [dock layout](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widget/window_state.c#L938) and named widget state, with [save and restore tests](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/tests/test_window_state.c). |
 | Arrange floating tools on Arch and Omarchy | Wayland assigns positions. Applications can request attention and size. Hyprland controls placement and focus. | [Raven documents similar Wayland limitations](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/README.md#not-implemented-yet) for placement and always-on-top behavior. |
@@ -30,7 +30,7 @@ The [native test](../examples/desk/check.rs) tears off the records grid, edits a
 
 ## Additional differences
 
-| Area | What Raven includes | BamboUI coverage and the missing piece |
+| Area | What Raven includes | scrapsUI support and remaining gaps |
 | --- | --- | --- |
 | Accessibility | [Semantic controls](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/core/accessibility.c), [Linux AT-SPI bridge](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/platform/atspi.c), [action tests](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/tests/test_accessibility.c) and [system preferences](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/README.md#accessibility) | The [runtime](../src/runtime/access.rs) publishes per-window semantics, focus, text geometry and actions. [Consumer tests](../tests/accessibility.rs) exercise the tree. [Windows UI Automation](../scripts/test-windows-access.ps1) and [Linux AT-SPI](../scripts/test-linux-services.py) tests operate Workbench controls. The [AppKit test](../scripts/test-macos-access.sh) detaches and redocks a panel via the native accessibility API. A comprehensive VoiceOver, Orca and Narrator audit and automatic contrast and motion preferences remain open. |
 | Data controls | [Editable tables](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/tests/test_table_edit.c), [frozen columns and search](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/README.md#editing-cells-frozen-columns-searchable-combo-boxes), [tree tables](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/src/widgets/tree_table.c) and [date controls](https://github.com/oscar-soirey/Raven/blob/4f1b2e4c2cbc27c77216d17a4be99ed1be3955f4/README.md#tables-dates-and-the-small-controls) | The [grid](../src/grid) supports hierarchy, filtering, frozen columns, editing, cell validation, column resizing, selection and sorting. Calendar and date controls remain separate work. |

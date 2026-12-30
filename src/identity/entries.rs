@@ -57,7 +57,7 @@ fn rc(s: &str) -> String {
 impl AppManifest {
     pub fn desktop_entry(&self) -> String {
         let mut s = format!(
-            "[Desktop Entry]\nType=Application\nVersion=1.0\nName={}\nComment={}\nExec={}\nIcon={}\nStartupWMClass={}\nStartupNotify={}\nTerminal={}\nX-BamboUI-Managed=true\n",
+            "[Desktop Entry]\nType=Application\nVersion=1.0\nName={}\nComment={}\nExec={}\nIcon={}\nStartupWMClass={}\nStartupNotify={}\nTerminal={}\nX-scrapsUI-Managed=true\n",
             desktop(&self.name),
             desktop(&self.comment),
             exec_line(self.exec(), &self.exec_args),

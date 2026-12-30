@@ -111,7 +111,7 @@ impl Resources {
                 step_mode: w::VertexStepMode::Vertex,
                 attributes: &w::vertex_attr_array![0=>Float32x3,1=>Float32x3,2=>Float32x2],
             })],
-            ..Pipeline::new("bamboo scene 3D", &src)
+            ..Pipeline::new("scraps_ui scene 3D", &src)
         })?;
         self.pipelines.insert(key.clone(), pipeline.clone());
         Ok(pipeline)

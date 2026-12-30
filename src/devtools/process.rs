@@ -21,11 +21,15 @@ pub struct Inspector {
 }
 impl Inspector {
     pub fn executable() -> Result<PathBuf> {
-        if let Some(bin) = env::var_os("BAMBOO_DEVTOOLS_BIN") {
+        if let Some(bin) = env::var_os("SCRAPS_UI_DEVTOOLS_BIN") {
             return Ok(bin.into());
         }
         let exe = env::current_exe()?;
-        let name = if cfg!(windows) { "bui.exe" } else { "bui" };
+        let name = if cfg!(windows) {
+            "scraps_ui.exe"
+        } else {
+            "scraps_ui"
+        };
         let dir = exe.parent().context("no executable parent")?;
         let mut candidate = dir.join(name);
         if !candidate.is_file() && dir.ends_with("examples") {
@@ -33,7 +37,7 @@ impl Inspector {
         }
         anyhow::ensure!(
             candidate.is_file(),
-            "build bui with cargo build -p bui or set BAMBOO_DEVTOOLS_BIN"
+            "build scraps_ui with cargo build -p scraps_ui_cli or set SCRAPS_UI_DEVTOOLS_BIN"
         );
         Ok(candidate)
     }
@@ -43,10 +47,10 @@ impl Inspector {
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::inherit())
-            .env_remove("BAMBOO_BENCH")
-            .env_remove("BAMBOO_INSPECT")
-            .env_remove("BAMBOO_DEVTOOLS")
-            .env_remove("BAMBOO_DEVTOOLS_LAYOUT_OVERLAY")
+            .env_remove("SCRAPS_UI_BENCH")
+            .env_remove("SCRAPS_UI_INSPECT")
+            .env_remove("SCRAPS_UI_DEVTOOLS")
+            .env_remove("SCRAPS_UI_DEVTOOLS_LAYOUT_OVERLAY")
             .spawn()
             .with_context(|| format!("starting inspector {}", exe.display()))?;
         let mut output = child.stdin.take().context("inspector input")?;
@@ -55,7 +59,7 @@ impl Inspector {
         let slot = latest.clone();
         let (notify, rx) = sync_channel(1);
         thread::Builder::new()
-            .name("bui-inspector-send".into())
+            .name("scraps_ui-inspector-send".into())
             .spawn(move || {
                 while rx.recv().is_ok() {
                     let Some(frame) = slot.lock().unwrap().take() else {
@@ -73,7 +77,7 @@ impl Inspector {
             })?;
         let (tx, commands) = channel();
         thread::Builder::new()
-            .name("bui-inspector-receive".into())
+            .name("scraps_ui-inspector-receive".into())
             .spawn(move || {
                 for line in BufReader::new(input).lines().map_while(Result::ok) {
                     if let Ok(cmd) = serde_json::from_str::<Command>(&line) {

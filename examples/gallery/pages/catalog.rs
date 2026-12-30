@@ -290,7 +290,7 @@ fn example(ui: &Ui, id: &str) -> Element {
     }
 }
 
-fn properties(ui: &Ui, m: &bamboui::Manifest) -> Element {
+fn properties(ui: &Ui, m: &scraps_ui::Manifest) -> Element {
     let t = ui.theme();
     let q = ui.signal("prop-search", String::new());
     let term = q.get().to_lowercase();
@@ -447,7 +447,7 @@ pub fn catalog(ui: &Ui) -> Element {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use bamboui::TextSystem;
+    use scraps_ui::TextSystem;
     #[test]
     fn every_component_has_a_working_preview_and_reference() -> Result<()> {
         let mut rt = Runtime::with_text(palette(true), |ui| catalog(ui), TextSystem::new(false));
@@ -482,7 +482,7 @@ mod tests {
                         .unwrap()
                         .peek();
                     assert_eq!(surface.last_error(), None);
-                    assert_eq!(surface.mode(), bamboui::native::Mode::Primitives);
+                    assert_eq!(surface.mode(), scraps_ui::native::Mode::Primitives);
                 }
             }
         }

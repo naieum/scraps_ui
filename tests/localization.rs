@@ -1,4 +1,4 @@
-use bamboui::{Result, TextSystem, prelude::*};
+use scraps_ui::{Result, TextSystem, prelude::*};
 
 #[test]
 fn fallback_plural_attributes_and_invalid_catalogs() -> Result<()> {
@@ -38,7 +38,7 @@ fn reactive_language_updates_and_nested_layout_overrides() -> Result<()> {
     let doc = Document {
         root: ViewNode::new("text")
             .key("translation")
-            .prop("value", bamboui::serde_json::json!({"tr":"save"})),
+            .prop("value", scraps_ui::serde_json::json!({"tr":"save"})),
         ..Default::default()
     };
     let mut rt = Runtime::with_text(

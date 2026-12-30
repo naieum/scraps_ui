@@ -1,4 +1,4 @@
-use bamboui::{Result, TextSystem, document::Action, prelude::*};
+use scraps_ui::{Result, TextSystem, document::Action, prelude::*};
 use serde_json::json;
 fn setup() -> Result<Designer> {
     let root = ViewNode::new("col")

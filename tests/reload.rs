@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{TextSystem, prelude::*};
+use scraps_ui::{TextSystem, prelude::*};
 const SOURCE: &str = include_str!("../examples/live/counter.bui.json");
 fn label(rt: &Runtime) -> &str {
     &rt.element("value").unwrap().text.as_ref().unwrap().value
@@ -42,7 +42,7 @@ fn swaps_without_losing_host_state() -> Result<()> {
 }
 #[test]
 fn watcher_rebuilds_changed_source() -> Result<()> {
-    let path = std::env::temp_dir().join(format!("bamboo-reload-{}.json", std::process::id()));
+    let path = std::env::temp_dir().join(format!("scraps_ui-reload-{}.json", std::process::id()));
     std::fs::write(&path, SOURCE)?;
     let live = LiveView::watch_json(&path)?;
     let until = |generation| {

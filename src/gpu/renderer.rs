@@ -95,7 +95,10 @@ impl Renderer {
         let pipeline = gpu.pipeline(&Pipeline {
             layouts: &[&storage, &textures],
             blend: Some(w::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
-            ..Pipeline::new("bamboo instanced UI", include_str!("../../shaders/ui.wgsl"))
+            ..Pipeline::new(
+                "scraps_ui instanced UI",
+                include_str!("../../shaders/ui.wgsl"),
+            )
         })?;
         let atlas = Atlas::new(&gpu, options)?;
         Ok(Self {
@@ -256,7 +259,10 @@ impl Renderer {
             format,
             fragment,
             blend: overlay.then_some(w::BlendState::PREMULTIPLIED_ALPHA_BLENDING),
-            ..Pipeline::new("bamboo present", include_str!("../../shaders/present.wgsl"))
+            ..Pipeline::new(
+                "scraps_ui present",
+                include_str!("../../shaders/present.wgsl"),
+            )
         })?;
         let group = self.gpu.bind(
             &self.textures,
@@ -280,7 +286,7 @@ impl Renderer {
                 Op::Draw(t, clear, batches) => {
                     self.stats.passes += 1;
                     let mut pass = encoder.begin_render_pass(&w::RenderPassDescriptor {
-                        label: Some("bamboo UI"),
+                        label: Some("scraps_ui UI"),
                         color_attachments: &[Some(attachment(&t.view, clear))],
                         ..Default::default()
                     });

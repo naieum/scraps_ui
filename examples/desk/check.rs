@@ -1,6 +1,6 @@
 //! Two independent processes exercise save-on-close and launch-time restoration.
 use super::*;
-use bamboui::WindowRenderer;
+use scraps_ui::WindowRenderer;
 use std::cell::RefCell;
 
 struct Check {
@@ -8,7 +8,7 @@ struct Check {
     main: WindowHandle,
     dir: PathBuf,
     restore: bool,
-    gpu: RefCell<Option<bamboui::wgpu::Device>>,
+    gpu: RefCell<Option<scraps_ui::wgpu::Device>>,
     result: Rc<RefCell<Option<Result<()>>>>,
 }
 impl Check {

@@ -171,7 +171,7 @@ impl PdfViewer {
         let doc = state.document.clone();
         let result = state.output.clone();
         let thread = std::thread::Builder::new()
-            .name("bamboui-pdf".into())
+            .name("scraps_ui-pdf".into())
             .spawn(move || {
                 loop {
                     let request = queue.lock().unwrap().requested.expect("queued page");

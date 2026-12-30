@@ -1,5 +1,7 @@
-BamboUI for Rust
-A Rust reimplementation of BamboUI v0.0.1 by the BamboUI Contributors.
+scrapsUI
+An independent Rust port of BamboUI v0.0.1.
+Scrakk-Team and the BamboUI contributors created the C++ framework and renderer.
+https://bamboui.art/
 https://github.com/Scrakk-Team/bamboui/tree/e884c61662c8fdb6d9f8746970a2a2143275a2c2
 Copyright 2026 BamboUI Contributors. Apache License, Version 2.0.
 

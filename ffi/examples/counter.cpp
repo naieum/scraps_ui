@@ -1,5 +1,5 @@
-// A standalone C++17 host for the Rust renderer. No C++ BamboUI dependency.
-#include <bamboo/embedded_rust.h>
+// A C++17 host using the scrapsUI C interface.
+#include <scraps_ui.h>
 #include <cstdint>
 #include <fstream>
 #include <iostream>
@@ -31,7 +31,7 @@ using Host = std::unique_ptr<BambooEmbedded, decltype(&bamboo_embedded_destroy)>
 void check(bool ok) {
     if (!ok) {
         const auto *err = bamboo_last_error();
-        throw std::runtime_error(err && *err ? err : "BamboUI host call failed");
+        throw std::runtime_error(err && *err ? err : "scrapsUI host call failed");
     }
 }
 

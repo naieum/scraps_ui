@@ -2,7 +2,7 @@
 //! real presentation, without timing the test against the OS event queue.
 use super::*;
 use anyhow::ensure;
-use bamboui::WindowRenderer;
+use scraps_ui::WindowRenderer;
 use std::cell::RefCell;
 
 struct Flow {

@@ -122,7 +122,7 @@ impl Default for WindowOptions {
     fn default() -> Self {
         Self {
             linux_display: LinuxDisplay::Auto,
-            title: "BamboUI".into(),
+            title: "scrapsUI".into(),
             width: 960,
             height: 640,
             min_size: None,
@@ -200,8 +200,8 @@ impl App {
     /// Call this once on the main thread. It returns when the last window closes.
     ///
     /// ```no_run
-    /// use bamboui::prelude::*;
-    /// # fn main() -> bamboui::Result<()> {
+    /// use scraps_ui::prelude::*;
+    /// # fn main() -> scraps_ui::Result<()> {
     /// App::run_windows(|app| {
     ///     let name = Signal::new(String::from("Hello"));
     ///     let preview = name.clone();
@@ -229,7 +229,7 @@ impl App {
                 wayland::EventLoopBuilderExtWayland, x11::EventLoopBuilderExtX11,
             };
             let display = match hub.display.get() {
-                LinuxDisplay::Auto => std::env::var("BAMBOO_WINDOW_BACKEND")
+                LinuxDisplay::Auto => std::env::var("SCRAPS_UI_WINDOW_BACKEND")
                     .unwrap_or_default()
                     .parse()?,
                 forced => forced,
@@ -409,8 +409,8 @@ impl WindowRenderer {
             && gpu.adapter.get_info().backend == w::Backend::Dx12
             && let Err(error) = &result
         {
-            if enabled("BAMBOO_BENCH") {
-                eprintln!("[bamboo] using GDI for final presentation ({error})");
+            if enabled("SCRAPS_UI_BENCH") {
+                eprintln!("[scraps_ui] using GDI for final presentation ({error})");
             }
             return Ok(false);
         }
@@ -590,7 +590,7 @@ impl Host {
                 self.runtime.inspect_log("Inspector attached");
             }
             Err(e) => {
-                eprintln!("BamboUI inspector: {e:#}. Using the local picker.");
+                eprintln!("scrapsUI inspector: {e:#}. Using the local picker.");
                 self.runtime.inspect_command(devtools::Command::Pick(true));
             }
         }
@@ -610,7 +610,7 @@ impl Host {
         let start = Instant::now();
         let mut runtime = make();
         runtime.ui.desktop_window = Some(handle.clone());
-        if std::env::vars_os().any(|(k, _)| k.to_string_lossy().starts_with("BAMBOO_IME")) {
+        if std::env::vars_os().any(|(k, _)| k.to_string_lossy().starts_with("SCRAPS_UI_IME")) {
             runtime.ime.config = crate::ime::ImeConfig::from_env()?;
         }
         runtime.ime.configure()?;
@@ -664,9 +664,9 @@ impl Host {
                     )
                 };
             }
-            if enabled("BAMBOO_BENCH") {
+            if enabled("SCRAPS_UI_BENCH") {
                 eprintln!(
-                    "[bamboo] display={}",
+                    "[scraps_ui] display={}",
                     if wayland { "wayland" } else { "x11" }
                 );
             }
@@ -716,10 +716,10 @@ impl Host {
             closing: false,
             ime: false,
         };
-        if host.options.allow_devtools && enabled("BAMBOO_DEVTOOLS") {
+        if host.options.allow_devtools && enabled("SCRAPS_UI_DEVTOOLS") {
             host.toggle_inspector();
         }
-        if host.options.allow_devtools && enabled("BAMBOO_DEVTOOLS_LAYOUT_OVERLAY") {
+        if host.options.allow_devtools && enabled("SCRAPS_UI_DEVTOOLS_LAYOUT_OVERLAY") {
             host.runtime.show_bounds = true;
         }
         host.publish_info();
@@ -773,7 +773,7 @@ impl Host {
                 Request::SetIcon(img) => {
                     #[cfg(target_os = "macos")]
                     if let Err(e) = set_dock_icon(&img) {
-                        eprintln!("BamboUI window icon: {e:#}");
+                        eprintln!("scrapsUI window icon: {e:#}");
                     }
                     #[cfg(not(target_os = "macos"))]
                     {
@@ -887,7 +887,7 @@ impl Host {
                             info.backend,
                             self.start.elapsed().as_secs_f64() * 1000.
                         ));
-                        if enabled("BAMBOO_INSPECT") {
+                        if enabled("SCRAPS_UI_INSPECT") {
                             eprintln!(
                                 "{}",
                                 serde_json::to_string_pretty(&self.runtime.inspect_tree())?
@@ -899,9 +899,9 @@ impl Host {
                         snapshot.renderer = Some(view.renderer.stats);
                         inspector.publish(snapshot);
                     }
-                    if self.frames == 1 && enabled("BAMBOO_BENCH") {
+                    if self.frames == 1 && enabled("SCRAPS_UI_BENCH") {
                         eprintln!(
-                            "[bamboo] first_present_ms={:.2} gpu={:?} {:?} {:?}",
+                            "[scraps_ui] first_present_ms={:.2} gpu={:?} {:?} {:?}",
                             self.start.elapsed().as_secs_f64() * 1000.,
                             view.renderer.gpu.adapter.get_info().backend,
                             self.runtime.stats,
@@ -972,7 +972,7 @@ struct Desktop {
 }
 impl Desktop {
     fn fail(&mut self, error: anyhow::Error) {
-        eprintln!("BamboUI: {error:#}");
+        eprintln!("scrapsUI: {error:#}");
         self.error.get_or_insert(error);
     }
     fn remove(&mut self, id: u64) {

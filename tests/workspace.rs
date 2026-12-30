@@ -1,4 +1,4 @@
-use bamboui::{Result, TextSystem, prelude::*};
+use scraps_ui::{Result, TextSystem, prelude::*};
 
 fn make() -> Result<DockArea> {
     DockArea::new(

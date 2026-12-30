@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{TextSystem, components::slider::Scale, prelude::*};
+use scraps_ui::{TextSystem, components::slider::Scale, prelude::*};
 fn runtime(f: impl FnMut(&mut Ui) -> Element + 'static) -> Runtime {
     Runtime::with_text(Theme::dark(), f, TextSystem::new(false))
 }
@@ -207,7 +207,7 @@ fn editor_position_and_read_only() -> Result<()> {
     assert_eq!(cursor.get().column, 9);
     assert_eq!(cursor.get().column_bytes, 10);
     assert!(!v.get().contains("test"));
-    assert!(!bamboui::editor::highlight("const i: i32 = 100;", "rust", Theme::dark()).is_empty());
+    assert!(!scraps_ui::editor::highlight("const i: i32 = 100;", "rust", Theme::dark()).is_empty());
     Ok(())
 }
 

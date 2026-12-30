@@ -1,4 +1,4 @@
-use bamboui::{Result, TextSystem, prelude::*};
+use scraps_ui::{Result, TextSystem, prelude::*};
 fn frame(rt: &mut Runtime, t: f64) -> Result<()> {
     rt.frame(vec2(820., 414.), 1., t)?;
     Ok(())

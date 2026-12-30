@@ -1,6 +1,6 @@
 # Component guide
 
-The public entry points for all 39 folders are available through `bamboui::prelude::*`. Open the gallery's **Catalog** tab to search by ID, test a control and inspect its property schema. Each factory returns an `Element` that supports the same layout, style, animation and event methods.
+The public entry points for all 39 folders are available through `scraps_ui::prelude::*`. Open the gallery's **Catalog** tab to search by ID, test a control and inspect its property schema. Each factory returns an `Element` that supports the same layout, style, animation and event methods.
 
 The Rust API also has controls outside the original registry. See [Workbench](workbench.md) for editable tables, tree grids, charts, timelines, node graphs and document viewers. That guide also covers PDF pages, the visual designer, desktop services and saved layouts.
 
@@ -35,7 +35,7 @@ The Rust API also has controls outside the original registry. See [Workbench](wo
 A typed control accepts the same value the application reads. In this example editing the field or changing a slider immediately updates the shared model. `ui.render` passes the active theme to controls that need one.
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 fn settings(ui: &mut Ui) -> Element {
     let label = ui.signal("name", String::from("Main"));
@@ -59,7 +59,7 @@ Use `.on_change` to act on edits and `.on_submit` for an accepted text value. Ke
 ## Lists and panes
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 fn browser(ui: &mut Ui) -> Element {
     let ratio = ui.signal("panes", 0.38_f32);
@@ -82,9 +82,9 @@ Increase `revision` when changes to the content invalidate the measurements. For
 ## Markdown and editors
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn notes(ui: &Ui, source: Signal<String>) -> bamboui::Result<Element> {
+fn notes(ui: &Ui, source: Signal<String>) -> scraps_ui::Result<Element> {
     block_editor(ui, source, Props::new()
         .set("key", "notes")
         .set("toc", true)
@@ -105,7 +105,7 @@ Call `.editor(ui, source)` on an editable document to use your app's source and 
 ## Terminal and media
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let term = Terminal::new(80, 24, 2_000);
 term.feed(b"\x1b[32mReady\x1b[0m\r\n");
@@ -113,14 +113,14 @@ assert!(term.contents().contains("Ready"));
 let pane = term.element().flex_1();
 ```
 
-- Retain the terminal in app state. `feed` accepts output and `writer` provides a cross-thread sink. Install `on_input` for a custom transport. With the `pty` feature the app can call `Terminal::spawn` using `bamboui::terminal::CommandBuilder`. A data file alone cannot start a process.
+- Retain the terminal in app state. `feed` accepts output and `writer` provides a cross-thread sink. Install `on_input` for a custom transport. With the `pty` feature the app can call `Terminal::spawn` using `scraps_ui::terminal::CommandBuilder`. A data file alone cannot start a process.
 - Decode once with `Image::decode`, `Image::svg`, `Image::icon` or `Animation::gif`, then clone the handle. `DynamicTexture` is a `Signal<Option<Image>>`. Use it for CPU frames. For GPU-produced content see the [renderer guide](renderer.md).
 - `Theme::light()` and `Theme::dark()` provide palette colors. Use `rgb(0x123456)`, `rgba(0x123456, 128)`, `oklch` or a theme color. `PartStyle` handles repeated part-level gradients, corners, shadows, borders and beams.
 
 ## Data-defined controls and extensions
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let mut ui = Ui::default();
 let gain = ui.create("slider", Props::new()
@@ -134,11 +134,11 @@ ui.components.register(r#"{
 })?;
 let badge = ui.create("status_badge", Props::new())?;
 let panel = col![gain, badge];
-# Ok::<(), bamboui::Error>(())
+# Ok::<(), scraps_ui::Error>(())
 ```
 
 Register your controls once on `runtime.ui.components` before the first frame. `ui.create` returns an error for an unknown component or a declared property with the wrong type. You can add extra keys for application data. `ui.component` displays errors in the view.
 
 `Props::has` checks for an explicit value. `Props::get` also checks defaults.
 
-Each built-in control has a directory under [components](../components) with its ID, schema and source. To add a built-in control, create `data/component.json` and `mod.rs`. Export `build(ui: &Ui, props: &Props) -> bamboui::Result<Element>` with the local crate's result type. Cargo discovers these directories through [build.rs](../build.rs).
+Each built-in control has a directory under [components](../components) with its ID, schema and source. To add a built-in control, create `data/component.json` and `mod.rs`. Export `build(ui: &Ui, props: &Props) -> scraps_ui::Result<Element>` with the local crate's result type. Cargo discovers these directories through [build.rs](../build.rs).

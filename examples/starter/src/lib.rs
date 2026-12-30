@@ -1,4 +1,4 @@
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 #[derive(Clone, Default)]
 pub struct Counter {
@@ -44,7 +44,7 @@ pub fn view(ui: &mut Ui) -> Element {
 }
 
 #[test]
-fn clicks_are_visible_to_the_app() -> bamboui::Result<()> {
+fn clicks_are_visible_to_the_app() -> scraps_ui::Result<()> {
     let mut app = Runtime::new(Theme::dark(), view);
     app.frame(vec2(480., 320.), 1., 0.)?;
     let clicks = app.ui.signal("clicks", 0);

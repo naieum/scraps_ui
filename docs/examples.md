@@ -3,8 +3,8 @@
 Use Rust 1.96 or newer. Clone the repository once, then run the commands below from its root.
 
 ```sh
-git clone https://github.com/naieum/bamboui-rs.git
-cd bamboui-rs
+git clone https://github.com/naieum/scraps_ui.git
+cd scraps_ui
 ```
 
 ## Two windows
@@ -38,11 +38,11 @@ The [starter project](../examples/starter) has its own `Cargo.toml` and one dire
 ## Gallery
 
 ```sh
-cargo build --locked -p bui
+cargo build --locked -p scraps_ui_cli
 cargo run --locked --example gallery
 ```
 
-Press Ctrl+1 through Ctrl+6 to switch pages. Use Command on macOS. F11 shows layout bounds. F12 opens the [inspector](tools.md) if you built `bui`. In a narrow window, use the page menu to switch views.
+Press Ctrl+1 through Ctrl+6 to switch pages. Use Command on macOS. F11 shows layout bounds. F12 opens the [inspector](tools.md) if you built `scraps_ui`. In a narrow window, use the page menu to switch views.
 
 | Page | What to try |
 | --- | --- |
@@ -83,7 +83,7 @@ See the [Workbench guide](workbench.md) for docking, PDF files, the node editor,
 ## Live reload
 
 ```sh
-cargo run --locked -p bui -- dev examples/live/counter.bui.json
+cargo run --locked -p scraps_ui_cli -- dev examples/live/counter.bui.json
 ```
 
 Edit the [counter document](../examples/live/counter.bui.json) and save it. See [the development tools guide](tools.md) for the reload rules and the Rust view builder.

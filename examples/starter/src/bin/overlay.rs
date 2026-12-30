@@ -1,5 +1,5 @@
 //! Plug the counter into a host application's wgpu render loop.
-use bamboui::{Gpu, Renderer, Result, gpu, prelude::*, wgpu};
+use scraps_ui::{Gpu, Renderer, Result, gpu, prelude::*, wgpu};
 
 fn main() -> Result<()> {
     // Stand in for the app's existing device and destination.
@@ -14,7 +14,7 @@ fn main() -> Result<()> {
         host.queue.clone(),
     );
     let mut ui = Embedded::new(
-        Runtime::new(Theme::dark(), bamboui_starter::view),
+        Runtime::new(Theme::dark(), scraps_ui_starter::view),
         Renderer::new(shared)?,
     )?;
 

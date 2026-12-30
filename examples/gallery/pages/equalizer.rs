@@ -1,6 +1,6 @@
 //! Minimal, statically linked producer for the versioned native plugin ABI.
 //! The output is an animated primitive list. No extra dylib is needed.
-use bamboui::{
+use scraps_ui::{
     NativeSurface,
     native::{Config, abi::*},
 };
@@ -86,7 +86,7 @@ unsafe extern "C" fn query(_: u32, metadata: *mut bamboo_native_plugin_metadata)
     // SAFETY: the metadata slot and all static strings outlive this callback.
     let m = unsafe { &mut *metadata };
     m.api = &*API;
-    m.id = c"art.bamboui.equalizer".as_ptr();
+    m.id = c"io.github.naieum.scrapsUI.equalizer".as_ptr();
     m.name = c"Equalizer".as_ptr();
     m.supported_modes = BAMBOO_NATIVE_MODE_PRIMITIVES;
     m.flags = BAMBOO_NATIVE_PLUGIN_FLAG_ANIMATED;

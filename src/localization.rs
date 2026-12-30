@@ -1,13 +1,13 @@
 //! Reactive Fluent catalogs and inherited writing direction.
 //!
 //! ```
-//! use bamboui::prelude::*;
+//! use scraps_ui::prelude::*;
 //! let locale = Locale::new("en", "save = Save")?;
 //! locale.add("ar", "save = حفظ")?;
 //! locale.set_language("ar-EG")?;
 //! assert_eq!(locale.tr("save"), "حفظ");
 //! assert_eq!(locale.direction(), Direction::Rtl);
-//! # Ok::<(),bamboui::Error>(())
+//! # Ok::<(),scraps_ui::Error>(())
 //! ```
 use crate::{Element, Result, Runtime, Signal, Ui};
 use anyhow::{Context, bail};

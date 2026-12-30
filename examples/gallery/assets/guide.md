@@ -1,6 +1,6 @@
 # From input to pixels
 
-A BamboUI view is a tree of **Rust values**. Edit this file on the left to see the Markdown renderer update.
+A scrapsUI view is a tree of **Rust values**. Edit this file on the left to see the Markdown renderer update.
 
 ## 1. Build a view
 

@@ -2,11 +2,14 @@
 use serde_json::{Value, json};
 use std::process::{Command, Output};
 
-const BUI: &str = env!("CARGO_BIN_EXE_bui");
+const CLI: &str = env!("CARGO_BIN_EXE_scraps_ui");
 const CARD: &str = "tests/fixtures/card.html";
 
 fn invoke(args: &[&str]) -> Output {
-    Command::new(BUI).args(args).output().expect("start bui")
+    Command::new(CLI)
+        .args(args)
+        .output()
+        .expect("start scraps_ui")
 }
 
 fn success(args: &[&str]) -> String {
@@ -24,11 +27,11 @@ fn catalog_outputs_machine_readable_clips() {
     let list = success(&["catalog"]);
     assert_eq!(
         list.lines().count(),
-        bamboui::Registry::builtins().manifests().count()
+        scraps_ui::Registry::builtins().manifests().count()
     );
     assert!(list.lines().any(|line| line.starts_with("slider ")));
     let ids = success(&["catalog", "--animations"]);
-    assert_eq!(ids.lines().count(), bamboui::animation::PRESETS.len());
+    assert_eq!(ids.lines().count(), scraps_ui::animation::PRESETS.len());
     let id = ids.lines().next().unwrap();
     let source = success(&["catalog", "--animations", id]);
     let clip: Value = serde_json::from_str(&source).unwrap();
@@ -41,7 +44,7 @@ fn catalog_outputs_machine_readable_clips() {
 fn closed_stdout_is_a_normal_exit() {
     let (reader, writer) = std::io::pipe().unwrap();
     drop(reader);
-    let output = Command::new(BUI)
+    let output = Command::new(CLI)
         .args(["catalog", "--animations"])
         .stdout(writer)
         .output()
@@ -53,9 +56,9 @@ fn closed_stdout_is_a_normal_exit() {
 #[test]
 fn port_all_formats_and_refuse_lossy_conversions_in_strict_mode() {
     let json = success(&["port", CARD, "--format", "json", "--strict"]);
-    let doc = bamboui::Document::parse(&json).unwrap();
+    let doc = scraps_ui::Document::parse(&json).unwrap();
     doc.validate().unwrap();
-    assert_eq!(doc.title, "Bamboo & Rust");
+    assert_eq!(doc.title, "scrapsUI & Rust");
     let standalone = success(&["port", CARD]);
     assert!(standalone.contains("App::run("));
     let builder = success(&["port", CARD, "--format", "builder"]);
@@ -100,5 +103,5 @@ fn anim_writes_a_runtime_clip() {
         "--timing",
         "360ms ease both",
     ]);
-    bamboui::Clip::parse(&source).unwrap();
+    scraps_ui::Clip::parse(&source).unwrap();
 }

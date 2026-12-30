@@ -1,5 +1,5 @@
 /* SPDX-License-Identifier: Apache-2.0
- * Optional extensions supplied by the BamboUI Rust implementation.
+ * Optional extensions supplied by scrapsUI, an independent Rust port of BamboUI.
  * All handles are exclusive and thread-affine. Calls may not re-enter a host.
  * Pass NUL-terminated UTF-8 for every input string. Input strings are copied.
  */
@@ -59,4 +59,3 @@ void bamboo_element_destroy(BambooElement *element);
 }
 #endif
 #endif
-

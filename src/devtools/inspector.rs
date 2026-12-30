@@ -540,7 +540,7 @@ pub fn run(mut options: WindowOptions, first: Option<Snapshot>, pipe: bool) -> R
             incoming.replace(Arc::new(read(&input)?));
         } else {
             std::thread::Builder::new()
-                .name("bui-inspector-input".into())
+                .name("scraps_ui-inspector-input".into())
                 .spawn(move || {
                     for line in std::io::stdin().lock().lines().map_while(Result::ok) {
                         match read(&line) {

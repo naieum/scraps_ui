@@ -28,7 +28,7 @@ struct Marker {
 }
 impl Marker {
     fn path(root: &Path, id: &str) -> PathBuf {
-        root.join("bamboui/installed").join(format!("{id}.json"))
+        root.join("scraps_ui/installed").join(format!("{id}.json"))
     }
     fn read(root: &Path, id: &str) -> Result<Option<Self>> {
         ensure!(valid_app_id(id), "invalid app id");

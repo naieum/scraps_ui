@@ -4,12 +4,12 @@
 //! signals outside the view. The panel factory runs only for visible panels.
 //!
 //! ```
-//! use bamboui::prelude::*;
+//! use scraps_ui::prelude::*;
 //! let dock = DockArea::new("project", [("edit","Editor"), ("log","Log")])?;
 //! dock.place("log", "edit", DockPosition::Bottom, 0.3)?;
 //! let ui = Ui::default();
 //! let workspace = dock.element(&ui, |_, id| text(format!("Panel {id}")));
-//! # Ok::<(),bamboui::Error>(())
+//! # Ok::<(),scraps_ui::Error>(())
 //! ```
 mod layout;
 mod view;

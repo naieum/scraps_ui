@@ -100,7 +100,7 @@ impl Terminal {
         };
         let weak = Arc::downgrade(&self.shared);
         std::thread::Builder::new()
-            .name("bamboo-pty-output".into())
+            .name("scraps_ui-pty-output".into())
             .spawn(move || {
                 let mut bytes = [0u8; 16384];
                 loop {
@@ -121,7 +121,7 @@ impl Terminal {
                 }
             })?;
         std::thread::Builder::new()
-            .name("bamboo-pty-input".into())
+            .name("scraps_ui-pty-input".into())
             .spawn(move || {
                 while let Ok(data) = rx.recv() {
                     if writer

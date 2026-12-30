@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::*;
+use scraps_ui::*;
 
 fn pixel(out: &[u8], width: usize, x: usize, y: usize) -> [u8; 4] {
     let i = (y * width + x) * 4;
@@ -25,7 +25,12 @@ fn compositor() -> Result<()> {
         0.,
         Brush::linear(Color::BLACK, Color::WHITE, 90.),
     );
-    c.label(vec2(12., 110.), "BamboUI   •   Ångström", 19., Color::WHITE);
+    c.label(
+        vec2(12., 110.),
+        "scrapsUI   •   Ångström",
+        19.,
+        Color::WHITE,
+    );
     c.scope(|c| {
         c.clip_rounded(Rect::new(260., 110., 50., 40.), [12.; 4]);
         c.rect(Rect::new(240., 100., 100., 60.), 0., 0x345678);
@@ -98,8 +103,8 @@ fn post_processing_and_preset() -> Result<()> {
 #[test]
 #[ignore = "requires WebGPU"]
 fn scene_depth_custom_material_and_instancing() -> Result<()> {
-    use bamboui::scene3d::*;
     use glam::Vec3;
+    use scraps_ui::scene3d::*;
     use std::rc::Rc;
     let mut renderer = Renderer::headless()?;
     let target = renderer.gpu.target(240, 160)?;

@@ -24,21 +24,21 @@ def main():
     dest = ROOT / "dist"
     dest.mkdir(exist_ok=True)
     if not args.artifacts:
-        run("cargo", "build", "--release", "--locked", "-p", "bamboui", "--features", "services,pdf", "--example", "gallery")
-        run("cargo", "build", "--release", "--locked", "-p", "bui")
-        run("cargo", "build", "--release", "--locked", "-p", "bamboui-ffi")
+        run("cargo", "build", "--release", "--locked", "-p", "scraps_ui", "--features", "services,pdf", "--example", "gallery")
+        run("cargo", "build", "--release", "--locked", "-p", "scraps_ui_cli")
+        run("cargo", "build", "--release", "--locked", "-p", "scraps_ui_ffi")
     release = (args.artifacts or ROOT / "target/release").resolve()
     arch = platform.machine()
     target = "aarch64-apple-darwin" if arch == "arm64" else "x86_64-apple-darwin"
     with tempfile.TemporaryDirectory() as tmp:
-        bundle = Path(tmp) / "BamboUI Gallery.app"
-        run(release / "bui", "iconpack", "mac-bundle", "--manifest",
-            ROOT / "examples/gallery/assets/app.bamboo.json",
+        bundle = Path(tmp) / "scrapsUI Gallery.app"
+        run(release / "scraps_ui", "iconpack", "mac-bundle", "--manifest",
+            ROOT / "examples/gallery/assets/app.scraps_ui.json",
             "--binary", release / "examples/gallery", "-o", bundle)
         contents = bundle / "Contents"
         helpers = contents / "MacOS"
-        helper = helpers / "bui"
-        shutil.copyfile(release / "bui", helper)
+        helper = helpers / "scraps_ui"
+        shutil.copyfile(release / "scraps_ui", helper)
         helper.chmod(0o755)
         legal = contents / "Resources/Licenses"
         legal.mkdir()
@@ -53,13 +53,13 @@ def main():
         binary = helpers / info["CFBundleExecutable"]
         run(binary, "--help")
         run(helper, "--version")
-        archive = dest / f"bamboui-gallery-macos-{arch}-{version}.zip"
+        archive = dest / f"scraps_ui_gallery-macos-{arch}-{version}.zip"
         run("ditto", "-c", "-k", "--norsrc", "--keepParent", bundle, archive)
         print(archive)
-        lib = release / "libbamboo.dylib"
+        lib = release / "libscraps_ui_ffi.dylib"
         linked = subprocess.check_output(["otool", "-D", lib], text=True).splitlines()
-        if "@rpath/libbamboo.dylib" not in linked:
-            raise RuntimeError("expected a relocatable libbamboo.dylib")
+        if "@rpath/libscraps_ui_ffi.dylib" not in linked:
+            raise RuntimeError("expected a relocatable libscraps_ui_ffi.dylib")
         run("codesign", "--verify", "--strict", lib)
         package_hosts(Path(tmp), dest, lib, legal,
                       platform="macos", arch=arch, version=version)

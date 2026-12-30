@@ -9,8 +9,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "target" / "book-build"
 SITE = ROOT / "target" / "site"
-REPO = "https://github.com/naieum/bamboui-rs"
-API = "https://naieum.github.io/bamboui-rs/api/bamboui/"
+REPO = "https://github.com/naieum/scraps_ui"
+API = "https://naieum.github.io/scraps_ui/api/scraps_ui/"
 
 
 def repository_link(match):
@@ -31,7 +31,7 @@ def guides(book, output):
     for page in (book / "src").glob("*.md"):
         original = page.read_text(encoding="utf-8")
         content = re.sub(r"\]\(\.\./([^)]+)\)", repository_link, original)
-        content = content.replace(f"]({API})", "](api/bamboui/index.html)")
+        content = content.replace(f"]({API})", "](api/scraps_ui/index.html)")
         if page.name != "SUMMARY.md":
             content = content.replace("](README.md)", "](index.html)")
             content = content.replace("](SUMMARY.md)", f"]({REPO}/blob/main/docs/SUMMARY.md)")
@@ -39,13 +39,13 @@ def guides(book, output):
     subprocess.run(["mdbook", "build", "--dest-dir", output], cwd=book, check=True)
 
     # Keep mdBook's keyboard shortcuts, search and sidebar without duplicating its template.
-    title = '<h1 class="menu-title">BamboUI for Rust</h1>'
+    title = '<h1 class="menu-title">scrapsUI</h1>'
     icon = next(output.glob("favicon*.svg")).name
-    home = ('<a class="menu-title" href="index.html" aria-label="BamboUI for Rust home">'
+    home = ('<a class="menu-title" href="index.html" aria-label="scrapsUI home">'
             f'<img src="{icon}" alt="" width="30" height="30">'
-            '<span>BamboUI <span class="platform">for Rust</span></span></a>')
+            '<span>scrapsUI</span></a>')
     buttons = '<div class="right-buttons">'
-    api = '<a class="api-link" href="api/bamboui/index.html">Rust API</a>'
+    api = '<a class="api-link" href="api/scraps_ui/index.html">Rust API</a>'
     # Current browsers reject mdBook 0.5.4's empty, obsolete unload handler.
     for script in output.glob("book*.js"):
         code = script.read_text(encoding="utf-8")
@@ -86,8 +86,9 @@ DEPENDENCY_DOCS = {
 def rust_reference(output):
     # Keep this target separate so unrelated crates cannot enter the search index.
     # Rustdoc retains removed source pages between builds.
-    subprocess.run(["cargo", "clean", "--doc", "--target-dir", BUILD], cwd=ROOT, check=True)
-    subprocess.run(["cargo", "doc", "--locked", "-p", "bamboui", "--all-features",
+    if (BUILD / "doc").exists():
+        subprocess.run(["cargo", "clean", "--doc", "--target-dir", BUILD], cwd=ROOT, check=True)
+    subprocess.run(["cargo", "doc", "--locked", "-p", "scraps_ui", "--all-features",
                     "--no-deps", "--target-dir", BUILD], cwd=ROOT, check=True)
     shutil.copytree(BUILD / "doc", output, ignore=shutil.ignore_patterns(".*"))
 
@@ -102,16 +103,16 @@ def rust_reference(output):
             page.write_text(clean, encoding="utf-8")
 
     (output / "index.html").write_text(
-        '<!doctype html><html lang="en"><meta charset="utf-8"><title>BamboUI Rust API</title>'
-        '<meta http-equiv="refresh" content="0; url=bamboui/">'
-        '<a href="bamboui/">BamboUI Rust API</a></html>', encoding="utf-8")
+        '<!doctype html><html lang="en"><meta charset="utf-8"><title>scrapsUI Rust API</title>'
+        '<meta http-equiv="refresh" content="0; url=scraps_ui/">'
+        '<a href="scraps_ui/">scrapsUI Rust API</a></html>', encoding="utf-8")
 
 
 def main():
     if not shutil.which("mdbook"):
         raise SystemExit("Install mdBook with cargo install mdbook --locked --version 0.5.4")
-    BUILD.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=BUILD) as tmp:
+    SITE.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=SITE.parent) as tmp:
         public = Path(tmp) / "public"
         guides(Path(tmp) / "book", public)
         rust_reference(public / "api")

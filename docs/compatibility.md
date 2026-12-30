@@ -6,7 +6,7 @@ The comparison point is [Scrakk-Team/BamboUI 0.0.1](https://github.com/Scrakk-Te
 
 | Area | Rust implementation | Migration notes |
 | --- | --- | --- |
-| Distribution | `bamboui` Cargo dependency, optional `bui` and `bamboui-ffi` workspace packages | Use [the Git tag or a local checkout](getting-started.md#create-the-project). |
+| Distribution | `scraps_ui` Cargo dependency, optional `scraps_ui_cli` and `scraps_ui_ffi` workspace packages | Use [the Git tag or a local checkout](getting-started.md#create-the-project). |
 | Views and state | Owned `Element` trees, `Component`, closures, `Signal<T>` and retained per-window state | Port existing C++ views to Rust. The types have separate ownership rules and no shared binary layout. |
 | Desktop windows | [One native event loop for multiple windows](windows.md), window-local runtime and input, shared GPU on compatible displays, [docking and layout restore](workbench.md#docking-and-persistence) | `WindowOptions` adds `maximized` in 0.2. Dock layouts use application panel keys. Window placement on Wayland depends on the compositor. |
 | Layout | Taffy flex, grid and block layout, scrollbars, clipping, transforms, virtualized rows | Float rounding, intrinsic text sizes and line breaks can differ. Stable keys preserve interaction state. |
@@ -14,16 +14,31 @@ The comparison point is [Scrakk-Team/BamboUI 0.0.1](https://github.com/Scrakk-Te
 | Animations | All 116 bundled clips, legacy channels, CSS keyframes, easing, playback controls, scroll and view progress, transitions | Use the manifest ID. CSS values and interpolation follow the supported subset in [animation/css](../src/animation/css). |
 | Drawing | Instanced WGSL UI renderer, dynamic and baked text atlases, images, Canvas2D, custom passes, post effects, shader surfaces and Scene3D | The device layer uses wgpu 30. Dawn handles and private GPU data structures are incompatible. Shaders must match their declared bindings. |
 | Live preview | Rust Cargo builders, HTML and schema 1 documents | A compiler process returns a serialized view. Arbitrary running Rust code, closures and binary plugins cannot be swapped this way. |
-| Inspector | Separate `bui` process, snapshot export, live tree selection, layout view, logging and overlay | F11 and F12 are application shortcuts. A desktop compositor may reserve a shortcut before the window sees it. |
+| Inspector | Separate `scraps_ui` process, snapshot export, live tree selection, layout view, logging and overlay | F11 and F12 are application shortcuts. A desktop compositor may reserve a shortcut before the window sees it. |
 | C interoperability | Callback and document hosts, native surface plugins | See [C and C++ hosts](hosts.md). The CPU readback interface is synchronous. Rust callers can share GPU commands without a CPU copy. |
 
 The [view guide](views.md) maps common C++ concepts to Rust. The [component index](components.md) lists all 39 IDs. The [credits](credits.md) list the assets and manifests from the C++ project. Aurora, Dot Grid, Particles, Waves, Tilted Card, Spotlight Card, Count Up and Shiny Text, as well as several shader presets, use original visuals. Expect different pixels and parameter ranges.
 
 The [Workbench controllers](workbench.md) extend the original catalog. Rust users construct them directly. They have no corresponding numeric C ABI entry, and serialized dock layouts and design projects have their own versioned formats.
 
+## Updating from bamboui 0.3
+
+The Rust port is now **scrapsUI**. Use `scraps_ui` for the repository, Cargo package, Rust imports and CLI. You can still build the [0.3.0 source](https://github.com/naieum/scraps_ui/tree/v0.3.0) with the old names.
+
+1. Replace the old `bamboui` entry under `[dependencies]`. Keep any `features` and `default-features` settings your app needs.
+
+   ```toml
+   scraps_ui = { git = "https://github.com/naieum/scraps_ui", tag = "v0.4.0" }
+   ```
+
+2. Change `bamboui::` to `scraps_ui::` in your Rust files and update feature paths such as `scraps_ui/desktop` in Cargo.toml. Run `cargo check` to refresh your lockfile.
+3. If you use the inspector or live preview, build it with `cargo build --locked -p scraps_ui_cli` in the framework repository. Run `scraps_ui` in place of `bui`. Existing `.bui.json` views still load.
+4. Change the prefix on runtime settings from `BAMBOO_` to `SCRAPS_UI_`. For example, use `SCRAPS_UI_WINDOW_BACKEND=wayland`. See [Arch and Omarchy](arch.md) for the new gallery and inspector window IDs.
+5. For C and C++ hosts, build `scraps_ui_ffi` and [link the new library](hosts.md#run-the-hosts). The original `bamboo_*` function names, layouts and native plugin ABI stay the same.
+
 ## Updating from Rust 0.2
 
-1. Point your Cargo dependency at the updated workspace. If you specified a `0.2` version alongside the path, change it to `0.3`. Regenerate your application’s lockfile with Cargo.
+1. Follow the [0.3 migration steps](#updating-from-bamboui-03) above. If you use a path dependency with a version constraint, update the constraint to `0.4`.
 2. Add an `Event::Access` arm to exhaustive event matches. Custom controls can handle value changes, increments, selection and expansion from assistive technology. See [screen reader integration](workbench.md#screen-readers).
 3. Views that use builders can keep using them. If you construct literal elements or contexts, account for the new accessibility, direction, theme and scrolling fields. The framework supplies the paint, event and motion contexts to callbacks.
 4. Enable `services` for system dialogs, tray and notifications or `pdf` for PDF rendering. Existing document views still use schema 1. The [layout file](workbench.md#docking-and-persistence) is a separate file with its own version.

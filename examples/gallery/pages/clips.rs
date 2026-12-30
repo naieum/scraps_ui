@@ -1,5 +1,5 @@
 use super::*;
-use bamboui::animation::{PRESETS, css::Geometry};
+use scraps_ui::animation::{PRESETS, css::Geometry};
 
 pub fn motion(ui: &Ui) -> Element {
     let t = ui.theme();

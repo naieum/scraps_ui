@@ -1,4 +1,4 @@
-use bamboui::{Gpu, Renderer, Result, TextSystem, gpu, prelude::*, wgpu};
+use scraps_ui::{Gpu, Renderer, Result, TextSystem, gpu, prelude::*, wgpu};
 
 fn panel(_: &mut Ui) -> Element {
     col![
@@ -116,7 +116,7 @@ fn text_and_ime_have_independent_routes() -> Result<()> {
 #[cfg(feature = "desktop")]
 #[test]
 fn winit_input_scales_positions_and_cancels_lost_touches() -> Result<()> {
-    use bamboui::{
+    use scraps_ui::{
         WindowInput,
         winit::{
             dpi::PhysicalPosition,

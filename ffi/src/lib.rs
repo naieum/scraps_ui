@@ -1,8 +1,8 @@
 //! C host ABI from include/bamboo/embedded_c.h. Each host belongs to the thread
 //! that created it. C owns elements until added to a parent or returned by build.
 #![deny(unsafe_op_in_unsafe_fn)]
-use bamboui::anyhow::{Context, ensure};
-use bamboui::prelude::*;
+use scraps_ui::anyhow::{Context, ensure};
+use scraps_ui::prelude::*;
 mod document;
 use std::{
     ffi::{CStr, c_char, c_int, c_void},
@@ -21,12 +21,12 @@ pub type BambooBuildFn = unsafe extern "C" fn(*mut BambooUi, *mut c_void) -> *mu
 
 fn guard<T: Default>(f: impl FnOnce() -> T) -> T {
     catch_unwind(AssertUnwindSafe(f)).unwrap_or_else(|_| {
-        document::error("panic in BamboUI host");
+        document::error("panic in scrapsUI host");
         T::default()
     })
 }
 
-fn checked<T: Default>(f: impl FnOnce() -> bamboui::Result<T>) -> T {
+fn checked<T: Default>(f: impl FnOnce() -> scraps_ui::Result<T>) -> T {
     guard(|| {
         f().unwrap_or_else(|e| {
             document::error(&format!("{e:#}"));
@@ -54,7 +54,7 @@ pub unsafe extern "C" fn bamboo_embedded_create(
                 unsafe { Box::from_raw(root) }.0
             }
         })?;
-        app.runtime.mode = bamboui::UpdateMode::Rebuild;
+        app.runtime.mode = scraps_ui::UpdateMode::Rebuild;
         Ok(Box::into_raw(Box::new(BambooEmbedded {
             app,
             document: None,

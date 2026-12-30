@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{
+use scraps_ui::{
     TextSystem,
     devtools::{Command, Snapshot},
     prelude::*,
@@ -118,7 +118,7 @@ fn host_intercepts_only_the_requests_it_handles() -> Result<()> {
 #[cfg(feature = "desktop")]
 #[test]
 fn separate_panel_sends_real_selection_and_picker_commands() -> Result<()> {
-    use bamboui::devtools::inspector::panel;
+    use scraps_ui::devtools::inspector::panel;
     use std::{cell::RefCell, rc::Rc, sync::Arc};
     let mut host = Runtime::with_text(
         Theme::dark(),
@@ -167,7 +167,7 @@ fn separate_panel_sends_real_selection_and_picker_commands() -> Result<()> {
 #[cfg(feature = "desktop")]
 #[test]
 fn inspector_works_in_a_narrow_hyprland_tile() -> Result<()> {
-    use bamboui::devtools::inspector::panel;
+    use scraps_ui::devtools::inspector::panel;
     use std::{rc::Rc, sync::Arc};
     let mut host = Runtime::with_text(
         Theme::dark(),

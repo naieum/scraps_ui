@@ -1,6 +1,6 @@
-//! Run `bui dev examples/live/builder/Cargo.toml` from the main workspace.
+//! Run `scraps_ui dev examples/live/builder/Cargo.toml` from the main workspace.
 //! Edit this file while the preview is open. The count belongs to the host.
-use bamboui::{Document, Result, ViewNode, document::Action, serde_json::json};
+use scraps_ui::{Document, Result, ViewNode, document::Action, serde_json::json};
 
 fn document() -> Document {
     let button = |name: &str, delta: f64| {

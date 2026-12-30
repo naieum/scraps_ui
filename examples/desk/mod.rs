@@ -1,6 +1,6 @@
 //! Shared by the standalone example and the bundled gallery.
 use anyhow::{Context, Result, ensure};
-use bamboui::{components::contextmenu::popup, prelude::*};
+use scraps_ui::{components::contextmenu::popup, prelude::*};
 use std::{
     cell::Cell,
     path::{Path, PathBuf},
@@ -265,7 +265,7 @@ impl Desk {
                         .text_color(t.fg_muted)
                         .flex_1()
                         .ellipsis(),
-                    text("BamboUI  /  Rust")
+                    text("scrapsUI  /  Rust")
                         .text_size(12.)
                         .weight(550)
                         .text_color(t.fg_muted)
@@ -397,8 +397,8 @@ fn tool(label: &str, t: Theme, accent: bool) -> Element {
     })
 }
 pub fn options() -> Result<WindowOptions> {
-    let mut o = WindowOptions::new("BamboUI Workbench", 1240, 804);
-    o.app_id = Some("art.bamboui.RustGallery".into());
+    let mut o = WindowOptions::new("scrapsUI Workbench", 1240, 804);
+    o.app_id = Some("io.github.naieum.scrapsUI.Gallery".into());
     o.wm_class = o.app_id.clone();
     o.min_size = Some([220, 240]);
     o.icon = Some(Image::decode(include_bytes!("../gallery/assets/icon.png"))?);
@@ -519,7 +519,7 @@ fn render(
     only: Option<&str>,
 ) -> Result<()> {
     std::fs::create_dir_all(dir)?;
-    let mut host = Embedded::new(desk.runtime(t), bamboui::Renderer::headless()?)?;
+    let mut host = Embedded::new(desk.runtime(t), scraps_ui::Renderer::headless()?)?;
     let (w, h) = (opts.width, opts.height);
     let mut time = 0.;
     for id in std::iter::once("workspace").chain(PANELS.iter().map(|p| p.0)) {

@@ -1,10 +1,10 @@
 use crate::port::{Gap, property};
 use anyhow::{Context, Result, ensure};
-use bamboui::animation::{
+use scraper::{ElementRef, Selector};
+use scraps_ui::animation::{
     Clip,
     css::{Value, split},
 };
-use scraper::{ElementRef, Selector};
 use serde_json::{Value as Json, json};
 use std::collections::BTreeMap;
 pub type Style = BTreeMap<String, String>;

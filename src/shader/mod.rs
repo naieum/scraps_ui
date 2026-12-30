@@ -599,7 +599,7 @@ mod tests {
             let second = draw(&gpu, &target, &s, 1.4)?;
             assert!(!(first == second), "{name} is static");
             assert!(second.as_chunks::<4>().0.iter().all(|c| c[3] == 255));
-            if let Ok(dir) = std::env::var("BAMBOO_CAPTURE") {
+            if let Ok(dir) = std::env::var("SCRAPS_UI_CAPTURE") {
                 target.save(&gpu, format!("{dir}/{name}.png"))?;
             }
             s.reset_state();

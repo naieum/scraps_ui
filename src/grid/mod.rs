@@ -1,13 +1,13 @@
 //! Editable flat tables and tree grids with stable row IDs.
 //!
 //! ```
-//! use bamboui::prelude::*;
+//! use scraps_ui::prelude::*;
 //! let grid = DataGrid::new("items",
 //!     [GridColumn::new("Item", 220.), GridColumn::new("Units", 100.).numeric().editable()],
 //!     [GridRow::new("part", ["Washer","12"]), GridRow::new("nut", ["Nut","4"])])?;
 //! grid.sort_by(1, GridSort::Ascending)?;
 //! assert_eq!(grid.row_at(0).as_deref(), Some("nut"));
-//! # Ok::<(),bamboui::Error>(())
+//! # Ok::<(),scraps_ui::Error>(())
 //! ```
 mod model;
 mod view;

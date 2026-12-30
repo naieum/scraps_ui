@@ -1,5 +1,5 @@
 use super::*;
-use bamboui::shader::{HEADER, Preset};
+use scraps_ui::shader::{HEADER, Preset};
 use serde_json::{Value, json};
 
 const COLORS: [(&str, [u32; 3]); 5] = [

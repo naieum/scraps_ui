@@ -1,8 +1,10 @@
-# BamboUI for Rust
+# scrapsUI
 
-BamboUI is a native UI framework for Rust. The `bamboui` crate handles layout, text, input and rendering with `wgpu`. You can let it open windows or draw into a texture your app owns.
+scrapsUI is an independent Rust port of [BamboUI](https://bamboui.art/), the C++ UI framework by [Scrakk-Team and the BamboUI contributors](https://github.com/Scrakk-Team/bamboui).
 
-[Build a counter](getting-started.md) with Cargo, or [run the examples](examples.md) from the repository. The [Rust API reference](https://naieum.github.io/bamboui-rs/api/bamboui/) lists the types, methods and feature flags.
+The `scraps_ui` crate handles layout, text, input and rendering with `wgpu`. You can let it open windows or draw into a texture your app owns.
+
+[Build a counter](getting-started.md) with Cargo, or [run the examples](examples.md) from the repository. The [Rust API reference](https://naieum.github.io/scraps_ui/api/scraps_ui/) lists the types, methods and feature flags.
 
 [![A shader preview with controls for color, motion and film grain](images/studio.png)](examples.md#gallery)
 
@@ -10,7 +12,7 @@ BamboUI is a native UI framework for Rust. The `bamboui` crate handles layout, t
 
 | I want to | Start with |
 | --- | --- |
-| Add BamboUI to a Rust app | [Cargo setup and a first test](getting-started.md) |
+| Add scrapsUI to a Rust app | [Cargo setup and a first test](getting-started.md) |
 | Make a reusable view or port a C++ view | [Components, state and events](views.md) |
 | Find a control by name | [Component index](components.md) |
 | Share data between windows | [Multiple native windows](windows.md) |
@@ -32,13 +34,12 @@ BamboUI is a native UI framework for Rust. The `bamboui` crate handles layout, t
 - [Arch Linux and Omarchy](arch.md)
 - [macOS and Metal](macos.md)
 - [Windows and Direct3D 12](windows-platform.md)
-- [Inspector, live reload and the `bui` CLI](tools.md)
+- [Inspector, live reload and the `scraps_ui` CLI](tools.md)
 - [Tests, benchmarks and packaging](testing.md)
 
 ## Compare implementations
 
-This is an independent port of [BamboUI for C++](https://github.com/Scrakk-Team/bamboui). The Rust API is still changing.
-
+- [Update from `bamboui` 0.3](compatibility.md#updating-from-bamboui-03)
 - [Differences from the C++ framework](compatibility.md)
-- [Comparison with Raven](raven.md)
+- [Comparison with Oscar Soirey’s Raven](raven.md)
 - [Credits and licenses](credits.md)

@@ -18,23 +18,23 @@ Use Rust 1.96 or newer and a native linker. To open a window, you also need a de
    cd counter
    ```
 
-3. Add BamboUI from GitHub.
+3. Add scrapsUI from GitHub.
 
    ```sh
-   cargo add bamboui --git https://github.com/naieum/bamboui-rs --tag v0.3.0
+   cargo add scraps_ui --git https://github.com/naieum/scraps_ui --tag v0.4.0
    ```
 
-If you keep a local checkout next to `counter`, you can use `cargo add --path ../bamboui-rs` for step 3 instead.
+If you keep a local checkout next to `counter`, you can use `cargo add --path ../scraps_ui` for step 3 instead.
 
 ## Write the view
 
 Replace `src/main.rs` with this file.
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn main() -> bamboui::Result<()> {
-    bamboui::run("Counter", counter)
+fn main() -> scraps_ui::Result<()> {
+    scraps_ui::run("Counter", counter)
 }
 
 fn counter(ui: &mut Ui) -> Element {
@@ -59,7 +59,7 @@ fn counter(ui: &mut Ui) -> Element {
 }
 
 #[test]
-fn add_then_reset() -> bamboui::Result<()> {
+fn add_then_reset() -> scraps_ui::Result<()> {
     let mut app = Runtime::new(Theme::dark(), counter);
     let size = vec2(480., 320.);
     app.frame(size, 1., 0.)?;
@@ -74,7 +74,7 @@ fn add_then_reset() -> bamboui::Result<()> {
 }
 ```
 
-`bamboui::run` opens the window and calls `counter` to build its contents. The outer `col!` puts the label above the buttons. The inner `row!` puts the buttons side by side.
+`scraps_ui::run` opens the window and calls `counter` to build its contents. The outer `col!` puts the label above the buttons. The inner `row!` puts the buttons side by side.
 
 ## Run the app
 

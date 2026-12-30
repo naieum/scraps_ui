@@ -1,5 +1,5 @@
 [package]
-name = "bamboui-starter"
+name = "scraps_ui_starter"
 version = "0.1.0"
 edition = "2024"
 publish = false
@@ -9,10 +9,10 @@ publish = false
 
 [features]
 default = ["desktop"]
-desktop = ["bamboui/desktop"]
+desktop = ["scraps_ui/desktop"]
 
 [dependencies]
-bamboui = { path = "../..", default-features = false }
+scraps_ui = { path = "../..", default-features = false }
 
 [[bin]]
 name = "counter"

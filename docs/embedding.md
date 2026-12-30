@@ -1,8 +1,8 @@
-# Embed BamboUI in a Rust host
+# Embed scrapsUI in a Rust host
 
 Use the crate directly. There are three useful boundaries.
 
-| Host already owns | BamboUI side |
+| Host already owns | scrapsUI side |
 | --- | --- |
 | An event loop | `Runtime` plus `WindowInput`. Use `WindowRenderer::attach` to create the first surface and `WindowRenderer::attach_with_gpu` to share the device with additional windows. |
 | A wgpu 30 device and frame encoder | `Gpu::from_device`, `Renderer::new`, `Embedded::new` and `encode_overlay` |
@@ -15,7 +15,7 @@ For a framework-owned event loop, see [multiple native windows](windows.md). If 
 Use the crate's `wgpu` re-export or the same major version in the host. Clone the handles from one instance, adapter, device and queue. Handles from a different device cannot share GPU resources. Create the renderer once, outside the frame loop.
 
 ```rust
-use bamboui::{Gpu, Renderer, Result, prelude::*, wgpu};
+use scraps_ui::{Gpu, Renderer, Result, prelude::*, wgpu};
 
 fn attach(instance: &wgpu::Instance, adapter: &wgpu::Adapter,
           device: &wgpu::Device, queue: &wgpu::Queue) -> Result<Embedded> {
@@ -61,7 +61,7 @@ Reserve consumed input for the UI. Continue forwarding pointer releases, focus c
 Without winit, send `Input` values to `Runtime::handle_at` directly. Use logical pointer and wheel coordinates. For keyboard input, send the key first and use `runtime.key_handled()` before injecting printable text from that key. A composition uses `Input::Preedit` followed by `Input::Commit`. Send `Input::Focused(false)` on focus loss so pressed state and capture clear.
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let flag = Signal::new(false);
 let button_flag = flag.clone();
@@ -75,7 +75,7 @@ assert!(rt.wants_pointer_input());
 rt.handle_at(Input::Mouse(Button::Primary, true), 0.02);
 rt.handle_at(Input::Mouse(Button::Primary, false), 0.03);
 assert!(flag.get());
-# Ok::<(), bamboui::Error>(())
+# Ok::<(), scraps_ui::Error>(())
 ```
 
 - Drain `runtime.requests()` after input and frames. Honor `Copy` and `Paste` through your clipboard service, supplying `Input::Paste` for the result. Route window, cursor, link and application messages according to host policy. `runtime.on_request` can consume selected messages before they reach the host.
@@ -86,14 +86,14 @@ assert!(flag.get());
 ## Export a PNG
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 let mut app = Embedded::offscreen(Theme::light(), |ui| {
     col![primary("Export", ui.theme())].center()
 })?;
 app.scale = 2.;
 app.save(800, 500, 0., "export.png")?;
-# Ok::<(), bamboui::Error>(())
+# Ok::<(), scraps_ui::Error>(())
 ```
 
 This renders a 400 × 250 logical view to 800 × 500 physical pixels. `render_at` returns tightly packed, top-down premultiplied RGBA8. `save` converts to straight alpha for image files. Readback waits for the GPU. For live display use a view on the GPU to avoid that wait.
@@ -105,7 +105,7 @@ A Rust-only custom pass can implement `gpu::GpuSurface`. A trusted existing nati
 Read the safety contracts on both functions. Use the matching ABI version, pointers and lifetimes. Keep callbacks valid until the instance and any producer work have stopped. Never load a binary path supplied by untrusted document data.
 
 ```rust
-use bamboui::{Result, native::{Config, NativeSurface}};
+use scraps_ui::{Result, native::{Config, NativeSurface}};
 
 /// # Safety
 /// The library must be trusted and implement the bundled ABI.
@@ -117,6 +117,6 @@ unsafe fn mount(path: &std::path::Path) -> Result<NativeSurface> {
 
 The four modes are pixels, primitives, GPU commands and shared textures. Check `metadata()`, `mode()` and `last_error()`. Platform import details are in [compatibility](compatibility.md). A shared frame can use a host-provided importer or pixel fallback. [The gallery equalizer](../examples/gallery/pages/equalizer.rs) shows a statically linked Rust producer.
 
-For a C caller, build `cargo build -p bamboui-ffi` and use [embedded_c.h](../include/bamboo/embedded_c.h). [The C test](../ffi/tests/embedded.c) shows ownership transfer of elements, stride and destruction. The wrapper is a separate workspace package. It has a small element API and a synchronous readback path.
+For a C caller, build `cargo build -p scraps_ui_ffi` and use [embedded_c.h](../include/bamboo/embedded_c.h). [The C test](../ffi/tests/embedded.c) shows ownership transfer of elements, stride and destruction. The wrapper is a separate workspace package. It has a small element API and a synchronous readback path.
 
-The optional extensions in [embedded_rust.h](../include/bamboo/embedded_rust.h) let C and C++ hosts load documents, exchange state and send input. See [the C and C++ guide](hosts.md) for a runnable example. Rust hosts get the full API from `bamboui` directly.
+The optional extensions in [embedded_rust.h](../include/bamboo/embedded_rust.h) let C and C++ hosts load documents, exchange state and send input. See [the C and C++ guide](hosts.md) for a runnable example. Rust hosts get the full API from `scraps_ui` directly.

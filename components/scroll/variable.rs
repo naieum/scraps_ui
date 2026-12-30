@@ -9,7 +9,7 @@ use std::{
 /// Scroll a column of variable-height Rust views. The row function only runs
 /// for the viewport plus the prefetch margin. Supply a stable key per list.
 ///
-///     use bamboui::prelude::*;
+///     use scraps_ui::prelude::*;
 ///     fn list(ui:&Ui)->Element{
 ///         VirtualColumn::new("files",10_000,32.).overscan(160.)
 ///             .element(ui,|i|text(format!("File {i}")).py(6.))

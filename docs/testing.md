@@ -9,8 +9,8 @@ cargo fmt --all -- --check
 rustfmt --edition 2024 --check components/*/mod.rs
 cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
 cargo test --locked --workspace
-cargo test --locked -p bamboui --no-default-features
-cargo test --locked -p bamboui --doc --all-features
+cargo test --locked -p scraps_ui --no-default-features
+cargo test --locked -p scraps_ui --doc --all-features
 cargo test --locked --example gallery
 cargo test --locked --example workbench --features pdf,services
 RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps --all-features
@@ -22,7 +22,7 @@ Cargo tests compile the Rust snippets in the public guides via [lib.rs](../src/l
 ```bash
 cargo test --locked --manifest-path examples/starter/Cargo.toml
 cargo run --locked --manifest-path examples/live/builder/Cargo.toml > target/preview.json
-cargo run --locked -p bui -- inspect target/preview.json
+cargo run --locked -p scraps_ui_cli -- inspect target/preview.json
 cargo test --locked --test reload -- --ignored
 ```
 
@@ -31,7 +31,7 @@ cargo test --locked --test reload -- --ignored
 With a WebGPU adapter, including a compatible software Vulkan driver in CI, run
 
 ```bash
-cargo test --locked -p bamboui --all-features --lib --test gpu --test pipeline --test catalog --test embedding -- --include-ignored --skip private_bus_roundtrip --test-threads=1
+cargo test --locked -p scraps_ui --all-features --lib --test gpu --test pipeline --test catalog --test embedding -- --include-ignored --skip private_bus_roundtrip --test-threads=1
 cargo run --locked --example gallery -- --capture target/gallery
 cargo run --locked --example gallery -- --size 488x360 --scale 2 --capture target/tile
 cargo run --locked --example gallery -- --light --size 320x280 --capture target/compact
@@ -43,7 +43,7 @@ Gallery captures use fixed animation times. Rasterization, font fallback and dis
 
 ```bash
 # On a desktop
-cargo build --locked -p bui
+cargo build --locked -p scraps_ui_cli
 cargo run --locked --example gallery -- --screenshot target/window.png
 cargo run --locked --manifest-path examples/starter/Cargo.toml --bin counter -- target/counter.png
 # Windowless host-owned render path
@@ -97,7 +97,7 @@ python3 scripts/test-linux-services.py target/debug/examples/gallery
 
 It uses its own X display, accessibility registry, home directory and D-Bus session. It checks window actions over AT-SPI and supplies test endpoints for the notification, tray and file chooser interfaces. It does not send alerts to your desktop. This checks the service protocols. Use an interactive screen reader and your desktop’s providers to evaluate the spoken experience and system presentation.
 
-Set `BAMBOO_TEST_DIALOG=1` with Zenity and xdotool installed to exercise the actual Linux message dialog. The test waits for it to appear on the private display, sends Return and checks the callback in the accessibility tree. For slow virtual machines increase `BAMBOO_TEST_TIMEOUT` in seconds.
+Set `SCRAPS_UI_TEST_DIALOG=1` with Zenity and xdotool installed to exercise the actual Linux message dialog. The test waits for it to appear on the private display, sends Return and checks the callback in the accessibility tree. For slow virtual machines increase `SCRAPS_UI_TEST_TIMEOUT` in seconds.
 
 The Linux test also invokes **Detach Records** and **Dock** over AT-SPI. On Windows, [test-windows-access.ps1](../scripts/test-windows-access.ps1) exercises button names, theme switching and docking through UI Automation. Run it against a gallery executable using the [PowerShell commands](windows-platform.md#repeat-the-checks). These integration checks cover the accessible controls and their actions. Listening to screen-reader output and reviewing the reading order still require a manual check.
 
@@ -107,7 +107,7 @@ On macOS, run [`scripts/test-macos-access.sh`](../scripts/test-macos-access.sh) 
 
 ```bash
 # macOS and Linux, requires C11 and C++17 compilers
-cargo build --locked -p bamboui-ffi
+cargo build --locked -p scraps_ui_ffi
 scripts/test-hosts.sh target/debug target/hosts
 # Adds a C++20 plugin and, on macOS, an IOSurface fixture
 scripts/test-native.sh
@@ -129,7 +129,7 @@ cargo test --locked --test native egl_image_and_fence -- --ignored
 The clipboard test **overwrites clipboard contents**. Only run it in a disposable Wayland session with `wl-copy` and `wl-paste` and a compositor that supports the data control protocol.
 
 ```bash
-env -u DISPLAY BAMBOO_TEST_CLIPBOARD=1 cargo test --locked --test desktop wayland_clipboard_interoperates -- --ignored
+env -u DISPLAY SCRAPS_UI_TEST_CLIPBOARD=1 cargo test --locked --test desktop wayland_clipboard_interoperates -- --ignored
 ```
 
 ## Performance
@@ -152,7 +152,7 @@ One local Apple M1 Pro run with 180 samples gave the following times in microsec
 | Rebuild the view | 1,557 | 1,758 |
 | Change all heights and wait for Metal completion | 2,737 | 3,252 |
 
-The last GPU sample recorded 851 display commands and 1,026 instances in one draw and one render pass. It waited for device completion after submission. There is no swapchain, window presentation or image readback in this benchmark. Custom surfaces, textures and isolated filters can increase the draw and pass counts. For a desktop run use `BAMBOO_BENCH=1` to inspect presentation and renderer counters.
+The last GPU sample recorded 851 display commands and 1,026 instances in one draw and one render pass. It waited for device completion after submission. There is no swapchain, window presentation or image readback in this benchmark. Custom surfaces, textures and isolated filters can increase the draw and pass counts. For a desktop run use `SCRAPS_UI_BENCH=1` to inspect presentation and renderer counters.
 
 ## Build the guides and Rust API
 
@@ -184,8 +184,8 @@ To add a guide, include it in [SUMMARY.md](SUMMARY.md). For a page with Rust sni
 ## Packaging checks
 
 ```bash
-cargo package --locked -p bamboui --allow-dirty
-cargo package --list -p bamboui --allow-dirty
+cargo package --locked -p scraps_ui --allow-dirty
+cargo package --list -p scraps_ui --allow-dirty
 ```
 
 Cargo packages the Rust library, build script and embedded assets. The CLI, FFI library and independent Cargo examples need the source workspace. Extract a local `.crate` with `tar -xzf` and point your Cargo path dependency at the directory that contains `Cargo.toml`.
@@ -194,7 +194,7 @@ If the distribution includes `SHA256SUMS`, run `sha256sum -c SHA256SUMS` or `sha
 
 The packaging scripts use Python 3, Cargo and the workspace lockfile. They write to `dist` locally.
 
-- Run `python3 scripts/package-source.py` to verify the library package, check the independent Cargo manifests and build both `bamboui-rs.zip` and the `.crate`. The script includes local edits in the source directories. Review those changes before distributing either file.
+- Run `python3 scripts/package-source.py` to verify the library package, check the independent Cargo manifests and build both `scraps_ui.zip` and the `.crate`. The script includes local edits in the source directories. Review those changes before distributing either file.
 - Run `python3 scripts/package-linux.py` on x86-64 Linux for the gallery, PKGBUILD and host library archive.
 - On macOS, `python3 scripts/package-macos.py` builds the gallery and inspector. It applies and verifies an ad-hoc signature without a signing identity or network timestamp. It archives the app and packages the C and C++ library and examples.
 - With the 64-bit Windows GNU toolchain, `python scripts/package-windows.py` creates a portable gallery and host library zip. It checks the DLL exports against both public headers and includes the matching import library.

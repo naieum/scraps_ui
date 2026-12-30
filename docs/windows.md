@@ -10,7 +10,7 @@ cargo run --locked --example gallery -- --page editor
 cargo run --locked --example workbench --features services,pdf -- --layout target/layout.json
 ```
 
-The [poster example](../examples/window_demo/mod.rs) opens settings and a live preview. Edit the title, move the sun or turn on the [night sky](images/windows-night.png). Close either window and use the other to bring it back. With a packaged gallery, run `bamboui-gallery --windows` on Linux or pass `--windows` to the macOS executable.
+The [poster example](../examples/window_demo/mod.rs) opens settings and a live preview. Edit the title, move the sun or turn on the [night sky](images/windows-night.png). Close either window and use the other to bring it back. With a packaged gallery, run `scraps_ui_gallery --windows` on Linux or pass `--windows` to the macOS executable.
 
 [The same two windows in Hyprland](images/omarchy-windows.png) fit side by side at 237 × 360 logical units each.
 
@@ -39,9 +39,9 @@ Drag a tab to the center of a panel to group the tabs, or to an edge to split th
 This is a complete Rust app using the default Cargo features. Keep the signal outside both views to share it. A `ui.signal("name", initial)` inside a view instead belongs to that window, even if another window uses the same key.
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn main() -> bamboui::Result<()> {
+fn main() -> scraps_ui::Result<()> {
     App::run_windows(|app| {
         let title = Signal::new(String::from("Sierra Nevada"));
         let preview = title.clone();
@@ -62,7 +62,7 @@ fn main() -> bamboui::Result<()> {
 Keep one `EditorSession` alongside the document’s `Signal<String>`. Build the editor in the original **or** the detached view with the same pair. The signal holds the current text. The session holds the edit history and selection. When showing two simultaneous views of one file, use separate sessions if each needs an independent cursor.
 
 ```rust
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
 #[derive(Clone, Default)]
 struct DocumentTab {
@@ -84,13 +84,13 @@ Pointer capture, focus and in-progress IME composition belong to each mounted ed
 
 ## Open during an event
 
-Existing `bamboui::run` and `App::run` applications use the same host. Use `ctx.open_window(...)` for a fresh sibling. Use a stable key and `open_or_focus` for tools that should only appear once. Repeat requests also find a window waiting for its first frame.
+Existing `scraps_ui::run` and `App::run` applications use the same host. Use `ctx.open_window(...)` for a fresh sibling. Use a stable key and `open_or_focus` for tools that should only appear once. Repeat requests also find a window waiting for its first frame.
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn main() -> bamboui::Result<()> {
-    bamboui::run("Notebook", |ui| {
+fn main() -> scraps_ui::Result<()> {
+    scraps_ui::run("Notebook", |ui| {
         col![
             primary("New document", ui.theme()).on_click(|ctx| {
                 if let Err(error) = ctx.open_window("Untitled", |ui| {
@@ -125,9 +125,9 @@ fn main() -> bamboui::Result<()> {
 Use `open_runtime` to set a custom theme, shortcuts or a close handler before the first frame. Use `Runtime::shortcut_once` for window commands so holding a key cannot create several windows. The third argument to shortcut handlers indicates whether a text editor has focus. A consumed `Request::Close` keeps the window open whether the request came from the title bar, `WindowHandle::close` or `WindowManager::close_all`.
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn main() -> bamboui::Result<()> {
+fn main() -> scraps_ui::Result<()> {
     App::run_windows(|app| {
         let mut rt = Runtime::new(Theme::dark(), |ui| {
             let confirm = ui.signal("confirm", false);

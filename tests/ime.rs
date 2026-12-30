@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{
+use scraps_ui::{
     EditBuffer, ImeConfig, Selection, TextSystem,
     ime::{FakeIme, Surrounding},
     prelude::*,
@@ -14,15 +14,15 @@ fn config_is_strict_and_overrides_are_transactional() -> Result<()> {
     assert!(!c.preedit.visible);
     assert!(c.preedit.underline);
     c.apply_overrides(|k| match k {
-        "BAMBOO_IME_PREEDIT_VISIBLE" => Some("on".into()),
-        "BAMBOO_IME_MAX_SURROUNDING_CHARS" => Some("22".into()),
+        "SCRAPS_UI_IME_PREEDIT_VISIBLE" => Some("on".into()),
+        "SCRAPS_UI_IME_MAX_SURROUNDING_CHARS" => Some("22".into()),
         _ => None,
     })?;
     assert_eq!(c.max_surrounding_chars, 22);
     assert!(c.preedit.visible);
     let old = c.clone();
     assert!(
-        c.apply_overrides(|k| (k == "BAMBOO_IME_IBUS_CALL_TIMEOUT_MS").then(|| "0".into()))
+        c.apply_overrides(|k| (k == "SCRAPS_UI_IME_IBUS_CALL_TIMEOUT_MS").then(|| "0".into()))
             .is_err()
     );
     assert_eq!(c, old);

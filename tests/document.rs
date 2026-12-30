@@ -1,11 +1,11 @@
-use bamboui::{
+use scraps_ui::{
     TextSystem,
     document::Action,
     prelude::*,
     serde_json::{Value, json},
 };
 
-fn mount(doc: &Document) -> bamboui::Result<Runtime> {
+fn mount(doc: &Document) -> scraps_ui::Result<Runtime> {
     doc.validate()?;
     let doc = doc.clone();
     let mut rt = Runtime::with_text(
@@ -18,7 +18,7 @@ fn mount(doc: &Document) -> bamboui::Result<Runtime> {
 }
 
 #[test]
-fn form_edits_and_external_resets_share_the_same_value() -> bamboui::Result<()> {
+fn form_edits_and_external_resets_share_the_same_value() -> scraps_ui::Result<()> {
     let doc = Document {
         state: [("name".to_owned(), json!("Ada"))].into(),
         root: ViewNode::new("col")
@@ -68,7 +68,8 @@ fn form_edits_and_external_resets_share_the_same_value() -> bamboui::Result<()> 
 }
 
 #[test]
-fn bound_controls_follow_the_model_and_unbound_controls_keep_local_edits() -> bamboui::Result<()> {
+fn bound_controls_follow_the_model_and_unbound_controls_keep_local_edits() -> scraps_ui::Result<()>
+{
     let doc = Document {
         state: [
             ("flag".into(), json!(true)),

@@ -12,17 +12,17 @@ case "$(uname -s)" in
   *) echo "This test runner supports macOS and Linux." >&2; exit 2 ;;
 esac
 
-cargo build --locked -p bamboui-ffi
+cargo build --locked -p scraps_ui_ffi
 scripts/test-hosts.sh "$CARGO_TARGET_DIR/debug" "$out"
 
-export BAMBOO_TEST_PLUGIN="$out/test_plugin.$ext"
-"${CXX:-c++}" -std=c++20 -fPIC "$shared" -Iinclude ffi/tests/native_surface_plugin.cpp -o "$BAMBOO_TEST_PLUGIN"
+export SCRAPS_UI_TEST_PLUGIN="$out/test_plugin.$ext"
+"${CXX:-c++}" -std=c++20 -fPIC "$shared" -Iinclude ffi/tests/native_surface_plugin.cpp -o "$SCRAPS_UI_TEST_PLUGIN"
 if [[ "$ext" == dylib ]]; then
-    export BAMBOO_IOSURFACE_TEST_PLUGIN="$out/iosurface.dylib"
+    export SCRAPS_UI_IOSURFACE_TEST_PLUGIN="$out/iosurface.dylib"
     "${CC:-cc}" -std=c11 -fPIC "$shared" -Iinclude ffi/tests/iosurface.c \
-        -framework CoreFoundation -framework IOSurface -o "$BAMBOO_IOSURFACE_TEST_PLUGIN"
+        -framework CoreFoundation -framework IOSurface -o "$SCRAPS_UI_IOSURFACE_TEST_PLUGIN"
 fi
 # Hardware-specific DMA-BUF and EGL tests have separate prerequisites.
-cargo test --locked -p bamboui --test native -- \
+cargo test --locked -p scraps_ui --test native -- \
     --include-ignored --test-threads=1 --skip vulkan_dma_buf --skip egl_image_and_fence
 

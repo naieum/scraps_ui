@@ -1,8 +1,8 @@
 use super::*;
-use bamboui::scene3d::{
+use glam::{Vec3, vec3};
+use scraps_ui::scene3d::{
     Camera, Light, Material, Mesh, SceneObject, SceneSurface, Transform, Vertex,
 };
-use glam::{Vec3, vec3};
 use std::{f32::consts::TAU, sync::Arc};
 
 fn path(t: f32) -> Vec3 {

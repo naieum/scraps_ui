@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{
+use scraps_ui::{
     TextSystem,
     prelude::*,
     terminal::{self, vt100},

@@ -1,4 +1,4 @@
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 fn view(ui: &mut Ui) -> Element {
     let t = ui.theme();
     let count = ui.signal("presses", 0);
@@ -6,7 +6,7 @@ fn view(ui: &mut Ui) -> Element {
         .bg(t.bg)
         .center()
         .gap(18.)
-        .child(text("Hello, BamboUI").text_size(30.).bold())
+        .child(text("Hello, scrapsUI").text_size(30.).bold())
         .child(
             row()
                 .items_center()
@@ -27,7 +27,8 @@ fn view(ui: &mut Ui) -> Element {
         )
 }
 fn main() -> anyhow::Result<()> {
-    let mut options = WindowOptions::new("BamboUI • Rust", 540, 360).app_id("art.bamboui.Hello");
+    let mut options =
+        WindowOptions::new("scrapsUI • Rust", 540, 360).app_id("io.github.naieum.scrapsUI.Hello");
     if let Some(path) = std::env::args_os().nth(1) {
         options.exit_after_frames = Some(3);
         options.screenshot = Some(path.into());

@@ -120,7 +120,7 @@ impl LiveView {
         let worker = view.clone();
         let mut last = stamp(&paths);
         thread::Builder::new()
-            .name("bamboo-view-reload".into())
+            .name("scraps_ui-view-reload".into())
             .spawn(move || {
                 let mut first = true;
                 loop {

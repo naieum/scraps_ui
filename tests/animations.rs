@@ -1,5 +1,5 @@
 use anyhow::{Context, Result};
-use bamboui::{
+use scraps_ui::{
     TextSystem,
     animation::{
         css::{Geometry, Value},

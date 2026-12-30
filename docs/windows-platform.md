@@ -2,7 +2,7 @@
 
 ## Run from source
 
-Use 64-bit Windows, Rust 1.96 or newer, a native linker and a Direct3D 12 adapter. To add BamboUI to an existing application, see [Cargo setup](getting-started.md). To run the examples, open PowerShell in the repository and choose a command.
+Use 64-bit Windows, Rust 1.96 or newer, a native linker and a Direct3D 12 adapter. To add scrapsUI to an existing application, see [Cargo setup](getting-started.md). To run the examples, open PowerShell in the repository and choose a command.
 
 ```powershell
 cargo run --locked --example windows
@@ -10,7 +10,7 @@ cargo run --locked --example gallery --features services,pdf
 cargo run --locked --example workbench --features services,pdf -- --layout target\layout.json
 ```
 
-The first command opens the poster editor and a preview. The second opens the gallery. For the F12 inspector, build `bui` with `cargo build --locked -p bui` first.
+The first command opens the poster editor and a preview. The second opens the gallery. For the F12 inspector, build `scraps_ui` with `cargo build --locked -p scraps_ui_cli` first.
 
 ## Try two windows in Workbench
 
@@ -24,37 +24,39 @@ The first command opens the poster editor and a preview. The second opens the ga
 
 ## Run a local archive
 
-The repository contains source code. If you [build the Windows archives](#package-a-local-build), extract `bamboui-gallery-windows-x86_64-0.3.0.zip` from `dist`. This build has no code signature. Keep `bui.exe` next to `bamboui-gallery.exe` for the inspector.
+The repository contains source code. If you [build the Windows archives](#package-a-local-build), extract `scraps_ui_gallery-windows-x86_64-0.4.0.zip` from `dist`. This build has no code signature. Keep `scraps_ui.exe` next to `scraps_ui_gallery.exe` for the inspector.
 
 Run one command at a time from the extracted directory. The Workbench example needs write access to save `layout.json`.
 
 ```powershell
-.\bamboui-gallery.exe --workbench --layout .\layout.json
-.\bamboui-gallery.exe --windows
-.\bamboui-gallery.exe --page editor
+.\scraps_ui_gallery.exe --workbench --layout .\layout.json
+.\scraps_ui_gallery.exe --windows
+.\scraps_ui_gallery.exe --page editor
 ```
 
-For [C and C++ hosts](hosts.md#run-the-hosts), use `bamboui-hosts-windows-x86_64-0.3.0.zip`. Put `bamboo.dll` beside your executable. Your application owns the windows.
+For [C and C++ hosts](hosts.md#run-the-hosts), use `scraps_ui_hosts-windows-x86_64-0.4.0.zip`. Put `scraps_ui_ffi.dll` beside your executable. Your application owns the windows.
 
 ## Presentation
 
-BamboUI uses Direct3D 12 by default for its own Windows devices. A host that supplies an existing `wgpu` device controls its own backend. The `WGPU_BACKEND` environment variable overrides the default. Set `WGPU_ADAPTER_NAME` to a case-insensitive device-name substring to select a particular adapter. An unavailable named adapter is an error.
+scrapsUI uses Direct3D 12 by default for its own Windows devices. A host that supplies an existing `wgpu` device controls its own backend. The `WGPU_BACKEND` environment variable overrides the default. Set `WGPU_ADAPTER_NAME` to a case-insensitive device-name substring to select a particular adapter. An unavailable named adapter is an error.
 
 ```powershell
-$env:BAMBOO_BENCH = '1'
-.\bamboui-gallery.exe --workbench
-Remove-Item Env:BAMBOO_BENCH
+$env:SCRAPS_UI_BENCH = '1'
+.\scraps_ui_gallery.exe --workbench
+Remove-Item Env:SCRAPS_UI_BENCH
 ```
 
 The renderer normally presents through the window’s swap chain. Some sessions cannot create one. For example, [Microsoft documents a Session 0 restriction for DXGI](https://learn.microsoft.com/en-us/windows/win32/api/dxgi/nf-dxgi-idxgifactory-createswapchain).
 
-If Direct3D 12 rejects the surface for an opaque window, BamboUI can read the completed frame from the GPU. It then copies the frame to the Win32 client area with [GDI](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-stretchdibits). Each frame requires a GPU wait and a CPU copy. This path lacks swap-chain vsync and per-pixel transparency. Transparent windows require a working direct surface.
+If Direct3D 12 rejects the surface for an opaque window, scrapsUI can read the completed frame from the GPU. It then copies the frame to the Win32 client area with [GDI](https://learn.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-stretchdibits). Each frame requires a GPU wait and a CPU copy. This path lacks swap-chain vsync and per-pixel transparency. Transparent windows require a working direct surface.
 
-Use `WindowRenderer::uses_surface()` to check this path when driving a window yourself. If it returns `false`, use `WindowRenderer::draw` for presentation and leave surface textures to the renderer. With `BAMBOO_BENCH=1` the fallback also reports its use on stderr. For headless rendering, use [Embedded](embedding.md) or the gallery’s `--workbench --capture` option.
+Use `WindowRenderer::uses_surface()` to check this path when driving a window yourself. If it returns `false`, use `WindowRenderer::draw` for presentation and leave surface textures to the renderer. With `SCRAPS_UI_BENCH=1` the fallback also reports its use on stderr. For headless rendering, use [Embedded](embedding.md) or the gallery’s `--workbench --capture` option.
 
 ### Tested configurations
 
-The x64 GNU build ran in a noninteractive Windows SSH session. Direct3D 12 tests passed on an Intel UHD 630 and an NVIDIA GTX 1660 SUPER. Both adapters rendered frames, imported a shared texture and synchronized with the producer’s fence. The window tests used the GDI fallback and exercised opening two windows and restoring them in a new process. UI Automation found and invoked the controls. The Vulkan probe failed on this machine.
+The 0.3 x64 GNU build ran in a noninteractive Windows SSH session. The captures below predate the scrapsUI rename.
+
+Direct3D 12 tests passed on an Intel UHD 630 and an NVIDIA GTX 1660 SUPER. Both adapters rendered frames, imported a shared texture and synchronized with the producer’s fence. The window tests used the GDI fallback and exercised opening two windows and restoring them in a new process. UI Automation found and invoked the controls. The Vulkan probe failed on this machine.
 
 Direct3D 12 remains the default. A visible desktop swap chain, transparent windows and screen-reader speech still need an interactive check.
 
@@ -71,10 +73,10 @@ The Vulkan probe crashed in that session. Leave `WGPU_BACKEND` unset to use Dire
 From the extracted gallery directory, these commands create short-lived test windows and write PNGs into new folders.
 
 ```powershell
-.\bamboui-gallery.exe --workbench --verify save check\desk
-.\bamboui-gallery.exe --workbench --verify restore check\desk
-.\bamboui-gallery.exe --verify-tabs check\tabs
-.\bamboui-gallery.exe --workbench --capture check\panels
+.\scraps_ui_gallery.exe --workbench --verify save check\desk
+.\scraps_ui_gallery.exe --workbench --verify restore check\desk
+.\scraps_ui_gallery.exe --verify-tabs check\tabs
+.\scraps_ui_gallery.exe --workbench --capture check\panels
 ```
 
 Run the save and restore commands in order and use the same directory. The restore check redocks the grid and updates the layout file. Use a separate test folder to keep your own workspace intact.

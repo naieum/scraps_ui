@@ -160,7 +160,7 @@ impl Desk {
                 .on_click(move |_| {
                     notify_status.report(
                         notify(
-                            "art.bamboui.RustGallery",
+                            "io.github.naieum.scrapsUI.Gallery",
                             "Silver Creek",
                             "Field notes are ready for review.",
                         ),
@@ -188,7 +188,7 @@ impl Desk {
                     };
                     let menu = TrayMenu::new(
                         icon,
-                        "BamboUI Workbench",
+                        "scrapsUI Workbench",
                         [
                             TrayItem::new("show", "Show Workbench"),
                             TrayItem::new("dock", "Dock all panels"),

@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{AppIdentity, AppManifest, Image, identity::*};
+use scraps_ui::{AppIdentity, AppManifest, Image, identity::*};
 use std::{fs, path::PathBuf};
 const VALID: &str = r#"{
     "id":"dev.example.Sampler","name":"Sampler & Tools","comment":"A <small> app","exec":"Sample App",
@@ -22,7 +22,7 @@ struct Temp(PathBuf);
 impl Temp {
     fn new(label: &str) -> Self {
         let root = std::env::temp_dir().join(format!(
-            "bui-identity-{}-{label}-{}",
+            "scraps_ui-identity-{}-{label}-{}",
             std::process::id(),
             std::time::UNIX_EPOCH.elapsed().unwrap().as_nanos()
         ));

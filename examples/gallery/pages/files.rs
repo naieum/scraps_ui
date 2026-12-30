@@ -6,7 +6,7 @@ pub fn echo(ui: &Ui) -> Terminal {
     ui.state
         .get_or_init("echo", || {
             let terminal = Terminal::new(80, 20, 2048);
-            terminal.feed("\x1b[1;36mBamboUI\x1b[0m  \x1b[90m/ VT100\x1b[0m\r\n\r\n");
+            terminal.feed("\x1b[1;36mscrapsUI\x1b[0m  \x1b[90m/ VT100\x1b[0m\r\n\r\n");
             terminal
                 .feed("\x1b[32mLocal echo\x1b[0m  Type to test input. No shell is running.\r\n");
             terminal.feed("Enter starts a line. Ctrl+L clears the screen.\r\n\r\n");
@@ -100,7 +100,7 @@ pub fn detach(ui: &Ui, page: usize) -> Result<()> {
     let placement = ui.signal(format!("file-placement/{page}"), None::<WindowPlacement>);
     let selected = ui.signal("file", 0usize);
     let mut options = window_options()?;
-    options.title = format!("{} · BamboUI", FILES[page]);
+    options.title = format!("{} · scrapsUI", FILES[page]);
     options.width = if page == 0 { 940 } else { 700 };
     options.height = 510;
     if let Some(saved) = placement.peek() {

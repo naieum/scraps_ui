@@ -1,13 +1,13 @@
 # Arch Linux and Omarchy
 
-[Omarchy](https://omarchy.org/manual/) uses Arch Linux and [Hyprland](https://archlinux.org/packages/extra/x86_64/hyprland/). BamboUI opens a native Wayland window. Hyprland handles tiling, placement, workspaces and window rules. You can keep your Omarchy theme and keybindings. Native Wayland needs neither a compositor plugin nor XWayland.
+[Omarchy](https://omarchy.org/manual/) uses Arch Linux and [Hyprland](https://archlinux.org/packages/extra/x86_64/hyprland/). scrapsUI opens a native Wayland window. Hyprland handles tiling, placement, workspaces and window rules. You can keep your Omarchy theme and keybindings. Native Wayland needs neither a compositor plugin nor XWayland.
 
 ## Start here
 
 If you have Rust 1.96 or newer and a working Vulkan driver, open a terminal in your desktop session. Run the gallery from the repository root.
 
 ```bash
-BAMBOO_WINDOW_BACKEND=wayland WGPU_BACKEND=vulkan BAMBOO_BENCH=1 cargo run --locked --example gallery
+SCRAPS_UI_WINDOW_BACKEND=wayland WGPU_BACKEND=vulkan SCRAPS_UI_BENCH=1 cargo run --locked --example gallery
 ```
 
 The first frame prints `display=wayland` and `gpu=Vulkan` on stderr. Ctrl+1 through Ctrl+6 switch pages. Use the editor on page 5 to check keyboard input. Close the window to stop. You can leave the environment variables out of your normal launch command. To build a Rust app that depends on the library, follow the [counter tutorial](getting-started.md).
@@ -40,7 +40,7 @@ To try **Workbench** from source, run this command in a graphical session.
 cargo run --locked --example workbench --features services,pdf -- --layout target/field-layout.json
 ```
 
-If you installed the local gallery package, use `bamboui-gallery --workbench --layout "$HOME/field-layout.json"`.
+If you installed the local gallery package, use `scraps_ui_gallery --workbench --layout "$HOME/field-layout.json"`.
 
 The desktop host uses the session accessibility bus when an AT-SPI client connects. The `services` feature uses the session bus for notifications, StatusNotifierItem and the desktop file portal.
 
@@ -60,37 +60,37 @@ python3 scripts/package-linux.py
 cd dist
 ```
 
-The script builds the gallery, inspector and `bui`. From `dist`, choose a portable build or an Arch package. Both options use the same gallery.
+The script builds the gallery, inspector and `scraps_ui`. From `dist`, choose a portable build or an Arch package. Both options use the same gallery.
 
 **Portable, no installation**
 
 ```bash
-tar -xzf bamboui-linux-x86_64-0.3.0.tar.gz
-./bamboui-linux-x86_64-0.3.0/AppRun
+tar -xzf scraps_ui-linux-x86_64-0.4.0.tar.gz
+./scraps_ui-linux-x86_64-0.4.0/AppRun
 ```
 
 **Local Arch package**
 
-Before installing, check for a conflicting `bui` command. The generated PKGBUILD checks the SHA-256 of the portable archive. Run `makepkg` as your normal user.
+Before installing, check for a conflicting `scraps_ui` command. The generated PKGBUILD checks the SHA-256 of the portable archive. Run `makepkg` as your normal user.
 
 ```bash
 makepkg
-sudo pacman -U ./bamboui-gallery-bin-0.3.0-1-x86_64.pkg.tar.zst
-bamboui-gallery
+sudo pacman -U ./scraps_ui_gallery_bin-0.4.0-1-x86_64.pkg.tar.zst
+scraps_ui_gallery
 ```
 
-The local package has no signature. It includes a desktop launcher, hicolor icons and the commands `bamboui-gallery` and `bui`. To remove the package, use `sudo pacman -R bamboui-gallery-bin`.
+The local package has no signature. It includes a desktop launcher, hicolor icons and the commands `scraps_ui_gallery` and `scraps_ui`. To remove the package, use `sudo pacman -R scraps_ui_gallery_bin`.
 
-The separate [C and C++ host archive](hosts.md#run-the-hosts) includes `libbamboo.so` and its headers. Neither the gallery nor your Rust Cargo builds require it.
+The separate [C and C++ host archive](hosts.md#run-the-hosts) includes `libscraps_ui_ffi.so` and its headers. Neither the gallery nor your Rust Cargo builds require it.
 
-Run `bamboui-gallery --windows` for two native windows sharing a document. To try tab detachment, run `bamboui-gallery --page editor` and press Ctrl+Shift+D. Use Ctrl+N for a separate gallery, Ctrl+W to close the focused window and **Dock** to return a detached tab. See [multiple native windows](windows.md).
+Run `scraps_ui_gallery --windows` for two native windows sharing a document. To try tab detachment, run `scraps_ui_gallery --page editor` and press Ctrl+Shift+D. Use Ctrl+N for a separate gallery, Ctrl+W to close the focused window and **Dock** to return a detached tab. See [multiple native windows](windows.md).
 
 ## Configure the window in Rust
 
 ```rust,no_run
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 
-fn main() -> bamboui::Result<()> {
+fn main() -> scraps_ui::Result<()> {
     let window = WindowOptions::new("Notebook", 920, 640)
         .app_id("dev.example.Notebook")
         .linux_display(LinuxDisplay::Auto);
@@ -101,10 +101,10 @@ fn main() -> bamboui::Result<()> {
 ```
 
 - For tiling, pick a useful default size and allow the compositor to resize the window. Avoid large minimum dimensions. Global position, always-on-top and undecorated settings depend on compositor policy.
-- `LinuxDisplay::Auto` allows `BAMBOO_WINDOW_BACKEND=wayland` or `x11`. An explicit `LinuxDisplay::Wayland` or `LinuxDisplay::X11` takes precedence. These settings only affect the bundled Linux desktop loop.
-- The Linux default is the executable name with nonportable characters replaced by underscores. Set a stable app ID and give your desktop file the same basename, for example `dev.example.Notebook.desktop`. The gallery uses `art.bamboui.RustGallery`. With it running, `hyprctl clients` should show its class and `xwayland: 0`. The ID is also used to group windows and resolve matching icons. See [iconpack](tools.md#application-identity).
+- `LinuxDisplay::Auto` allows `SCRAPS_UI_WINDOW_BACKEND=wayland` or `x11`. An explicit `LinuxDisplay::Wayland` or `LinuxDisplay::X11` takes precedence. These settings only affect the bundled Linux desktop loop.
+- The Linux default is the executable name with nonportable characters replaced by underscores. Set a stable app ID and give your desktop file the same basename, for example `dev.example.Notebook.desktop`. The gallery uses `io.github.naieum.scrapsUI.Gallery`. With it running, `hyprctl clients` should show its class and `xwayland: 0`. The ID is also used to group windows and resolve matching icons. See [iconpack](tools.md#application-identity).
 - Layout and pointer input use logical units. The renderer sizes the backbuffer in physical pixels. Winit receives scale factor changes automatically. Let the compositor choose the scale.
-- Native text input is the default. The optional `ibus` feature adds a direct D-Bus connection for sessions that require one. Start the IBus daemon before you set `BAMBOO_IME_BACKEND=ibus`. Clipboard support uses arboard with its Wayland data control support. Availability of data control depends on the compositor.
+- Native text input is the default. The optional `ibus` feature adds a direct D-Bus connection for sessions that require one. Start the IBus daemon before you set `SCRAPS_UI_IME_BACKEND=ibus`. Clipboard support uses arboard with its Wayland data control support. Availability of data control depends on the compositor.
 - App shortcuts are local to the focused window. Hyprland receives its own reserved shortcuts first. The framework does not modify your keybindings or desktop configuration.
 
 ## Check a build
@@ -116,7 +116,7 @@ scripts/linux-smoke.sh target/release/examples/gallery wayland
 scripts/linux-smoke.sh target/release/examples/gallery x11
 ```
 
-The script opens a gallery window and checks the display, first frame, Vulkan backend and PNG signature. It then closes the window and prints the capture and log paths. It removes `DISPLAY` for the Wayland check. On slow virtual machines, try `BAMBOO_SMOKE_TIMEOUT=300`.
+The script opens a gallery window and checks the display, first frame, Vulkan backend and PNG signature. It then closes the window and prints the capture and log paths. It removes `DISPLAY` for the Wayland check. On slow virtual machines, try `SCRAPS_UI_SMOKE_TIMEOUT=300`.
 
 For an offscreen check, use a graphics adapter without starting a desktop session.
 
@@ -130,7 +130,9 @@ If the window fails before adapter selection, check `WAYLAND_DISPLAY` and `XDG_R
 
 ## Arch test results
 
-![BamboUI gallery at 1010 × 754 in a native Hyprland tile](images/arch-hyprland.png)
+The Arch and Omarchy captures below show the 0.3 release, before the rename to scrapsUI. Use the [current window IDs](#window-ids) for new Hyprland rules.
+
+![The 0.3 gallery at 1010 × 754 in a native Hyprland tile](images/arch-hyprland.png)
 
 The desktop app and release gallery presented frames in an x86-64 Arch VM with Mesa 26.3.3 software rendering and Vulkan. Hyprland 0.57.2-6 ran on a virtual KMS monitor with XWayland off. The first pass used a minimal compositor configuration. The tests did not cover physical Linux GPUs or a full Omarchy installation.
 
@@ -142,7 +144,7 @@ In this VM the implicit Mesa device-selection layer crashed in `vkEnumeratePhysi
 
 ```bash
 NODEVICE_SELECT=1 vulkaninfo --summary
-NODEVICE_SELECT=1 BAMBOO_WINDOW_BACKEND=wayland WGPU_BACKEND=vulkan bamboui-gallery
+NODEVICE_SELECT=1 SCRAPS_UI_WINDOW_BACKEND=wayland WGPU_BACKEND=vulkan scraps_ui_gallery
 ```
 
 Leave this diagnostic setting out of normal launches. It can change GPU choice on machines with more than one adapter.
@@ -175,4 +177,6 @@ Close the **Records** window with Ctrl+W to put the grid back in the main window
 
 The [window tests](testing.md#multiple-application-windows) also exercised shared GPU resources, vetoing a close, reopening settings and detaching all three editor tabs. This VM used the standard Arch keyboard definitions. XKB reported that it ignored Omarchy’s optional `omarchy:shift_caps_compose` setting. The tests did not exercise that custom Compose key or a full Omarchy session.
 
-The application IDs are `art.bamboui.RustGallery` for the example, `art.bamboui.Inspector` for the inspector and `art.bamboui.Preview` for `bui dev`. Give your own apps their own IDs. This test covers Omarchy's Hyprland configuration on Arch. It does not validate every Omarchy service or hardware driver.
+## Window IDs
+
+The application IDs are `io.github.naieum.scrapsUI.Gallery` for the example, `io.github.naieum.scrapsUI.Inspector` for the inspector and `io.github.naieum.scrapsUI.Preview` for `scraps_ui dev`. Give your own apps their own IDs. This test covers Omarchy's Hyprland configuration on Arch. It does not validate every Omarchy service or hardware driver.

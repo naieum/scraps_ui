@@ -1,5 +1,5 @@
 //! AppKit accessibility integration fixture. Run via scripts/test-macos-access.sh.
-use bamboui::{
+use scraps_ui::{
     Result,
     app::WindowRenderer,
     prelude::*,
@@ -12,18 +12,18 @@ use std::{
 };
 
 unsafe extern "C" {
-    fn bamboo_test_button(view: *mut c_void, title: *const c_char, press: i32) -> i32;
+    fn scraps_ui_test_button(view: *mut c_void, title: *const c_char, press: i32) -> i32;
 }
 
 fn check(renderer: &WindowRenderer, title: &CStr, press: bool) -> Result<bool> {
     let RawWindowHandle::AppKit(handle) = renderer.window.window_handle()?.as_raw() else {
-        bamboui::anyhow::bail!("expected an AppKit view")
+        scraps_ui::anyhow::bail!("expected an AppKit view")
     };
     // SAFETY: after_frame runs on the UI thread. The renderer keeps this view
     // alive and the C helper only borrows it and the terminated string.
     let result =
-        unsafe { bamboo_test_button(handle.ns_view.as_ptr(), title.as_ptr(), press.into()) };
-    bamboui::anyhow::ensure!(result >= 0, "AppKit refused to press {title:?}");
+        unsafe { scraps_ui_test_button(handle.ns_view.as_ptr(), title.as_ptr(), press.into()) };
+    scraps_ui::anyhow::ensure!(result >= 0, "AppKit refused to press {title:?}");
     Ok(result != 0)
 }
 
@@ -111,6 +111,6 @@ fn main() -> Result<()> {
         Test { main, dock, passed }.poll(Step::Detach, 180);
         Ok(())
     })?;
-    bamboui::anyhow::ensure!(success.get(), "AppKit multi-window check failed");
+    scraps_ui::anyhow::ensure!(success.get(), "AppKit multi-window check failed");
     Ok(())
 }

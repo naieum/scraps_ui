@@ -20,7 +20,7 @@ static int button(id node, NSString *title, BOOL press, unsigned depth) {
     return 0;
 }
 
-int bamboo_test_button(void *view, const char *title, int press) {
+int scraps_ui_test_button(void *view, const char *title, int press) {
     @autoreleasepool {
         return button((__bridge NSView *)view, [NSString stringWithUTF8String:title], press != 0, 0);
     }

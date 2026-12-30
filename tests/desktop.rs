@@ -1,6 +1,6 @@
 #![cfg(feature = "desktop")]
 
-use bamboui::{
+use scraps_ui::{
     EventResponse, WindowInput,
     prelude::*,
     winit::{
@@ -28,14 +28,17 @@ fn linux_display_selection_is_explicit() {
     assert_eq!("X11".parse::<LinuxDisplay>().unwrap(), LinuxDisplay::X11);
     assert!("vulkan".parse::<LinuxDisplay>().is_err());
     let options = WindowOptions::new("Gallery", 640, 480)
-        .app_id("art.bamboui.Gallery")
+        .app_id("io.github.naieum.scrapsUI.Gallery")
         .linux_display(LinuxDisplay::Wayland);
-    assert_eq!(options.app_id.as_deref(), Some("art.bamboui.Gallery"));
+    assert_eq!(
+        options.app_id.as_deref(),
+        Some("io.github.naieum.scrapsUI.Gallery")
+    );
     assert_eq!(options.linux_display, LinuxDisplay::Wayland);
 }
 
 #[test]
-fn pointer_translation_after_fractional_scale_change() -> bamboui::Result<()> {
+fn pointer_translation_after_fractional_scale_change() -> scraps_ui::Result<()> {
     let mut rt = Runtime::new(Theme::dark(), |_| {
         col()
             .p(20.)
@@ -63,16 +66,16 @@ fn pointer_translation_after_fractional_scale_change() -> bamboui::Result<()> {
 #[cfg(target_os = "linux")]
 #[test]
 #[ignore = "sets the clipboard in an isolated Wayland session"]
-fn wayland_clipboard_interoperates() -> bamboui::Result<()> {
-    if std::env::var("BAMBOO_TEST_CLIPBOARD").as_deref() != Ok("1") {
-        eprintln!("skipping clipboard mutation without BAMBOO_TEST_CLIPBOARD=1");
+fn wayland_clipboard_interoperates() -> scraps_ui::Result<()> {
+    if std::env::var("SCRAPS_UI_TEST_CLIPBOARD").as_deref() != Ok("1") {
+        eprintln!("skipping clipboard mutation without SCRAPS_UI_TEST_CLIPBOARD=1");
         return Ok(());
     }
     use std::process::Command;
     assert!(std::env::var_os("DISPLAY").is_none());
     assert!(std::env::var_os("WAYLAND_DISPLAY").is_some());
     let mut clipboard = arboard::Clipboard::new()?;
-    let text = "BamboUI · Wayland 🦀\nΑθήνα";
+    let text = "scrapsUI · Wayland 🦀\nΑθήνα";
     clipboard.set_text(text)?;
     let output = Command::new("wl-paste").arg("--no-newline").output()?;
     assert!(
@@ -88,7 +91,7 @@ fn wayland_clipboard_interoperates() -> bamboui::Result<()> {
 }
 
 #[test]
-fn two_runtimes_keep_input_local_and_wake_only_signal_readers() -> bamboui::Result<()> {
+fn two_runtimes_keep_input_local_and_wake_only_signal_readers() -> scraps_ui::Result<()> {
     use std::sync::{
         Arc,
         atomic::{AtomicUsize, Ordering},
@@ -108,7 +111,7 @@ fn two_runtimes_keep_input_local_and_wake_only_signal_readers() -> bamboui::Resu
                 ]
                 .child_if(read, || text("").bind_text(shared.clone()).key("shared"))
             },
-            bamboui::TextSystem::new(false),
+            scraps_ui::TextSystem::new(false),
         );
         let woken = Arc::new(AtomicUsize::new(0));
         let count = woken.clone();
@@ -147,7 +150,7 @@ fn two_runtimes_keep_input_local_and_wake_only_signal_readers() -> bamboui::Resu
 }
 
 #[test]
-fn window_shortcuts_work_while_editing_and_ignore_key_repeat() -> bamboui::Result<()> {
+fn window_shortcuts_work_while_editing_and_ignore_key_repeat() -> scraps_ui::Result<()> {
     let value = Signal::new(String::new());
     let draft = value.clone();
     let mut rt = Runtime::new(Theme::default(), move |_| {

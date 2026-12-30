@@ -274,7 +274,7 @@ impl IBus {
             let current = epoch.clone();
             let listener = wake.clone();
             let worker = thread::Builder::new()
-                .name("bamboo-ibus".into())
+                .name("scraps_ui-ibus".into())
                 .spawn(move || {
                     let mut state = ContextState::default();
                     let mut prev = 0;
@@ -451,7 +451,7 @@ mod tests {
     #[interface(name = "org.freedesktop.IBus")]
     impl Bus {
         fn create_input_context(&self, client: &str) -> OwnedObjectPath {
-            assert_eq!(client, "BamboUI");
+            assert_eq!(client, "scrapsUI");
             OwnedObjectPath::try_from("/org/freedesktop/IBus/InputContext_1").unwrap()
         }
     }
@@ -535,7 +535,7 @@ mod tests {
     #[ignore = "starts a private dbus-daemon"]
     fn private_bus_roundtrip() -> Result<()> {
         let socket = tempfile::Builder::new()
-            .prefix("bui-dbus")
+            .prefix("scraps_ui-dbus")
             .tempdir_in("/tmp")?;
         let mut daemon = Daemon(
             Command::new("dbus-daemon")

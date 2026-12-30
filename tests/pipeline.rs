@@ -1,4 +1,4 @@
-use bamboui::{
+use scraps_ui::{
     Canvas, Color, Gpu, Rect, Renderer, Result, TextSystem,
     gpu::{GpuLimits, GpuOptions, Pipeline},
     wgpu,

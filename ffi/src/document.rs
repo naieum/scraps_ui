@@ -1,7 +1,7 @@
 //! Optional extensions for C and C++ applications. The eight upstream
 //! entry points remain available under their original names.
 use super::*;
-use bamboui::serde_json::{self, Value, json};
+use scraps_ui::serde_json::{self, Value, json};
 use std::{cell::RefCell, ffi::CString};
 
 thread_local! {
@@ -18,7 +18,7 @@ pub extern "C" fn bamboo_last_error() -> *const c_char {
     guard(|| LAST_ERROR.with(|e| e.borrow().as_ptr()))
 }
 
-fn response(json: &Value) -> bamboui::Result<*const c_char> {
+fn response(json: &Value) -> scraps_ui::Result<*const c_char> {
     let text = CString::new(serde_json::to_vec(json)?)?;
     Ok(RESPONSE.with(|slot| {
         let mut s = slot.borrow_mut();
@@ -26,28 +26,28 @@ fn response(json: &Value) -> bamboui::Result<*const c_char> {
         s.as_ptr()
     }))
 }
-unsafe fn string<'a>(s: *const c_char) -> bamboui::Result<&'a str> {
+unsafe fn string<'a>(s: *const c_char) -> scraps_ui::Result<&'a str> {
     ensure!(!s.is_null(), "missing string");
     // SAFETY: caller guarantees a valid string through this call.
     Ok(unsafe { CStr::from_ptr(s) }.to_str()?)
 }
-unsafe fn host<'a>(h: *mut BambooEmbedded) -> bamboui::Result<&'a mut BambooEmbedded> {
+unsafe fn host<'a>(h: *mut BambooEmbedded) -> scraps_ui::Result<&'a mut BambooEmbedded> {
     // SAFETY: callers have exclusive access for the duration of the call.
     unsafe { h.as_mut() }.context("missing host")
 }
 
 impl BambooEmbedded {
-    fn view(&self) -> bamboui::Result<&Signal<Arc<Document>>> {
+    fn view(&self) -> scraps_ui::Result<&Signal<Arc<Document>>> {
         self.document.as_ref().context("requires a document host")
     }
-    fn state(&self, key: &str) -> bamboui::Result<Signal<Value>> {
+    fn state(&self, key: &str) -> scraps_ui::Result<Signal<Value>> {
         let doc = self.view()?.peek();
         ensure!(doc.state.contains_key(key), "undeclared state {key:?}");
         Ok(doc.signal(&self.app.runtime.ui, key))
     }
     // Validate in a fresh UI against current values, without mutating the
     // visible host on a failed replacement.
-    fn validate(&self, doc: &Document, change: Option<(&str, Value)>) -> bamboui::Result<()> {
+    fn validate(&self, doc: &Document, change: Option<(&str, Value)>) -> scraps_ui::Result<()> {
         let ui = Ui::new(self.app.runtime.ui.theme);
         for key in doc.state.keys() {
             if let Some(previous) = self

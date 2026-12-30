@@ -276,7 +276,7 @@ impl Buffers {
         {
             let make = |len: usize| {
                 gpu.device.create_buffer(&w::BufferDescriptor {
-                    label: Some("bamboo instances"),
+                    label: Some("scraps_ui instances"),
                     size: (len as u64).max(4096).next_power_of_two().min(max),
                     usage: w::BufferUsages::STORAGE | w::BufferUsages::COPY_DST,
                     mapped_at_creation: false,

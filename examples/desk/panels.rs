@@ -60,7 +60,7 @@ impl Desk {
     fn records(&self, ui: &Ui) -> Element {
         let t = ui.theme();
         let grid = self.grid.clone();
-        let mut editor = Editor::new(self.filter.clone(), bamboui::editor::Mode::SingleLine)
+        let mut editor = Editor::new(self.filter.clone(), scraps_ui::editor::Mode::SingleLine)
             .placeholder("Filter records");
         editor.props = Props::new()
             .set("size", 12.5)

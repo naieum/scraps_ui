@@ -1,5 +1,5 @@
 use anyhow::Result;
-use bamboui::{
+use scraps_ui::{
     TextSystem,
     editor::minimap::{MapGeometry, segments},
     prelude::*,
@@ -103,7 +103,7 @@ fn dragging_map_and_scrolling_leave_caret_alone() -> Result<()> {
 
 #[test]
 fn moving_an_editor_preserves_document_history_but_not_live_composition() -> Result<()> {
-    use bamboui::editor::Mode;
+    use scraps_ui::editor::Mode;
     let session = EditorSession::default();
     let draft = Signal::new("Original".to_owned());
     let mount = || -> Result<_> {

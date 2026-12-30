@@ -51,7 +51,7 @@ impl PipelineCache {
 }
 
 /// Limits applied in addition to the device's hardware limits. This is a
-/// budget for BamboUI resources. Raw wgpu calls are controlled by the host.
+/// budget for scrapsUI resources. Raw wgpu calls are controlled by the host.
 #[derive(Clone, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(default, deny_unknown_fields)]
 pub struct GpuLimits {
@@ -137,7 +137,7 @@ impl Default for GpuOptions {
 impl GpuOptions {
     pub fn from_env() -> Result<Self> {
         let mut options = Self::default();
-        if let Some(path) = std::env::var_os("BAMBOO_GPU_LIMITS").filter(|v| !v.is_empty()) {
+        if let Some(path) = std::env::var_os("SCRAPS_UI_GPU_LIMITS").filter(|v| !v.is_empty()) {
             options.limits = GpuLimits::load(path)?;
         }
         options.adapter_name = std::env::var("WGPU_ADAPTER_NAME")
@@ -201,7 +201,7 @@ impl Gpu {
         let driver = self.validated("restore native pipeline cache", || unsafe {
             self.device
                 .create_pipeline_cache(&w::PipelineCacheDescriptor {
-                    label: Some("BamboUI"),
+                    label: Some("scrapsUI"),
                     data: Some(&bytes),
                     fallback: true,
                 })

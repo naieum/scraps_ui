@@ -1,5 +1,5 @@
 //! The poster and its tools are ordinary, independent top-level windows.
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 use std::{cell::RefCell, rc::Rc};
 
 const INK: Color = rgb(0x151a21);
@@ -31,7 +31,7 @@ impl Default for Poster {
     }
 }
 
-pub fn start(app: WindowManager) -> bamboui::Result<()> {
+pub fn start(app: WindowManager) -> scraps_ui::Result<()> {
     let poster = Poster::default();
     poster.show(&app, Panel::Settings)?;
     poster.show(&app, Panel::Preview)?;
@@ -51,13 +51,13 @@ pub fn close_shortcut(rt: &mut Runtime) {
 }
 
 impl Poster {
-    pub fn show(&self, app: &WindowManager, panel: Panel) -> bamboui::Result<WindowHandle> {
+    pub fn show(&self, app: &WindowManager, panel: Panel) -> scraps_ui::Result<WindowHandle> {
         let (key, title, size, origin) = match panel {
             Panel::Settings => ("settings", "Poster settings", [352, 478], [75, 110]),
             Panel::Preview => ("preview", "Live preview", [608, 580], [456, 110]),
         };
         let mut opts =
-            WindowOptions::new(title, size[0], size[1]).app_id("art.bamboui.RustGallery");
+            WindowOptions::new(title, size[0], size[1]).app_id("io.github.naieum.scrapsUI.Gallery");
         opts.position = Some(origin);
         opts.min_size = Some([216, 230]);
         if let Some(placement) = &self.positions.borrow()[panel as usize] {

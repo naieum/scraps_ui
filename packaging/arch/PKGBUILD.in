@@ -1,8 +1,8 @@
 # For the local release archive made by scripts/package-linux.py.
-pkgname=bamboui-gallery-bin
+pkgname=scraps_ui_gallery_bin
 pkgver=@VERSION@
 pkgrel=1
-pkgdesc='BamboUI for Rust example gallery, inspector and developer tools'
+pkgdesc='scrapsUI example gallery, inspector and developer tools'
 arch=('x86_64')
 license=('Apache-2.0' 'OFL-1.1')
 depends=('glibc' 'wayland' 'libxkbcommon' 'vulkan-icd-loader')
@@ -16,11 +16,11 @@ optdepends=('vulkan-driver: Vulkan implementation for your graphics hardware'
             'libxrandr: X11 monitor support'
             'libxkbcommon-x11: X11 keyboard input')
 options=('!strip' '!debug')
-source=("bamboui-linux-x86_64-$pkgver.tar.gz")
+source=("scraps_ui-linux-x86_64-$pkgver.tar.gz")
 sha256sums=('@SHA256@')
 
 package() {
-    local bundle="$srcdir/bamboui-linux-x86_64-$pkgver"
+    local bundle="$srcdir/scraps_ui-linux-x86_64-$pkgver"
     cp -a "$bundle/usr" "$pkgdir/"
 }
 

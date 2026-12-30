@@ -7,8 +7,8 @@ $ErrorActionPreference = 'Stop'
 $Root = Split-Path -Parent $PSScriptRoot
 $LibPath = (Resolve-Path -LiteralPath $Library).Path
 $BuildPath = (New-Item -ItemType Directory -Force -Path $Output).FullName
-$Import = Join-Path $LibPath 'libbamboo.dll.a'
-Copy-Item -LiteralPath (Join-Path $LibPath 'bamboo.dll') -Destination $BuildPath
+$Import = Join-Path $LibPath 'libscraps_ui_ffi.dll.a'
+Copy-Item -LiteralPath (Join-Path $LibPath 'scraps_ui_ffi.dll') -Destination $BuildPath
 $Common = @('-Wall', '-Wextra', '-Werror', "-I$Root/include", '-static')
 foreach ($Example in 'embedded', 'document') {
     $Binary = Join-Path $BuildPath "$Example.exe"

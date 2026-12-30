@@ -1,6 +1,6 @@
 //! Run with --capture <directory> for deterministic offscreen snapshots of every page.
 use anyhow::{Context, Result};
-use bamboui::prelude::*;
+use scraps_ui::prelude::*;
 use std::{path::PathBuf, rc::Rc};
 mod chrome;
 #[path = "../window_demo/mod.rs"]
@@ -137,13 +137,14 @@ fn runtime(initial: usize, dark: bool) -> Runtime {
     rt
 }
 fn window_options() -> Result<WindowOptions> {
-    let identity = AppIdentity::from_assets(include_str!("assets/app.bamboo.json"), |path| {
-        match path.to_str() {
+    let identity =
+        AppIdentity::from_assets(include_str!("assets/app.scraps_ui.json"), |path| match path
+            .to_str()
+        {
             Some("icon.png") => Ok(include_bytes!("assets/icon.png").to_vec()),
             Some("icon.svg") => Ok(include_bytes!("assets/icon.svg").to_vec()),
             _ => anyhow::bail!("unknown bundled asset {}", path.display()),
-        }
-    })?;
+        })?;
     let mut opts = identity.apply(WindowOptions::new(&identity.manifest.name, WIDTH, HEIGHT));
     opts.min_size = Some([220, 280]);
     Ok(opts)
@@ -211,7 +212,7 @@ fn main() -> Result<()> {
     let rt = runtime(initial, dark);
     if let Some(path) = capture {
         std::fs::create_dir_all(&path)?;
-        let mut host = Embedded::new(rt, bamboui::Renderer::headless()?)?;
+        let mut host = Embedded::new(rt, scraps_ui::Renderer::headless()?)?;
         host.scale = scale;
         anyhow::ensure!(scale.is_finite(), "invalid scale");
         let w = (opts.width as f32 * scale).round() as u32;
@@ -232,7 +233,7 @@ fn main() -> Result<()> {
 }
 #[test]
 fn identity_matches_desktop_entry() -> Result<()> {
-    let app = AppManifest::parse(include_str!("assets/app.bamboo.json"))?;
+    let app = AppManifest::parse(include_str!("assets/app.scraps_ui.json"))?;
     let options = window_options()?;
     assert_eq!(options.app_id.as_deref(), Some(app.id.as_str()));
     assert_eq!(options.wm_class.as_deref(), Some(app.wm_class()));

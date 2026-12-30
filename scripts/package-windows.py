@@ -14,7 +14,7 @@ from binary_notices import notices, ROOT
 
 TARGET = "x86_64-pc-windows-gnu"
 DIST = ROOT / "dist"
-HEADERS = ("include/bamboo/embedded_c.h", "include/bamboo/embedded_rust.h")
+HEADERS = ("include/scraps_ui.h", "include/bamboo/embedded_c.h", "include/bamboo/embedded_rust.h")
 
 
 def build(*args):
@@ -52,7 +52,7 @@ def definition(output):
     exports = set(re.findall(r"\b(bamboo_\w+)\s*$", output, flags=re.M))
     if not declared or declared != exports:
         raise ValueError(f"header/DLL symbol mismatch: {sorted(declared ^ exports)}")
-    return "LIBRARY bamboo.dll\nEXPORTS\n" + "".join(f"    {s}\n" for s in sorted(exports))
+    return "LIBRARY scraps_ui_ffi.dll\nEXPORTS\n" + "".join(f"    {s}\n" for s in sorted(exports))
 
 
 def main():
@@ -61,30 +61,30 @@ def main():
     parser.add_argument("--objdump", default=shutil.which("x86_64-w64-mingw32-objdump") or "objdump")
     args = parser.parse_args()
     if not args.artifacts:
-        build("-p", "bamboui", "--features", "pdf,services", "--example", "gallery")
-        build("-p", "bui")
-        build("-p", "bamboui-ffi")
+        build("-p", "scraps_ui", "--features", "pdf,services", "--example", "gallery")
+        build("-p", "scraps_ui_cli")
+        build("-p", "scraps_ui_ffi")
     release = (args.artifacts or ROOT / f"target/{TARGET}/release").resolve()
-    version = json.loads((ROOT / "examples/gallery/assets/app.bamboo.json").read_bytes())["version"]
+    version = json.loads((ROOT / "examples/gallery/assets/app.scraps_ui.json").read_bytes())["version"]
     DIST.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as scratch:
-        gallery = Path(scratch) / f"bamboui-gallery-windows-x86_64-{version}"
-        hosts = Path(scratch) / f"bamboui-hosts-windows-x86_64-{version}"
+        gallery = Path(scratch) / f"scraps_ui_gallery-windows-x86_64-{version}"
+        hosts = Path(scratch) / f"scraps_ui_hosts-windows-x86_64-{version}"
         legal = gallery / "licenses"
         legal.mkdir(parents=True)
         notices(legal, TARGET, features=("--features", "pdf,services"))
         for name in ("mingw-w64-COPYING.txt", "mingw-w64-AUTHORS.txt"):
             shutil.copyfile(ROOT / "packaging/licenses" / name, legal / name)
-        for src, dst in (("examples/gallery.exe", "bamboui-gallery.exe"), ("bui.exe", "bui.exe")):
+        for src, dst in (("examples/gallery.exe", "scraps_ui_gallery.exe"), ("scraps_ui.exe", "scraps_ui.exe")):
             inspect(args.objdump, release / src)
             shutil.copyfile(release / src, gallery / dst)
         shutil.copyfile(ROOT / "packaging/windows/README.txt", gallery / "README.txt")
 
         lib = hosts / "lib"
         lib.mkdir(parents=True)
-        symbols = definition(inspect(args.objdump, release / "bamboo.dll"))
-        (lib / "bamboo.def").write_text(symbols, encoding="ascii")
-        for item in ("bamboo.dll", "libbamboo.dll.a"):
+        symbols = definition(inspect(args.objdump, release / "scraps_ui_ffi.dll"))
+        (lib / "scraps_ui_ffi.def").write_text(symbols, encoding="ascii")
+        for item in ("scraps_ui_ffi.dll", "libscraps_ui_ffi.dll.a"):
             shutil.copyfile(release / item, lib / item)
         for item in (*HEADERS, "ffi/tests/embedded.c", "ffi/tests/document.c",
                      "ffi/examples/counter.cpp", "scripts/test-hosts.ps1"):

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Exercise the real AT-SPI adapter with an isolated session bus and display.
 
-Usage: python3 scripts/test-linux-services.py /path/to/bamboui-gallery
+Usage: python3 scripts/test-linux-services.py /path/to/scraps_ui_gallery
 Requires Xvfb, xauth, Python dbus + GObject, dbus-run-session, and AT-SPI.
 The portal, notification server and tray watcher below are test doubles.
 The app, UI event path, AT-SPI registry and D-Bus traffic are real.
@@ -20,15 +20,15 @@ NOTIFY = "org.freedesktop.Notifications"
 PROPS = "org.freedesktop.DBus.Properties"
 A11Y = "org.a11y.atspi"
 ROOT = "/org/a11y/atspi"
-CONFIG = "BAMBOO_PRIVATE_TEST"
+CONFIG = "SCRAPS_UI_PRIVATE_TEST"
 
 
 def launch(binary):
     # Never talk to the user's notification daemon, tray, accessibility bus
     # or real display. All files, including dconf state, are private to this run.
-    with tempfile.TemporaryDirectory(prefix="bamboui-services-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="scraps_ui-services-") as tmp:
         script = str(Path(__file__).resolve())
-        env = dict(os.environ, HOME=tmp, BAMBOO_WINDOW_BACKEND="x11", BAMBOO_BENCH="1")
+        env = dict(os.environ, HOME=tmp, SCRAPS_UI_WINDOW_BACKEND="x11", SCRAPS_UI_BENCH="1")
         for kind in ("RUNTIME_DIR", "CONFIG_HOME", "CACHE_HOME", "DATA_HOME"):
             path = Path(tmp, kind.lower())
             path.mkdir(mode=0o700)
@@ -77,7 +77,7 @@ def provide():
 
         @service.method(NOTIFY, in_signature="", out_signature="ssss")
         def GetServerInformation(self):
-            return ("Test", "BamboUI", "1", "1.2")
+            return ("Test", "scrapsUI", "1", "1.2")
 
     class Request(service.Object):
         @service.signal("org.freedesktop.portal.Request", signature="ua{sv}")
@@ -104,7 +104,7 @@ def provide():
 
 
 def wait_for(reason, condition, process):
-    deadline = time.monotonic() + float(os.environ.get("BAMBOO_TEST_TIMEOUT", "100"))
+    deadline = time.monotonic() + float(os.environ.get("SCRAPS_UI_TEST_TIMEOUT", "100"))
     while time.monotonic() < deadline:
         if process.poll() is not None:
             raise RuntimeError(f"process exited with {process.returncode} during {reason}")
@@ -195,7 +195,7 @@ def session(binary):
         data = json.loads(Path("export.bui.json").read_text())
         assert data["schema"] == 1 and data["root"]["key"] == "log"
         print("AT-SPI, tray callback, notification and portal export passed")
-        if os.environ.get("BAMBOO_TEST_DIALOG") == "1":
+        if os.environ.get("SCRAPS_UI_TEST_DIALOG") == "1":
             click("Show native dialog")
 
             def dialog_window():

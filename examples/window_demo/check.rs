@@ -4,7 +4,7 @@ use super::{
     demo::{Panel, Poster},
     *,
 };
-use bamboui::{
+use scraps_ui::{
     Result, WindowRenderer,
     anyhow::{Context, ensure},
     wgpu,

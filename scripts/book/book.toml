@@ -1,13 +1,13 @@
 [book]
-title = "BamboUI for Rust"
-description = "Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass."
+title = "scrapsUI"
+description = "Build native Rust apps with scrapsUI, an independent port of Scrakk-Team's BamboUI framework."
 language = "en"
 src = "src"
 
 [output.html]
-site-url = "/bamboui-rs/"
-git-repository-url = "https://github.com/naieum/bamboui-rs"
-additional-css = ["bamboo.css"]
+site-url = "/scraps_ui/"
+git-repository-url = "https://github.com/naieum/scraps_ui"
+additional-css = ["scraps_ui.css"]
 additional-js = ["guide.js"]
 default-theme = "light"
 preferred-dark-theme = "navy"

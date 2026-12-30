@@ -14,13 +14,13 @@ case "$backend" in
     *) echo "Expected wayland or x11" >&2; exit 2 ;;
 esac
 
-export BAMBOO_BENCH=1 BAMBOO_WINDOW_BACKEND="$backend"
+export SCRAPS_UI_BENCH=1 SCRAPS_UI_WINDOW_BACKEND="$backend"
 export WGPU_BACKEND="${WGPU_BACKEND:-vulkan}"
-output=$(mktemp -d "${TMPDIR:-/tmp}/bamboui-smoke.XXXXXXXX")
+output=$(mktemp -d "${TMPDIR:-/tmp}/scraps_ui-smoke.XXXXXXXX")
 echo "Saving results under $output"
-timeout "${BAMBOO_SMOKE_TIMEOUT:-90}" "$gallery" --page studio --screenshot "$output/studio.png" 2>&1 | tee "$output/window.log"
-grep -Fq "[bamboo] display=$backend" "$output/window.log"
-grep -Fq "[bamboo] first_present_ms=" "$output/window.log"
+timeout "${SCRAPS_UI_SMOKE_TIMEOUT:-90}" "$gallery" --page studio --screenshot "$output/studio.png" 2>&1 | tee "$output/window.log"
+grep -Fq "[scraps_ui] display=$backend" "$output/window.log"
+grep -Fq "[scraps_ui] first_present_ms=" "$output/window.log"
 if [[ $WGPU_BACKEND == vulkan ]]; then
     grep -Fq "gpu=Vulkan" "$output/window.log"
 fi
