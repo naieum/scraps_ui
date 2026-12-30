@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["panel","run"],"type":["SendCommand"]};

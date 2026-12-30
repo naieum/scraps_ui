@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build","dynamic_image"],"type":["DynamicTexture"]};

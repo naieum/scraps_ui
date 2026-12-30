@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `src/../components/shiny_text/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2" crossorigin href="../../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../../../../" data-static-root-path="../../../../static.files/" data-current-crate="bamboui" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.1 (58cf8f9c3 2026-10-13)" data-channel="1.99.1" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../../static.files/src-script-813739b1.js"></script><script defer src="../../../../src-files.js"></script><script defer src="../../../../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">bamboui/components/shiny_text/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-2"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span><span class="kw">crate</span>::prelude::<span class="kw-2">*</span>;
+<a href=#2 id=2 data-nosnippet>2</a><span class="kw">use </span>anyhow::Result;
+<a href=#3 id=3 data-nosnippet>3</a><span class="kw">pub fn </span>shiny_text(s: <span class="kw">impl </span>Into&lt;String&gt;) -&gt; Element {
+<a href=#4 id=4 data-nosnippet>4</a>    Ui::default().component(<span class="string">"shiny_text"</span>, Props::new().set(<span class="string">"text"</span>, s.into()))
+<a href=#5 id=5 data-nosnippet>5</a>}
+<a href=#6 id=6 data-nosnippet>6</a><span class="kw">pub fn </span>build(ui: <span class="kw-2">&amp;</span>Ui, p: <span class="kw-2">&amp;</span>Props) -&gt; <span class="prelude-ty">Result</span>&lt;Element&gt; {
+<a href=#7 id=7 data-nosnippet>7</a>    <span class="kw">let </span>p = p.clone();
+<a href=#8 id=8 data-nosnippet>8</a>    <span class="kw">let </span>base = p.color(<span class="string">"color"</span>, ui.theme, ui.theme.fg_muted);
+<a href=#9 id=9 data-nosnippet>9</a>    <span class="kw">let </span>shine = p.color(<span class="string">"shine_color"</span>, ui.theme, ui.theme.fg);
+<a href=#10 id=10 data-nosnippet>10</a>    <span class="kw">let </span>(y, x) = (p.number(<span class="string">"angle"</span>) - <span class="number">90.</span>).to_radians().sin_cos();
+<a href=#11 id=11 data-nosnippet>11</a>    <span class="kw">let </span>dir = vec2(x, y) * <span class="number">0.5 </span>* (x.abs() + y.abs());
+<a href=#12 id=12 data-nosnippet>12</a>    <span class="kw">let </span>mid = Vec2::splat(<span class="number">0.5</span>);
+<a href=#13 id=13 data-nosnippet>13</a>    <span class="kw">let </span>e = text(p.string(<span class="string">"text"</span>).to_owned())
+<a href=#14 id=14 data-nosnippet>14</a>        .text_size(p.number(<span class="string">"size"</span>))
+<a href=#15 id=15 data-nosnippet>15</a>        .weight(<span class="kw">if </span>p.boolean(<span class="string">"bold"</span>) { <span class="number">700 </span>} <span class="kw">else </span>{ <span class="number">400 </span>})
+<a href=#16 id=16 data-nosnippet>16</a>        .text_wrap(<span class="bool-val">false</span>);
+<a href=#17 id=17 data-nosnippet>17</a>    <span class="prelude-val">Ok</span>(e.on_event(|<span class="kw">_</span>, <span class="kw">_</span>| {}).motion(<span class="kw">move </span>|e, c| {
+<a href=#18 id=18 data-nosnippet>18</a>        <span class="kw">let </span>hovered = c.interaction.hovered;
+<a href=#19 id=19 data-nosnippet>19</a>        <span class="kw">let </span>clock = c.state.signal(<span class="string">"shimmer-clock"</span>, (<span class="number">0f32</span>, <span class="bool-val">false</span>));
+<a href=#20 id=20 data-nosnippet>20</a>        <span class="kw">let </span>(last, was) = clock.peek();
+<a href=#21 id=21 data-nosnippet>21</a>        <span class="kw">let </span>hover_only = p.string(<span class="string">"trigger"</span>) == <span class="string">"hover"</span>;
+<a href=#22 id=22 data-nosnippet>22</a>        <span class="kw">let </span>paused = p.boolean(<span class="string">"disabled"</span>)
+<a href=#23 id=23 data-nosnippet>23</a>            || hover_only &amp;&amp; !hovered
+<a href=#24 id=24 data-nosnippet>24</a>            || hovered &amp;&amp; p.boolean(<span class="string">"pause_on_hover"</span>);
+<a href=#25 id=25 data-nosnippet>25</a>        <span class="kw">let </span>t = <span class="kw">if </span>hover_only &amp;&amp; !was {
+<a href=#26 id=26 data-nosnippet>26</a>            <span class="number">0.
+<a href=#27 id=27 data-nosnippet>27</a>        </span>} <span class="kw">else if </span>paused {
+<a href=#28 id=28 data-nosnippet>28</a>            last
+<a href=#29 id=29 data-nosnippet>29</a>        } <span class="kw">else </span>{
+<a href=#30 id=30 data-nosnippet>30</a>            last + c.dt
+<a href=#31 id=31 data-nosnippet>31</a>        };
+<a href=#32 id=32 data-nosnippet>32</a>        clock.set((t, hovered));
+<a href=#33 id=33 data-nosnippet>33</a>        <span class="kw">let </span>cycle = (t - p.number(<span class="string">"delay"</span>)) / p.positive(<span class="string">"speed"</span>, <span class="number">2.</span>);
+<a href=#34 id=34 data-nosnippet>34</a>        <span class="kw">if </span>!paused &amp;&amp; (p.string(<span class="string">"trigger"</span>) != <span class="string">"view" </span>|| cycle &lt;= <span class="number">1.</span>) {
+<a href=#35 id=35 data-nosnippet>35</a>            c.animate(p.number(<span class="string">"paint_hz"</span>));
+<a href=#36 id=36 data-nosnippet>36</a>        }
+<a href=#37 id=37 data-nosnippet>37</a>        <span class="kw">if </span>cycle &lt; <span class="number">0.
+<a href=#38 id=38 data-nosnippet>38</a>            </span>|| p.boolean(<span class="string">"disabled"</span>)
+<a href=#39 id=39 data-nosnippet>39</a>            || hover_only &amp;&amp; !hovered
+<a href=#40 id=40 data-nosnippet>40</a>            || p.string(<span class="string">"trigger"</span>) == <span class="string">"view" </span>&amp;&amp; cycle &gt; <span class="number">1.
+<a href=#41 id=41 data-nosnippet>41</a>        </span>{
+<a href=#42 id=42 data-nosnippet>42</a>            e.visual.text_brush = <span class="prelude-val">Some</span>(base.into());
+<a href=#43 id=43 data-nosnippet>43</a>            <span class="kw">return</span>;
+<a href=#44 id=44 data-nosnippet>44</a>        }
+<a href=#45 id=45 data-nosnippet>45</a>        <span class="kw">let </span><span class="kw-2">mut </span>x = cycle.fract();
+<a href=#46 id=46 data-nosnippet>46</a>        <span class="kw">if </span>p.boolean(<span class="string">"yoyo"</span>) &amp;&amp; cycle <span class="kw">as </span>i32 % <span class="number">2 </span>!= <span class="number">0 </span>{
+<a href=#47 id=47 data-nosnippet>47</a>            x = <span class="number">1. </span>- x;
+<a href=#48 id=48 data-nosnippet>48</a>        }
+<a href=#49 id=49 data-nosnippet>49</a>        x = <span class="kw">match </span>p.string(<span class="string">"easing"</span>) {
+<a href=#50 id=50 data-nosnippet>50</a>            <span class="string">"linear" </span>=&gt; x,
+<a href=#51 id=51 data-nosnippet>51</a>            <span class="string">"snappy" </span>=&gt; <span class="number">1. </span>- (<span class="number">1. </span>- x).powi(<span class="number">3</span>),
+<a href=#52 id=52 data-nosnippet>52</a>            <span class="kw">_ </span>=&gt; x * x * (<span class="number">3. </span>- <span class="number">2. </span>* x),
+<a href=#53 id=53 data-nosnippet>53</a>        };
+<a href=#54 id=54 data-nosnippet>54</a>        <span class="kw">if </span>p.string(<span class="string">"direction"</span>) == <span class="string">"left" </span>{
+<a href=#55 id=55 data-nosnippet>55</a>            x = <span class="number">1. </span>- x;
+<a href=#56 id=56 data-nosnippet>56</a>        }
+<a href=#57 id=57 data-nosnippet>57</a>        <span class="kw">let </span>bands = p.number(<span class="string">"bands"</span>).clamp(<span class="number">1.</span>, <span class="number">3.</span>) <span class="kw">as </span>usize;
+<a href=#58 id=58 data-nosnippet>58</a>        <span class="kw">let </span>width = (p.number(<span class="string">"shine_width"</span>) * <span class="number">0.005</span>).clamp(<span class="number">0.01</span>, <span class="number">0.48</span>) / bands <span class="kw">as </span>f32;
+<a href=#59 id=59 data-nosnippet>59</a>        <span class="kw">let </span>core = width * (<span class="number">1. </span>- p.number(<span class="string">"softness"</span>).clamp(<span class="number">0.</span>, <span class="number">1.</span>));
+<a href=#60 id=60 data-nosnippet>60</a>        <span class="kw">let </span><span class="kw-2">mut </span>stops = <span class="macro">vec!</span>[];
+<a href=#61 id=61 data-nosnippet>61</a>        <span class="kw">for </span>i <span class="kw">in </span><span class="number">0</span>..bands {
+<a href=#62 id=62 data-nosnippet>62</a>            <span class="kw">let </span>at = <span class="kw">if </span>p.boolean(<span class="string">"follow_pointer"</span>) &amp;&amp; hovered {
+<a href=#63 id=63 data-nosnippet>63</a>                c.interaction.pointer.x / c.bounds.w.max(<span class="number">1.</span>)
+<a href=#64 id=64 data-nosnippet>64</a>            } <span class="kw">else </span>{
+<a href=#65 id=65 data-nosnippet>65</a>                (i <span class="kw">as </span>f32 + x) / bands <span class="kw">as </span>f32 + width * (x * <span class="number">2. </span>- <span class="number">1.</span>)
+<a href=#66 id=66 data-nosnippet>66</a>            };
+<a href=#67 id=67 data-nosnippet>67</a>            stops.extend([
+<a href=#68 id=68 data-nosnippet>68</a>                (at - width, base),
+<a href=#69 id=69 data-nosnippet>69</a>                (at - core, shine),
+<a href=#70 id=70 data-nosnippet>70</a>                (at + core, shine),
+<a href=#71 id=71 data-nosnippet>71</a>                (at + width, base),
+<a href=#72 id=72 data-nosnippet>72</a>            ]);
+<a href=#73 id=73 data-nosnippet>73</a>        }
+<a href=#74 id=74 data-nosnippet>74</a>        e.visual.text_brush = <span class="prelude-val">Some</span>(Brush::Linear {
+<a href=#75 id=75 data-nosnippet>75</a>            from: mid - dir,
+<a href=#76 id=76 data-nosnippet>76</a>            to: mid + dir,
+<a href=#77 id=77 data-nosnippet>77</a>            stops,
+<a href=#78 id=78 data-nosnippet>78</a>        });
+<a href=#79 id=79 data-nosnippet>79</a>    }))
+<a href=#80 id=80 data-nosnippet>80</a>}
+</code></pre></div></section></main></body></html>

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build","shader","shader_surface"]};

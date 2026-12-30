@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"mod":["ibus"],"struct":["Candidate","CandidateList","Composition","FakeIme","IbusConfig","ImeConfig","ImeService","PreeditConfig","Surrounding"],"trait":["ImeBackend"]};

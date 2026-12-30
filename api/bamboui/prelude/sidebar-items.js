@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Direction","FluentValue","MessageButtons","MessageDialogResult","MessageLevel","Role"],"fn":["vec2"],"macro":[["col",1],["row",1]],"struct":["FileDialog","FluentArgs","MessageDialog","Vec2"]};

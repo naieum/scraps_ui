@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Mode"],"fn":["highlight"],"mod":["minimap"],"struct":["CursorPosition","Diagnostic","EditBuffer","Editor","EditorSession","EditorViewport","Selection"]};

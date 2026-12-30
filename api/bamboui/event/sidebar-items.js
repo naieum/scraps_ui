@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Button","Change","Cursor","Event","Input","Key","Request"],"struct":["DropEvent","EventCtx","Interaction","Modifiers"],"type":["Handler","Shortcut"]};

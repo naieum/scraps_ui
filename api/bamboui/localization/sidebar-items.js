@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Direction","FluentValue"],"struct":["FluentArgs","Locale"]};

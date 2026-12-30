@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["DiffKind","DiffMode"],"struct":["DiffLine","DiffView","PdfDocument","PdfViewer","RichText"]};

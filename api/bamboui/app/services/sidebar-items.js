@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["FileAction","MessageButtons","MessageDialogResult","MessageLevel","TrayStatus"],"fn":["notify"],"struct":["FileDialog","MessageDialog","TrayItem","TrayMenu"]};

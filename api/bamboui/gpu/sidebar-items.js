@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["FORMAT","SAMPLER","STORAGE","TEXTURE","UNIFORM"],"fn":["attachment","clear","fullscreen"],"mod":["uniforms"],"struct":["Gpu","GpuLimits","GpuOptions","Pipeline","PipelineStats","RenderStats","Renderer","RendererOptions","SurfaceFrame","Target"],"trait":["GpuSurface"]};

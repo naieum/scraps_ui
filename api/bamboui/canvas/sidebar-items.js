@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Fit","Shape"],"struct":["Canvas"],"type":["Canvas2D"]};

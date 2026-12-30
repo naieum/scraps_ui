@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["data_home","exec_argument","icns","ico","remove_user","valid_app_id","xml_escape"],"struct":["AppIdentity","AppManifest","DesktopAction","IconSpec","InstallReport"]};

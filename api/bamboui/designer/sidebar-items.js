@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["TOKENS"],"enum":["DesignPosition"],"struct":["Design","Designer"]};

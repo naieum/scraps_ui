@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Extension"],"fn":["block_editor","build","markdown","markdown_editor"],"struct":["Block","Edit","Heading","Markdown","Property"]};

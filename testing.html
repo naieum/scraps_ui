@@ -1,0 +1,383 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Build and test - BamboUI for Rust</title>
+
+
+        <!-- Custom HTML head -->
+        <meta property="og:title" content="Build and test - BamboUI for Rust">
+        <meta property="og:description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta property="og:image" content="https://naieum.github.io/bamboui-rs/images/studio.png">
+        <meta property="og:type" content="website">
+
+        <meta name="description" content="Build native Rust apps, manage multiple windows, and draw UI in an existing wgpu render pass.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-723ffd85.svg">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-be2c6e4e.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="bamboo-32d8de34.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-1392fc75.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-72fece42.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <a class="menu-title" href="index.html" aria-label="BamboUI for Rust home"><img src="favicon-723ffd85.svg" alt="" width="30" height="30"><span>BamboUI <span class="platform">for Rust</span></span></a>
+
+                    <div class="right-buttons"><a class="api-link" href="api/bamboui/index.html">Rust API</a>
+                        <a href="https://github.com/naieum/bamboui-rs" title="Git repository" aria-label="Git repository">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search the guides" aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="build-and-test"><a class="header" href="#build-and-test">Build and test</a></h1>
+<p>Run commands from the source workspace. Use a native Rust 1.96 or newer toolchain and the checked-in lockfile. The core runtime, layout, state, editor, animation and document tests run without a window. GPU and native-device cases are opt-in.</p>
+<h2 id="routine-checks"><a class="header" href="#routine-checks">Routine checks</a></h2>
+<pre><code class="language-bash">cargo fmt --all -- --check
+rustfmt --edition 2024 --check components/*/mod.rs
+cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+cargo test --locked --workspace
+cargo test --locked -p bamboui --no-default-features
+cargo test --locked -p bamboui --doc --all-features
+cargo test --locked --example gallery
+cargo test --locked --example workbench --features pdf,services
+RUSTDOCFLAGS="-D warnings" cargo doc --locked --workspace --no-deps --all-features
+cargo run --locked --example bake_atlas -- --check
+</code></pre>
+<p>Cargo tests compile the Rust snippets in the public guides via <a href="https://github.com/naieum/bamboui-rs/blob/main/src/lib.rs">lib.rs</a>. The standalone <a href="https://github.com/naieum/bamboui-rs/tree/main/examples/starter">starter</a> and <a href="https://github.com/naieum/bamboui-rs/tree/main/examples/live/builder">live builder</a> deliberately have independent workspaces. Check both as external consumers.</p>
+<pre><code class="language-bash">cargo test --locked --manifest-path examples/starter/Cargo.toml
+cargo run --locked --manifest-path examples/live/builder/Cargo.toml &gt; target/preview.json
+cargo run --locked -p bui -- inspect target/preview.json
+cargo test --locked --test reload -- --ignored
+</code></pre>
+<h2 id="rendering-and-interaction"><a class="header" href="#rendering-and-interaction">Rendering and interaction</a></h2>
+<p>With a WebGPU adapter, including a compatible software Vulkan driver in CI, run</p>
+<pre><code class="language-bash">cargo test --locked -p bamboui --all-features --lib --test gpu --test pipeline --test catalog --test embedding -- --include-ignored --skip private_bus_roundtrip --test-threads=1
+cargo run --locked --example gallery -- --capture target/gallery
+cargo run --locked --example gallery -- --size 488x360 --scale 2 --capture target/tile
+cargo run --locked --example gallery -- --light --size 320x280 --capture target/compact
+</code></pre>
+<p>The tests check pixel values, transformed clipping, hit testing, gradient borders, shader state and post-processing. They also cover error recovery, the glyph atlas, host command encoders, component factories and scene depth.</p>
+<p>Gallery captures use fixed animation times. Rasterization, font fallback and display color management can vary across systems.</p>
+<pre><code class="language-bash"># On a desktop
+cargo build --locked -p bui
+cargo run --locked --example gallery -- --screenshot target/window.png
+cargo run --locked --manifest-path examples/starter/Cargo.toml --bin counter -- target/counter.png
+# Windowless host-owned render path
+cargo run --locked --manifest-path examples/starter/Cargo.toml --no-default-features --bin overlay -- target/overlay.png
+</code></pre>
+<p>See <a href="arch.html#check-a-build">Arch and Omarchy</a> for Wayland and X11 checks. These cover display selection, Vulkan presentation and PNG output. To check live inspection, open a gallery window and press F12. Click the pick button and choose a node in the app.</p>
+<h2 id="multiple-application-windows"><a class="header" href="#multiple-application-windows">Multiple application windows</a></h2>
+<p>Run these from a desktop session with an available GPU. Each command opens real native windows, sends test input through the runtime and exits after the final close. The app writes GPU captures into the directory you supply.</p>
+<pre><code class="language-sh">cargo run --locked --example windows -- --verify target/window-check
+cargo run --locked --example gallery -- --verify-tabs target/tab-check
+</code></pre>
+<p>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/window_demo/check.rs">settings and preview test</a> checks that both windows share the device and keep separate local state. It sends typed text to the preview without forcing a redraw. It also checks a close veto, a singleton window that reopens and a stale handle.</p>
+<p>The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/gallery/verify.rs">gallery test</a> needs an initial width of at least 320 logical units. It drags a tab out, edits the document, docks it again and checks the caret and undo history. It opens an independent project while the editor has focus and checks for repeats of the New window shortcut.</p>
+<p>The test then detaches all three tabs and docks them together. Finally, it closes the original gallery while a detached editor stays open.</p>
+<p>For an interactive check, edit the title in <code>cargo run --example windows</code> and watch the preview update without touching it. See <a href="windows.html">window behavior and shortcuts</a>.</p>
+<h2 id="workbench"><a class="header" href="#workbench">Workbench</a></h2>
+<p>Run the <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/desk/check.rs">save and restore check</a> in two processes. Use a disposable data directory. Both steps write captures and a layout.</p>
+<pre><code class="language-sh">cargo build --locked --example workbench --features pdf,services
+target/debug/examples/workbench --verify save target/desk-check
+target/debug/examples/workbench --verify restore target/desk-check
+target/debug/examples/workbench --capture target/desk
+target/debug/examples/workbench --size 237x360 --light --capture target/desk-tile
+target/debug/examples/workbench --language ar --capture target/desk-ar
+</code></pre>
+<p>The first process drags the grid tab out of the window and edits January with F2. It checks that the main chart updates and saves both window positions. The second process restores the grid in a separate window. It checks that the windows share a GPU, docks the grid and checks the updated file.</p>
+<p>A packaged binary takes the same flags after <code>--workbench</code>.</p>
+<p>The Rust tests cover <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/workspace.rs">docking</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/accessibility.rs">accessibility</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/grid.rs">grid virtualization</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/localization.rs">localization</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/designer.rs">the visual editor</a>, <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/readers.rs">document readers</a> and <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/visuals.rs">chart, graph and timeline input</a>. The <a href="https://github.com/naieum/bamboui-rs/blob/main/examples/desk/tests.rs">example tests</a> drive these together across window sizes.</p>
+<p>On Linux, run the <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-linux-services.py">desktop integration check</a> with Xvfb, xauth, a working Vulkan driver, dbus-run-session, AT-SPI, Python dbus and PyGObject.</p>
+<pre><code class="language-sh">cargo build --locked --example gallery --features services,pdf
+python3 scripts/test-linux-services.py target/debug/examples/gallery
+</code></pre>
+<p>It uses its own X display, accessibility registry, home directory and D-Bus session. It checks window actions over AT-SPI and supplies test endpoints for the notification, tray and file chooser interfaces. It does not send alerts to your desktop. This checks the service protocols. Use an interactive screen reader and your desktop’s providers to evaluate the spoken experience and system presentation.</p>
+<p>Set <code>BAMBOO_TEST_DIALOG=1</code> with Zenity and xdotool installed to exercise the actual Linux message dialog. The test waits for it to appear on the private display, sends Return and checks the callback in the accessibility tree. For slow virtual machines increase <code>BAMBOO_TEST_TIMEOUT</code> in seconds.</p>
+<p>The Linux test also invokes <strong>Detach Records</strong> and <strong>Dock</strong> over AT-SPI. On Windows, <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-windows-access.ps1">test-windows-access.ps1</a> exercises button names, theme switching and docking through UI Automation. Run it against a gallery executable using the <a href="windows-platform.html#repeat-the-checks">PowerShell commands</a>. These integration checks cover the accessible controls and their actions. Listening to screen-reader output and reviewing the reading order still require a manual check.</p>
+<p>On macOS, run <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-macos-access.sh"><code>scripts/test-macos-access.sh</code></a> with the native Rust toolchain, Apple command-line tools and Python 3. A small <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/macos/access.rs">Rust app</a> asks <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/macos/access.m">AppKit</a> for the buttons in its own views. It presses <strong>Detach Records</strong> and <strong>Dock</strong> through <code>accessibilityPerformPress</code>, then finds <strong>Readings</strong> back in the original window. This check needs a desktop and a Metal device. It does not inspect other apps or change accessibility permissions.</p>
+<h2 id="native-and-platform-fixtures"><a class="header" href="#native-and-platform-fixtures">Native and platform fixtures</a></h2>
+<pre><code class="language-bash"># macOS and Linux, requires C11 and C++17 compilers
+cargo build --locked -p bamboui-ffi
+scripts/test-hosts.sh target/debug target/hosts
+# Adds a C++20 plugin and, on macOS, an IOSurface fixture
+scripts/test-native.sh
+# Unix with dbus-daemon installed, uses its own private message bus
+cargo test --locked --features ibus --lib private_bus_roundtrip -- --ignored
+</code></pre>
+<p>These checks compile native fixtures and the separate shared library. They are unnecessary for ordinary Rust development. The <a href="hosts.html">C and C++ guide</a> covers the ownership contract.</p>
+<p>For Windows see <a href="windows-platform.html#repeat-the-checks">PowerShell checks and the DXGI texture test</a>. The test imports the same texture twice, waits for a shared fence and compares each frame with an independent byte buffer. The <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/test-hosts.ps1">MinGW host script</a> exercises the DLL separately.</p>
+<p>On Linux the following opt-in tests require appropriate system interfaces. The first needs access to <code>/dev/udmabuf</code> and an adapter with DMA-BUF support. The second needs an EGL device with EGLImage and fence extensions. The <a href="https://github.com/naieum/bamboui-rs/blob/main/tests/native.rs">test code</a> imports real producer objects.</p>
+<pre><code class="language-bash">WGPU_BACKEND=vulkan cargo test --locked --test native vulkan_dma_buf -- --ignored
+cargo test --locked --test native egl_image_and_fence -- --ignored
+</code></pre>
+<p>The clipboard test <strong>overwrites clipboard contents</strong>. Only run it in a disposable Wayland session with <code>wl-copy</code> and <code>wl-paste</code> and a compositor that supports the data control protocol.</p>
+<pre><code class="language-bash">env -u DISPLAY BAMBOO_TEST_CLIPBOARD=1 cargo test --locked --test desktop wayland_clipboard_interoperates -- --ignored
+</code></pre>
+<h2 id="performance"><a class="header" href="#performance">Performance</a></h2>
+<pre><code class="language-bash">cargo run --locked --release --example bench -- --gpu --samples 180
+</code></pre>
+<p><a href="https://github.com/naieum/bamboui-rs/blob/main/examples/bench.rs">The benchmark</a> lays out 25 cards with 32 bars each, 877 nodes at 1280 × 900. Each case has eight warm-ups. Standard output is newline-delimited JSON with nearest-rank percentiles and last-frame counters. Omit <code>--gpu</code> for CPU cases only. Idle samples average 1,024 consecutive calls to avoid timer quantization. Other cases measure one call per sample.</p>
+<p>One local Apple M1 Pro run with 180 samples gave the following times in microseconds, rounded. These measurements describe this synthetic scene, compiler and machine. They are not a cross-platform frame rate prediction.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Work per sample</th><th style="text-align: right">Median µs</th><th style="text-align: right">95th percentile µs</th></tr>
+</thead>
+<tbody>
+<tr><td>Unchanged frame, batched average</td><td style="text-align: right">0.011</td><td style="text-align: right">0.011</td></tr>
+<tr><td>Repaint</td><td style="text-align: right">88</td><td style="text-align: right">92</td></tr>
+<tr><td>Tint all bars</td><td style="text-align: right">164</td><td style="text-align: right">203</td></tr>
+<tr><td>Change one height</td><td style="text-align: right">142</td><td style="text-align: right">151</td></tr>
+<tr><td>Change all 800 heights</td><td style="text-align: right">1,045</td><td style="text-align: right">1,316</td></tr>
+<tr><td>Rebuild the view</td><td style="text-align: right">1,557</td><td style="text-align: right">1,758</td></tr>
+<tr><td>Change all heights and wait for Metal completion</td><td style="text-align: right">2,737</td><td style="text-align: right">3,252</td></tr>
+</tbody>
+</table>
+</div>
+<p>The last GPU sample recorded 851 display commands and 1,026 instances in one draw and one render pass. It waited for device completion after submission. There is no swapchain, window presentation or image readback in this benchmark. Custom surfaces, textures and isolated filters can increase the draw and pass counts. For a desktop run use <code>BAMBOO_BENCH=1</code> to inspect presentation and renderer counters.</p>
+<h2 id="build-the-guides-and-rust-api"><a class="header" href="#build-the-guides-and-rust-api">Build the guides and Rust API</a></h2>
+<p>Use Python 3 and mdBook 0.5.4. The <a href="https://github.com/naieum/bamboui-rs/blob/main/scripts/build-docs.py">documentation script</a> reads the same Markdown files as GitHub. It builds the API with all Cargo features for your current platform.</p>
+<ol>
+<li>
+<p>Install mdBook if you need it.</p>
+<pre><code class="language-sh">cargo install mdbook --locked --version 0.5.4
+</code></pre>
+</li>
+<li>
+<p>Build the <a href="index.html">guides</a> and API reference.</p>
+<pre><code class="language-sh">python3 scripts/build-docs.py
+</code></pre>
+</li>
+<li>
+<p>Serve the generated files locally.</p>
+<pre><code class="language-sh">python3 -m http.server 8000 --bind 127.0.0.1 --directory target/site
+</code></pre>
+</li>
+<li>
+<p>Open <code>http://127.0.0.1:8000/</code>. Press <code>/</code> to search the guides. Choose <strong>Rust API</strong> to search the crate.</p>
+</li>
+<li>
+<p>Press Ctrl+C in the terminal to stop the server.</p>
+</li>
+</ol>
+<p>To add a guide, include it in <a href="https://github.com/naieum/bamboui-rs/blob/main/docs/SUMMARY.md">SUMMARY.md</a>. For a page with Rust snippets, include it in the test module in <a href="https://github.com/naieum/bamboui-rs/blob/main/src/lib.rs">lib.rs</a>.</p>
+<h2 id="packaging-checks"><a class="header" href="#packaging-checks">Packaging checks</a></h2>
+<pre><code class="language-bash">cargo package --locked -p bamboui --allow-dirty
+cargo package --list -p bamboui --allow-dirty
+</code></pre>
+<p>Cargo packages the Rust library, build script and embedded assets. The CLI, FFI library and independent Cargo examples need the source workspace. Extract a local <code>.crate</code> with <code>tar -xzf</code> and point your Cargo path dependency at the directory that contains <code>Cargo.toml</code>.</p>
+<p>If the distribution includes <code>SHA256SUMS</code>, run <code>sha256sum -c SHA256SUMS</code> or <code>shasum -a 256 -c SHA256SUMS</code> from that directory.</p>
+<p>The packaging scripts use Python 3, Cargo and the workspace lockfile. They write to <code>dist</code> locally.</p>
+<ul>
+<li>Run <code>python3 scripts/package-source.py</code> to verify the library package, check the independent Cargo manifests and build both <code>bamboui-rs.zip</code> and the <code>.crate</code>. The script includes local edits in the source directories. Review those changes before distributing either file.</li>
+<li>Run <code>python3 scripts/package-linux.py</code> on x86-64 Linux for the gallery, PKGBUILD and host library archive.</li>
+<li>On macOS, <code>python3 scripts/package-macos.py</code> builds the gallery and inspector. It applies and verifies an ad-hoc signature without a signing identity or network timestamp. It archives the app and packages the C and C++ library and examples.</li>
+<li>With the 64-bit Windows GNU toolchain, <code>python scripts/package-windows.py</code> creates a portable gallery and host library zip. It checks the DLL exports against both public headers and includes the matching import library.</li>
+</ul>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="tools.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="compatibility.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="tools.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="compatibility.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="tables-4bf3f3e3.js"></script>
+
+
+
+    </div>
+    </body>
+</html>

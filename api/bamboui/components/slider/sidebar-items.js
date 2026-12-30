@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build","range_slider","slider"],"struct":["Scale","Slider","Tick"]};

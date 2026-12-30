@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["HEADER","PRESETS"],"struct":["Clock","Entry","Manifest","Pointer","Preset","ShaderSurface","Stage","State","StateTexture"],"type":["UniformBlock"]};

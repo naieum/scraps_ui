@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["PRESETS"],"struct":["Camera","Light","Material","Mesh","Scene3D","SceneObject","SceneRenderer","SceneSurface","Transform","Vertex"]};

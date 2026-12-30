@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Mode"],"mod":["abi","shared"],"struct":["Config","Metadata","NativeSurface"],"type":["GpuImporter","PluginQuery","SharedImporter"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["Filter","Mask","Operation","Value"],"fn":["split"],"struct":["Geometry","Gradient","Length","Transform"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["build","shiny_text"]};

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["segments"],"struct":["MapGeometry","MapSegment"]};
